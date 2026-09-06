@@ -1,0 +1,1 @@
+{"name":"operation-iron-foundation","private":true,"version":"0.1.0","packageManager":"pnpm@11.3.0","scripts":{"dev":"pnpm --filter manual dev","build":"pnpm --filter manual build","preview":"pnpm --filter manual preview","check":"pnpm --filter manual check"},"devDependencies":{"prettier":"^3.9.6","prettier-plugin-astro":"^0.14.1","turbo":"latest"}}

@@ -1,0 +1,67 @@
+---
+import type { SupplementalSession as Session } from "../data/training-types";
+import { getExercise } from "../data/exercises";
+import WorkoutChecklist from "./WorkoutChecklist.astro";
+
+interface Props {
+  session: Session;
+}
+
+const { session } = Astro.props;
+---
+
+<section class="border-2 border-dashed border-iron-700 bg-khaki-100 p-5 md:p-6">
+  <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+    <div>
+      <p class="field-label text-iron-700">
+        Optional Supplemental Session
+      </p>
+
+      <h3 class="mt-1 text-2xl uppercase text-iron-900">
+        {session.name}
+      </h3>
+
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+        {session.description}
+      </p>
+    </div>
+
+    <div class="shrink-0 text-right">
+      <p class="text-2xl font-bold text-iron-900">
+        {session.duration}
+      </p>
+
+      <p class="field-label text-muted">
+        MINUTES
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-5 border-t border-khaki-400">
+    {
+      session.exercises.map((prescription) => {
+        const exercise = getExercise(prescription.exercise);
+
+        const name =
+          exercise?.name ?? prescription.exercise;
+
+        const detail = [
+          `${prescription.sets} × ${prescription.target} ${prescription.unit}`,
+          prescription.rest
+            ? `Rest ${prescription.rest} sec`
+            : undefined,
+          prescription.note
+        ]
+          .filter(Boolean)
+          .join(" · ");
+
+        return (
+          <WorkoutChecklist
+            label={name}
+            detail={detail}
+          />
+        );
+      })
+    }
+  </div>
+</section>

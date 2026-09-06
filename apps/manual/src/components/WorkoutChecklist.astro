@@ -1,0 +1,126 @@
+---
+interface Props {
+    label: string;
+    detail?: string;
+    prescriptionType?: "fixed" | "maximum" | "timed" | "optional";
+    index?: number;
+    slug?: string;
+    workoutSlug?: string;
+}
+
+const {
+    label,
+    detail,
+    prescriptionType = "fixed",
+    index,
+    slug,
+    workoutSlug,
+} = Astro.props;
+
+const typeLabel = {
+    fixed: "",
+    maximum: "MAX",
+    timed: "TIMED",
+    optional: "OPTIONAL",
+}[prescriptionType];
+---
+
+<label
+    class="workout-checklist flex cursor-pointer items-start gap-4 border-b border-khaki-300 py-4"
+>
+    <input
+        type="checkbox"
+        class="mt-1 h-5 w-5 shrink-0 accent-iron-900"
+        data-checklist-item
+        data-workout-slug={workoutSlug}
+        data-exercise-slug={slug}
+        data-index={index}
+    />
+    {
+        index && (
+            <span class="mt-0.5 w-6 shrink-0 text-right text-xs font-bold text-muted">
+                {String(index).padStart(2, "0")}
+            </span>
+        )
+    }
+
+    <span class="min-w-0">
+        {
+            slug ? (
+                <a
+                    href={`/exercise/${slug}/`}
+                    class="group inline-flex items-center gap-2 font-semibold text-iron-900 transition hover:text-iron-700"
+                >
+                    {label}
+                    <span
+                        aria-hidden="true"
+                        class="text-xs font-bold text-iron-700 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100"
+                    >
+                        ↗
+                    </span>
+                </a>
+            ) : (
+                <span class="block font-semibold text-iron-900">{label}</span>
+            )
+        }
+        {
+            (typeLabel || detail) && (
+                <div class="mt-1 text-sm text-(--iron-muted)">
+                    {typeLabel && (
+                        <span
+                            class:list={[
+                                "mr-2 inline-flex items-center rounded px-1.5 py-0.5",
+                                "text-[0.65rem] font-bold uppercase tracking-[0.12em]",
+                                "align-middle",
+                                {
+                                    "bg-(--iron-olive) text-white":
+                                        prescriptionType === "maximum",
+                                    "bg-(--iron-border) text-(--iron-ink)":
+                                        prescriptionType === "timed",
+                                    "border border-(--iron-border) text-(--iron-muted)":
+                                        prescriptionType === "optional",
+                                },
+                            ]}
+                        >
+                            {typeLabel}
+                        </span>
+                    )}
+                    {detail}
+                </div>
+            )
+        }
+    </span>
+</label>
+<script>
+    import {
+        loadChecklistItem,
+        saveChecklistItem,
+    } from "../lib/training-records";
+
+    document.querySelectorAll<HTMLInputElement>(
+        "[data-checklist-item]",
+    ).forEach((checkbox) => {
+        const workoutSlug = checkbox.dataset.workoutSlug;
+        const exerciseSlug = checkbox.dataset.exerciseSlug;
+        const index = Number(checkbox.dataset.index);
+
+        if (!workoutSlug || !exerciseSlug || !index) {
+            return;
+        }
+
+        checkbox.checked = loadChecklistItem(
+            workoutSlug,
+            exerciseSlug,
+            index,
+        );
+
+        checkbox.addEventListener("change", () => {
+            saveChecklistItem(
+                workoutSlug,
+                exerciseSlug,
+                index,
+                checkbox.checked,
+            );
+        });
+    });
+</script>

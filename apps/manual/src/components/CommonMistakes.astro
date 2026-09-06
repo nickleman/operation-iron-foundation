@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "Common Mistakes" } = Astro.props;
+---
+
+<aside
+  class="my-6 border-l-8 border-field-red bg-[#fce9e9] p-6 print:bg-white"
+>
+  <p class="field-label text-field-red">{title}</p>
+
+  <div class="mt-3">
+    <slot />
+  </div>
+</aside>

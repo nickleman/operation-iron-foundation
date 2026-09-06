@@ -1,0 +1,24 @@
+---
+interface Props {
+  tips: string[];
+}
+
+const { tips } = Astro.props;
+---
+
+<aside class="border-l-4 border-iron-900 bg-khaki-100 p-5 md:p-6">
+  <p class="field-label text-iron-700">
+    Coach's Tips
+  </p>
+
+  <ul class="mt-3 space-y-3">
+    {
+      tips.map((tip) => (
+        <li class="flex gap-3 text-sm leading-6 text-iron-800">
+          <span class="font-bold text-iron-900">›</span>
+          <span>{tip}</span>
+        </li>
+      ))
+    }
+  </ul>
+</aside>

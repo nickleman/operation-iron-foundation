@@ -1,0 +1,86 @@
+---
+interface Props {
+    section?: string;
+    number?: string;
+}
+
+const { section = "FIELD MANUAL", number } = Astro.props;
+---
+
+<header class="border-b-4 border-iron-700 bg-iron-900 text-khaki-100">
+    <div
+        class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 md:px-10"
+    >
+        <div class="flex items-center gap-4">
+            <div
+                class="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-khaki-300 text-sm font-black"
+                aria-hidden="true"
+            >
+                OIF
+            </div>
+
+            <div>
+                <p class="field-label text-khaki-300">
+                    Operation Iron Foundation
+                </p>
+
+                <p
+                    class="mt-1 font-ui text-xs font-bold uppercase tracking-wider"
+                >
+                    {section}
+                </p>
+            </div>
+        </div>
+
+        {
+            number && (
+                <div class="field-number text-right text-sm uppercase tracking-wider text-khaki-300">
+                    {number}
+                </div>
+            )
+        }
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-t border-iron-700/70" aria-label="Navigation">
+        <div
+            class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-6 md:px-10"
+        >
+            <a
+                href="/exercise/"
+                class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+               tracking-wider text-khaki-300 transition
+               hover:bg-iron-800 hover:text-khaki-100"
+            >
+                Exercise Encyclopedia
+            </a>
+
+            <a
+                href="/training/"
+                class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+               tracking-wider text-khaki-300 transition
+               hover:bg-iron-800 hover:text-khaki-100"
+            >
+                Training Program
+            </a>
+
+            <a
+                href="/training/history/"
+                class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+               tracking-wider text-khaki-300 transition
+               hover:bg-iron-800 hover:text-khaki-100"
+            >
+                Training History
+            </a>
+
+            <a
+                href="/training/progress/"
+                class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+               tracking-wider text-khaki-300 transition
+               hover:bg-iron-800 hover:text-khaki-100"
+            >
+                Progress
+            </a>
+        </div>
+    </nav>
+</header>

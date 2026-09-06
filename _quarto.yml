@@ -1,0 +1,90 @@
+project:
+  type: book
+  output-dir: output
+
+book:
+  title: "Operation Iron Foundation"
+  subtitle: "Military Bodyweight Training Manual"
+  author: "Doug Nichols"
+  date: today
+  search: true
+
+  page-navigation: true
+
+  chapters:
+    - index.qmd
+
+    # - part: "Volume I – Introduction"
+    #   chapters:
+    #     - volume1/introduction.qmd
+    #     - volume1/philosophy.qmd
+    #     - volume1/safety.qmd
+    #
+    # - part: "Volume II – Exercise Encyclopedia"
+    #   chapters:
+    #     - volume2/index.qmd
+    #     - volume2/exercise01-pushup.qmd
+    #     - volume2/exercise02-air-squat.qmd
+    #     - volume2/exercise03-walking-lunge.qmd
+    #     - volume2/exercise04-plank.qmd
+    #     - volume2/exercise05-glute-bridge.qmd
+    #     - volume2/exercise06-mountain-climber.qmd
+    #     - volume2/exercise07-bird-dog.qmd
+    #     - volume2/exercise08-dead-bug.qmd
+    #
+    # - part: "Volume III – Training Program"
+    #   chapters:
+    #     - volume3/index.qmd
+    #
+    #     - volume3/phase1/week1.qmd
+    #     - volume3/phase1/week2.qmd
+    #     - volume3/phase1/week3.qmd
+    #     - volume3/phase1/week4.qmd
+    #
+    #     - volume3/assessment.qmd
+    #     - volume3/recovery.qmd
+    #     - volume3/workout-log.qmd
+
+format:
+
+  html:
+    theme:
+      light:
+        - cosmo
+        - styles/field-manual.scss
+
+    toc: true
+    toc-depth: 3
+    code-copy: false
+    smooth-scroll: true
+    page-layout: full
+
+  pdf:
+
+    documentclass: scrbook
+
+    geometry:
+      - margin=0.8in
+
+    colorlinks: true
+
+    toc: true
+
+    number-sections: true
+
+    lof: false
+    lot: false
+
+    # include-in-header: styles/header.tex
+
+execute:
+  freeze: auto
+
+crossref:
+  fig-title: "Figure"
+  tbl-title: "Table"
+
+bibliography: []
+
+lang: en-US
+

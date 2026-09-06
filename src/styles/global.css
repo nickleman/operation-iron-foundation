@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme { --color-iron-950:#1d2112; --color-iron-900:#2f3818; --color-iron-800:#414b23; --color-iron-700:#596632; --color-khaki-100:#f3f0df; --color-khaki-200:#e5dfc7; --color-paper:#f8f6eb; --color-ink:#202219; --color-warning:#8b2e2e; }
+@layer base { html { background:var(--color-paper); color:var(--color-ink); } body { margin:0; min-width:320px; } }
+@media print { .no-print { display:none!important; } body { background:white; } }

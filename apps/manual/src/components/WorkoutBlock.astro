@@ -1,0 +1,90 @@
+---
+import type { WorkoutBlock as Block } from "../data/training-types";
+import { getExercise } from "../data/exercises";
+import WorkoutChecklist from "./WorkoutChecklist.astro";
+
+interface Props {
+    block: Block;
+    workoutSlug: string;
+}
+
+const { block, workoutSlug } = Astro.props;
+
+---
+
+<section class="border border-khaki-400 bg-white">
+    <div class="border-b border-khaki-400 bg-khaki-100 px-5 py-4 md:px-6">
+        <div
+            class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center"
+        >
+            <h3 class="text-xl uppercase text-iron-900">
+                {block.name}
+            </h3>
+
+            {
+                block.rounds && (
+                    <span class="field-label text-iron-700">
+                        {block.rounds} ROUNDS
+                    </span>
+                )
+            }
+        </div>
+
+        {
+            block.note && (
+                <p class="mt-2 text-sm leading-6 text-muted">{block.note}</p>
+            )
+        }
+    </div>
+
+    <div class="px-5 md:px-6">
+        {
+        block.exercises.map((prescription, exerciseIndex) => {
+                const exercise = getExercise(prescription.exercise);
+
+                const exerciseName = exercise?.name ?? prescription.exercise;
+
+                const target =
+                    prescription.type === "maximum"
+                        ? (prescription.instruction ??
+                          "Maximum clean repetitions")
+                        : prescription.type === "timed"
+                          ? (prescription.instruction ?? "Maximum clean hold")
+                          : prescription.target !== undefined
+                            ? `${prescription.sets ?? 1} × ${prescription.target} ${prescription.unit ?? ""}`.trim()
+                            : undefined;
+
+                const rest = prescription.rest
+                    ? `Rest ${prescription.rest} sec`
+                    : undefined;
+
+                const note = [target, rest, prescription.note]
+                    .filter(Boolean)
+                    .join(" · ");
+
+                return (
+                    <WorkoutChecklist
+                        label={exerciseName}
+                        detail={note}
+                        prescriptionType={prescription.type}
+                        index={exerciseIndex + 1}
+                        slug={exercise?.slug}
+                        workoutSlug={workoutSlug}
+                    />
+                );
+            })
+        }
+    </div>
+
+    {
+        block.restBetweenRounds && (
+            <div class="border-t border-khaki-400 bg-khaki-100 px-5 py-3 text-sm md:px-6">
+                <span class="field-label text-muted">Between Rounds</span>
+
+                <span class="ml-2 font-semibold text-iron-900">
+                    {block.restBetweenRounds} seconds rest
+                </span>
+            </div>
+        )
+    }
+</section>

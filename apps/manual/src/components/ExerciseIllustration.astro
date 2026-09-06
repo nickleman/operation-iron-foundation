@@ -1,0 +1,39 @@
+---
+import type { ExerciseIllustration as Illustration } from "../data/exercise-types";
+
+interface Props {
+  illustration: Illustration;
+}
+
+const { illustration } = Astro.props;
+---
+
+<figure class="exercise-illustration">
+  <div
+    class="overflow-hidden border border-khaki-400 bg-white shadow-sm print:shadow-none"
+  >
+    <img
+      src={illustration.src}
+      alt={illustration.alt}
+      loading="lazy"
+      decoding="async"
+      class="mx-auto block max-h-162.5 w-full object-contain"
+    />
+  </div>
+
+  {
+    (illustration.caption || illustration.credit) && (
+      <figcaption class="mt-3 flex flex-col gap-1 font-ui text-xs leading-5 text-muted sm:flex-row sm:justify-between">
+        {illustration.caption && (
+          <span>{illustration.caption}</span>
+        )}
+
+        {illustration.credit && (
+          <span class="sm:text-right">
+            {illustration.credit}
+          </span>
+        )}
+      </figcaption>
+    )
+  }
+</figure>

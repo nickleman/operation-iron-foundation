@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="Page Not Found"
+    description="The requested Operation Iron Foundation page could not be found."
+>
+    <main class="mx-auto max-w-4xl px-6 py-16">
+        <section class="border-2 border-iron-border bg-paper p-8 text-center">
+            <p
+                class="mb-2 text-sm font-bold uppercase tracking-[0.2em] text-iron-muted"
+            >
+                Field Manual // Error 404
+            </p>
+
+            <h1
+                class="mb-4 text-4xl font-black uppercase tracking-wide text-iron-ink"
+            >
+                Page Not Found
+            </h1>
+
+            <p class="mx-auto mb-8 max-w-xl text-iron-muted">
+                The requested training or reference page does not exist. Return
+                to the field manual and continue the mission.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <a
+                    href="/"
+                    class="border border-iron-border bg-iron-olive-dark px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:opacity-90"
+                >
+                    Return to Manual
+                </a>
+
+                <a
+                    href="/training/"
+                    class="border border-iron-border px-5 py-3 text-sm font-bold uppercase tracking-wider text-iron-ink transition hover:bg-khaki-100"
+                >
+                    Training Program
+                </a>
+
+                <a
+                    href="/exercise/"
+                    class="border border-iron-border px-5 py-3 text-sm font-bold uppercase tracking-wider text-iron-ink transition hover:bg-khaki-100"
+                >
+                    Exercise Encyclopedia
+                </a>
+            </div>
+        </section>
+    </main>
+</BaseLayout>

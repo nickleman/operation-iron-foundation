@@ -1,0 +1,41 @@
+---
+import type { WarmupItem } from "../data/training-types";
+import WorkoutChecklist from "./WorkoutChecklist.astro";
+
+interface Props {
+  items: WarmupItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="border border-khaki-400 bg-white px-5 md:px-6">
+  {
+    items.map((item) => {
+      const duration =
+        item.duration !== undefined
+          ? `${item.duration} ${item.unit ?? "seconds"}`
+          : undefined;
+
+      const reps =
+        item.reps !== undefined
+          ? `${item.reps} reps`
+          : undefined;
+
+      const detail = [
+        duration,
+        reps,
+        item.note
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      return (
+        <WorkoutChecklist
+          label={item.name}
+          detail={detail}
+        />
+      );
+    })
+  }
+</div>

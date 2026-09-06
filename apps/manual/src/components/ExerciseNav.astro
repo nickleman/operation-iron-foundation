@@ -1,0 +1,59 @@
+---
+import type { Exercise } from "../data/exercise-types";
+
+interface Props {
+  previous?: Exercise;
+  next?: Exercise;
+}
+
+const { previous, next } = Astro.props;
+---
+
+<nav
+  aria-label="Exercise navigation"
+  class="mx-auto grid max-w-6xl border-t border-khaki-400 md:grid-cols-2"
+>
+  {
+    previous ? (
+      <a
+        href={`/exercise/${previous.slug}/`}
+        class="group border-b border-khaki-400 px-6 py-6 transition hover:bg-khaki-100 md:border-b-0 md:border-r md:px-10"
+      >
+        <span class="field-label text-muted">
+          Previous Exercise
+        </span>
+
+        <span class="mt-2 block text-sm font-bold uppercase tracking-wider text-iron-600">
+          Exercise {previous.number}
+        </span>
+
+        <span class="mt-1 block text-2xl uppercase text-iron-900">
+          ← {previous.name}
+        </span>
+      </a>
+    ) : (
+      <div class="hidden md:block" />
+    )
+  }
+
+  {
+    next ? (
+      <a
+        href={`/exercise/${next.slug}/`}
+        class="group px-6 py-6 text-left transition hover:bg-khaki-100 md:px-10 md:text-right"
+      >
+        <span class="field-label text-muted">
+          Next Exercise
+        </span>
+
+        <span class="mt-2 block text-sm font-bold uppercase tracking-wider text-iron-600">
+          Exercise {next.number}
+        </span>
+
+        <span class="mt-1 block text-2xl uppercase text-iron-900">
+          {next.name} →
+        </span>
+      </a>
+    ) : null
+  }
+</nav>

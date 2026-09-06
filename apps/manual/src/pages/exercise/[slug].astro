@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ExerciseNav from "../../components/ExerciseNav.astro";
+import ExercisePage from "../../components/ExercisePage.astro";
+import { exercises } from "../../data/exercises";
+import { phase1Workouts } from "../../data/phase-1";
+
+export function getStaticPaths() {
+    return exercises.map((exercise) => ({
+        params: {
+            slug: exercise.slug,
+        },
+        props: {
+            exercise,
+        },
+    }));
+}
+
+const { exercise } = Astro.props;
+
+const usedInWorkouts = phase1Workouts.filter((workout) =>
+    workout.blocks.some((block) =>
+        block.exercises.some(
+            (prescription) => prescription.exercise === exercise.slug,
+        ),
+    ),
+);
+
+const exerciseIndex = exercises.findIndex(
+    (item) => item.slug === exercise.slug,
+);
+
+const previous = exerciseIndex > 0 ? exercises[exerciseIndex - 1] : undefined;
+
+const next =
+    exerciseIndex < exercises.length - 1
+        ? exercises[exerciseIndex + 1]
+        : undefined;
+---
+
+<BaseLayout
+    title={exercise.name}
+    description={exercise.subtitle}
+    section="Exercise Encyclopedia"
+    number={exercise.number}
+>
+    <ExercisePage exercise={exercise} />
+
+    {
+        usedInWorkouts.length > 0 && (
+            <section class="border-t border-khaki-400 bg-khaki-100">
+                <div class="mx-auto max-w-6xl px-6 py-10 md:px-10">
+                    <p class="field-label text-iron-700">Training Reference</p>
+
+                    <h2 class="mt-1 text-2xl uppercase text-iron-900">
+                        Used In Training
+                    </h2>
+
+                    <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                        This movement is currently prescribed in the following
+                        Phase 1 training sessions.
+                    </p>
+
+                    <div class="mt-6 grid gap-3 md:grid-cols-2">
+                        {usedInWorkouts.map((workout) => (
+                            <a
+                                href={`/training/${workout.slug}/`}
+                                class="border border-khaki-400 bg-white p-4 transition hover:border-iron-700 hover:bg-khaki-100"
+                            >
+                                <div class="flex items-start gap-4">
+                                    <div class="shrink-0 bg-iron-900 px-2 py-1 text-xs font-bold text-white">
+                                        W{workout.week} D{workout.day}
+                                    </div>
+
+                                    <div class="min-w-0">
+                                        <h3 class="font-bold uppercase text-iron-900">
+                                            {workout.title}
+                                        </h3>
+
+                                        <p class="mt-1 text-sm text-muted">
+                                            {workout.mission}
+                                        </p>
+                                    </div>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        )
+    }
+
+    <ExerciseNav previous={previous} next={next} />
+</BaseLayout>

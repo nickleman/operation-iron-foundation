@@ -1,0 +1,33 @@
+---
+interface Props {
+  difficulty: string;
+  equipment: string;
+  primary: string;
+  secondary?: string;
+}
+
+const {
+  difficulty,
+  equipment,
+  primary,
+  secondary
+} = Astro.props;
+
+const items = [
+  ["Difficulty", difficulty],
+  ["Equipment", equipment],
+  ["Primary", primary],
+  ...(secondary ? [["Secondary", secondary]] : [])
+];
+---
+
+<div class="grid gap-px overflow-hidden border border-khaki-400 bg-khaki-400 sm:grid-cols-2 lg:grid-cols-4">
+  {
+    items.map(([label, value]) => (
+      <div class="bg-paper px-5 py-4">
+        <p class="field-label text-iron-700">{label}</p>
+        <p class="mt-1 font-ui text-sm font-bold uppercase">{value}</p>
+      </div>
+    ))
+  }
+</div>

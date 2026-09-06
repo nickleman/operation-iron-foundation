@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "Coach's Notes" } = Astro.props;
+---
+
+<aside
+  class="my-6 border-l-8 border-field-green bg-[#eef5ec] p-6 print:bg-white"
+>
+  <p class="field-label text-[#2f5d3a]">{title}</p>
+
+  <div class="mt-3 leading-7">
+    <slot />
+  </div>
+</aside>

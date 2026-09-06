@@ -1,0 +1,208 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="Training History"
+    description="Review completed training sessions and recorded results."
+    section="Training Record"
+>
+    <main>
+        <div class="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
+            <header class="mb-10">
+                <div
+                    class="text-xs font-bold uppercase tracking-[0.16em]
+                 text-(--iron-olive)"
+                >
+                    Training Record
+                </div>
+
+                <h1
+                    class="mt-2 text-3xl font-bold uppercase tracking-wide
+                 text-(--iron-ink)"
+                >
+                    Training History
+                </h1>
+
+                <p
+                    class="mt-3 max-w-2xl text-sm leading-6
+                 text-(--iron-muted)"
+                >
+                    Review completed sessions, recorded effort, and assessment
+                    results. Use the record to identify trends rather than chase
+                    isolated numbers.
+                </p>
+            </header>
+
+            <div id="history-root">
+                <div
+                    class="rounded-xl border border-(--iron-border)
+                 bg-(--iron-paper) p-6 text-sm
+                 text-(--iron-muted)"
+                >
+                    Loading training history…
+                </div>
+            </div>
+        </div>
+    </main>
+</BaseLayout>
+
+<script>
+    import { loadTrainingHistory } from "../../lib/training-records";
+    import { workoutCatalog } from "../../data/workout-catalog";
+
+    const root = document.querySelector<HTMLElement>("#history-root");
+
+    if (root) {
+        const history = loadTrainingHistory();
+
+        if (history.length === 0) {
+            root.innerHTML = `
+        <div class="rounded-xl border border-[var(--iron-border)]
+                    bg-[var(--iron-paper)] p-8 text-center">
+          <div class="text-sm font-bold uppercase tracking-wide
+                      text-[var(--iron-ink)]">
+            No Training Records
+          </div>
+
+          <p class="mx-auto mt-2 max-w-md text-sm leading-6
+                    text-[var(--iron-muted)]">
+            Complete a workout and save your After Action Report.
+            Your completed sessions will appear here.
+          </p>
+        </div>
+      `;
+        } else {
+            const workoutMap = new Map(
+                workoutCatalog.map((workout) => [workout.slug, workout]),
+            );
+            root.innerHTML = `
+        <div class="overflow-hidden rounded-xl border
+                    border-[var(--iron-border)]
+                    bg-[var(--iron-paper)]">
+
+          <div class="border-b border-[var(--iron-border)]
+                      bg-[var(--iron-olive)] px-5 py-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-white/70">
+              Session Log
+            </div>
+
+            <div class="mt-1 text-lg font-bold uppercase
+                        tracking-wide text-white">
+              ${history.length} Recorded Session${history.length === 1 ? "" : "s"}
+            </div>
+          </div>
+
+          <div class="divide-y divide-[var(--iron-border)]">
+            ${history
+                .map((entry) => {
+                    const workout = workoutMap.get(entry.workoutSlug);
+
+                    const title = workout?.title ?? entry.workoutSlug;
+
+                    const date = new Date(entry.updatedAt).toLocaleDateString();
+
+                    return `
+                <article class="px-5 py-5 md:px-6">
+                  <div class="flex flex-col gap-4
+                              md:flex-row md:items-start
+                              md:justify-between">
+
+                    <div>
+                        <div class="text-xs font-bold uppercase
+                                    tracking-[0.12em]
+                                    text-[var(--iron-muted)]">
+                          ${
+                              workout
+                                  ? `Phase ${workout.phase} · Week ${workout.week} · Day ${workout.day}`
+                                  : "Training Session"
+                          }
+                        </div>
+
+                        <h2 class="mt-1 text-base font-bold
+                                   text-[var(--iron-ink)]">
+                          <a
+                            href="/training/${entry.workoutSlug}/"
+                            class="transition hover:text-[var(--iron-olive)]"
+                          >
+                          ${title}
+                          </a>
+                        </h2>
+
+                        <div class="mt-1 text-sm
+                                    text-[var(--iron-muted)]">
+                          ${date}
+                        </div>
+                      ${
+                          entry.effort
+                              ? `<div class="mt-1 text-sm
+                                       text-[var(--iron-muted)]">
+                               Effort: ${entry.effort}
+                             </div>`
+                              : ""
+                      }
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3
+                                text-center">
+
+                      <div>
+                        <div class="text-[0.65rem] font-bold
+                                    uppercase tracking-wider
+                                    text-[var(--iron-muted)]">
+                          Push-Ups
+                        </div>
+                        <div class="mt-1 font-bold
+                                    text-[var(--iron-ink)]">
+                          ${entry.pushUps || "—"}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="text-[0.65rem] font-bold
+                                    uppercase tracking-wider
+                                    text-[var(--iron-muted)]">
+                          Plank
+                        </div>
+                        <div class="mt-1 font-bold
+                                    text-[var(--iron-ink)]">
+                          ${entry.plank || "—"}
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="text-[0.65rem] font-bold
+                                    uppercase tracking-wider
+                                    text-[var(--iron-muted)]">
+                          Squats
+                        </div>
+                        <div class="mt-1 font-bold
+                                    text-[var(--iron-ink)]">
+                          ${entry.airSquats || "—"}
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                  ${
+                      entry.notes
+                          ? `<div class="mt-4 border-l-2
+                                   border-[var(--iron-olive)]
+                                   pl-3 text-sm leading-6
+                                   text-[var(--iron-muted)]">
+                           ${entry.notes}
+                         </div>`
+                          : ""
+                  }
+                </article>
+              `;
+                })
+                .join("")}
+          </div>
+        </div>
+      `;
+        }
+    }
+</script>

@@ -1,0 +1,447 @@
+---
+interface Props {
+    workoutSlug: string;
+}
+
+const { workoutSlug } = Astro.props;
+---
+
+<section
+    class="overflow-hidden rounded-xl border border-(--iron-border)
+         bg-(--iron-paper) shadow-sm"
+    aria-labelledby="mission-complete-title"
+    data-mission-complete
+    data-workout-slug={workoutSlug}
+    data-completed="false"
+>
+    <div
+        class="border-b
+    border-(--iron-border)
+    bg-(--iron-olive)
+    px-5
+    py-5
+    md:px-6"
+    >
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <div
+                    class="text-xs font-bold uppercase tracking-[0.16em]
+                   text-white/70"
+                >
+                    After Action Report
+                </div>
+
+                <h2
+                    id="mission-complete-title"
+                    class="mt-1 text-xl font-bold uppercase tracking-wide text-white"
+                >
+                    Mission Complete
+                </h2>
+            </div>
+
+            {
+                /*
+                Completion state is updated by the client-side script.
+            */
+            }
+            <div
+                id="mission-complete-indicator"
+                class="hidden shrink-0 border border-white/40 px-3 py-2
+               text-xs font-bold uppercase tracking-[0.12em] text-white"
+                aria-live="polite"
+            >
+                ✓ Recorded
+            </div>
+
+            <div
+                class="hidden shrink-0 text-right text-xs font-bold uppercase
+               tracking-[0.12em] text-white/60 sm:block"
+            >
+                Record<br />
+                &amp; Review
+            </div>
+        </div>
+    </div>
+
+    <div class="px-5 pt-5 md:px-6">
+        <p class="text-sm leading-6 text-(--iron-muted)">
+            Record your results before moving on. Consistent, honest records are
+            more valuable than perfect numbers.
+        </p>
+    </div>
+
+    <!-- Session Status -->
+    <div class="grid gap-5 px-5 pt-5 md:grid-cols-2 md:px-6">
+        <label class="block">
+            <span
+                class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+            >
+                Completion
+            </span>
+
+            <span
+                id="mission-complete-status"
+                class="mt-2 flex items-center gap-3"
+            >
+                <input
+                    id="mission-complete-checkbox"
+                    type="checkbox"
+                    class="h-5 w-5 rounded border-(--iron-border) focus:ring-2 focus:ring(--iron-olive) focus:ring-offset-2"
+                />
+
+                <span class="text-sm font-medium text-(--iron-ink)">
+                    Training session completed
+                </span>
+
+                <span
+                    id="mission-completion-label"
+                    class="text-xs font-bold uppercase tracking-wider text-(--iron-muted)"
+                    aria-live="polite"
+                >
+                    Incomplete
+                </span>
+            </span>
+        </label>
+
+        <label class="block">
+            <span
+                class="text-xs font-bold uppercase tracking-[0.12em]
+               text-(--iron-muted)"
+            >
+                Effort
+            </span>
+
+            <select
+                id="mission-effort"
+                class="mt-2 w-full rounded-md border border-(--iron-border)
+                       bg-white px-3 py-2 text-sm text-(--iron-ink)
+                       focus:border-(--iron-olive) focus:outline-none focus:ring-2
+                       focus:ring-(--iron-olive) focus:ring-offset-1"
+            >
+                <option value="">Select effort</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Hard">Hard</option>
+                <option value="Very Hard">Very Hard</option>
+            </select>
+        </label>
+    </div>
+
+    <!-- Results -->
+    <div class="mx-5 mt-6 border-t border-(--iron-border) pt-5 md:mx-6">
+        <div
+            class="text-xs font-bold uppercase tracking-[0.12em]
+             text-(--iron-muted)"
+        >
+            Results
+        </div>
+
+        <div class="mt-3 grid gap-4 sm:grid-cols-3">
+            <label class="block">
+                <span class="text-xs font-semibold text-(--iron-muted)">
+                    Push-Ups
+                </span>
+
+                <input
+                    id="mission-push-ups"
+                    type="text"
+                    inputmode="numeric"
+                    class="mt-1 w-full rounded-md border border-(--iron-border)
+                 bg-white px-3 py-2 text-sm text-(--iron-ink)
+                 placeholder:text-(--iron-muted)"
+                    placeholder="—"
+                />
+            </label>
+
+            <label class="block">
+                <span class="text-xs font-semibold text-(--iron-muted)">
+                    Plank
+                </span>
+
+                <input
+                    id="mission-plank"
+                    type="text"
+                    class="mt-1 w-full rounded-md border border-(--iron-border)
+                 bg-white px-3 py-2 text-sm text-(--iron-ink)
+                 placeholder:text-(--iron-muted)"
+                    placeholder="mm:ss"
+                />
+            </label>
+
+            <label class="block">
+                <span class="text-xs font-semibold text-(--iron-muted)">
+                    Air Squats
+                </span>
+
+                <input
+                    id="mission-air-squats"
+                    type="text"
+                    inputmode="numeric"
+                    class="mt-1 w-full rounded-md border border-(--iron-border)
+                 bg-white px-3 py-2 text-sm text-(--iron-ink)
+                 placeholder:text-(--iron-muted)"
+                    placeholder="—"
+                />
+            </label>
+        </div>
+    </div>
+
+    <!-- Mission Notes -->
+    <div class="px-5 py-6 md:px-6">
+        <label
+            class="block text-xs font-bold uppercase tracking-[0.12em]
+             text-(--iron-muted)"
+            for="mission-notes"
+        >
+            Mission Notes
+        </label>
+
+        <textarea
+            id="mission-notes"
+            rows="4"
+            class="mt-2 w-full rounded-md border border-(--iron-border)
+             bg-white px-3 py-2 text-sm text-(--iron-ink)
+             placeholder:text-(--iron-muted)"
+            placeholder="Record anything important about today's session..."
+        ></textarea>
+
+        <div
+            class="mt-3 border-l-2 border-(--iron-olive) pl-3
+             text-xs leading-5 text-(--iron-muted)"
+        >
+            <strong class="font-bold text-(--iron-ink)">
+                Coach's Reminder:
+            </strong>
+            Record the result you actually achieved—not the result you intended to
+            achieve.
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div
+        class="flex flex-col gap-3 border-t border-(--iron-border)
+           bg-(--iron-paper-dark) px-5 py-4
+           sm:flex-row sm:items-center sm:justify-between md:px-6"
+    >
+        <div
+            id="mission-status"
+            class="text-xs font-semibold text-(--iron-muted)"
+            aria-live="polite"
+        >
+            No record saved
+        </div>
+
+        <div class="flex gap-2">
+            <button
+                id="mission-clear"
+                type="button"
+                class="rounded-md border border-(--iron-border)
+               bg-white px-4 py-2 text-sm font-semibold
+               text-(--iron-ink) transition hover:bg-(--iron-paper)
+               focus:outline-none focus:ring-2 focus:ring-(--iron-olive) focus:ring-offset-2"
+            >
+                Clear
+            </button>
+
+            <button
+                id="mission-save"
+                type="button"
+                class="rounded-md bg-(--iron-olive) px-4 py-2
+               text-sm font-bold text-white transition
+               hover:bg-(--iron-olive-dark)
+               focus:outline-none focus:ring-2 focus:ring-(--iron-olive) focus:ring-offset-2"
+            >
+                Save Record
+            </button>
+        </div>
+    </div>
+
+    <script>
+        import {
+            clearTrainingRecord,
+            loadTrainingRecord,
+            saveTrainingRecord,
+        } from "../lib/training-records";
+
+        const container = document.querySelector<HTMLElement>(
+            "[data-mission-complete]",
+        );
+
+        if (container) {
+            const workoutSlug = container.dataset.workoutSlug;
+
+            if (workoutSlug) {
+                const slug = workoutSlug;
+                const completed = container.querySelector<HTMLInputElement>(
+                    "#mission-complete-checkbox",
+                );
+
+                const completionLabel = container.querySelector<HTMLElement>(
+                    "#mission-completion-label",
+                );
+
+                const effort =
+                    container.querySelector<HTMLSelectElement>(
+                        "#mission-effort",
+                    );
+
+                const pushUps =
+                    container.querySelector<HTMLInputElement>(
+                        "#mission-push-ups",
+                    );
+
+                const plank =
+                    container.querySelector<HTMLInputElement>("#mission-plank");
+
+                const airSquats = container.querySelector<HTMLInputElement>(
+                    "#mission-air-squats",
+                );
+
+                const notes =
+                    container.querySelector<HTMLTextAreaElement>(
+                        "#mission-notes",
+                    );
+
+                const saveButton =
+                    container.querySelector<HTMLButtonElement>("#mission-save");
+
+                const clearButton =
+                    container.querySelector<HTMLButtonElement>(
+                        "#mission-clear",
+                    );
+
+                const status =
+                    container.querySelector<HTMLElement>("#mission-status");
+
+                const completionIndicator =
+                    container.querySelector<HTMLElement>(
+                        "#mission-complete-indicator",
+                    );
+                function updateStatus(message: string): void {
+                    if (status) {
+                        status.textContent = message;
+                    }
+                }
+                function updateCompletionState(completedState: boolean): void {
+                    container?.setAttribute(
+                        "data-completed",
+                        String(completedState),
+                    );
+
+                    if (completionLabel) {
+                        completionLabel.textContent = completedState
+                            ? "Complete"
+                            : "Incomplete";
+                    }
+                }
+                function getRecordStatus(completedState: boolean): string {
+                    return completedState
+                        ? "Record saved · Session complete"
+                        : "Record saved · Session incomplete";
+                }
+                function updateCompletionIndicator(isCompleted: boolean): void {
+                    completionIndicator?.classList.toggle(
+                        "hidden",
+                        !isCompleted,
+                    );
+                }
+                function restore(): void {
+                    const record = loadTrainingRecord(slug);
+
+                    if (!record) {
+                        updateStatus("No record saved");
+                        return;
+                    }
+
+                    if (completed) {
+                        completed.checked = record.completed;
+                    }
+
+                    updateCompletionState(record.completed);
+
+                    updateCompletionIndicator(record.completed);
+
+                    if (effort) {
+                        effort.value = record.effort;
+                    }
+
+                    if (pushUps) {
+                        pushUps.value = record.pushUps;
+                    }
+
+                    if (plank) {
+                        plank.value = record.plank;
+                    }
+
+                    if (airSquats) {
+                        airSquats.value = record.airSquats;
+                    }
+
+                    if (notes) {
+                        notes.value = record.notes;
+                    }
+
+                    updateStatus(
+                        `${getRecordStatus(record.completed)} · Last saved ${new Date(
+                            record.updatedAt,
+                        ).toLocaleString()}`,
+                    );
+                }
+
+                saveButton?.addEventListener("click", () => {
+                    const completedState = completed?.checked ?? false;
+
+                    updateCompletionState(completedState);
+
+                    saveTrainingRecord(slug, {
+                        completed: completedState,
+                        effort: effort?.value ?? "",
+                        pushUps: pushUps?.value ?? "",
+                        plank: plank?.value ?? "",
+                        airSquats: airSquats?.value ?? "",
+                        notes: notes?.value ?? "",
+                        updatedAt: new Date().toISOString(),
+                    });
+
+                    updateCompletionIndicator(completed?.checked ?? false);
+
+                    updateStatus(getRecordStatus(completed?.checked ?? false));
+                });
+
+                clearButton?.addEventListener("click", () => {
+                    clearTrainingRecord(slug);
+
+                    if (completed) {
+                        completed.checked = false;
+                    }
+
+                    updateCompletionState(false);
+
+                    if (effort) {
+                        effort.value = "";
+                    }
+
+                    if (pushUps) {
+                        pushUps.value = "";
+                    }
+
+                    if (plank) {
+                        plank.value = "";
+                    }
+
+                    if (airSquats) {
+                        airSquats.value = "";
+                    }
+
+                    if (notes) {
+                        notes.value = "";
+                    }
+
+                    updateStatus("Record cleared");
+                });
+
+                restore();
+            }
+        }
+    </script>
+</section>

@@ -1,0 +1,35 @@
+---
+import type { RecoveryItem } from "../data/training-types";
+import WorkoutChecklist from "./WorkoutChecklist.astro";
+
+interface Props {
+  items: RecoveryItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="border border-khaki-400 bg-white px-5 md:px-6">
+  {
+    items.map((item) => {
+      const duration =
+        item.duration !== undefined
+          ? `${item.duration} ${item.unit ?? "minutes"}`
+          : undefined;
+
+      const detail = [
+        duration,
+        item.note
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      return (
+        <WorkoutChecklist
+          label={item.name}
+          detail={detail}
+        />
+      );
+    })
+  }
+</div>

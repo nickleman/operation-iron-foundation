@@ -1,0 +1,463 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="Training Progress"
+    description="Review training assessment trends and personal progress."
+    section="Training Record"
+    number="PR"
+>
+    <main>
+        <div class="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
+            <header class="mb-10">
+                <div
+                    class="text-xs font-bold uppercase tracking-[0.16em]
+                 text-(--iron-olive)"
+                >
+                    Training Record
+                </div>
+
+                <h1
+                    class="mt-2 text-3xl font-bold uppercase tracking-wide
+                 text-(--iron-ink)"
+                >
+                    Progress
+                </h1>
+
+                <p
+                    class="mt-3 max-w-2xl text-sm leading-6
+                 text-(--iron-muted)"
+                >
+                    Track assessment results over time and identify meaningful
+                    improvements in strength, endurance, and work capacity.
+                </p>
+            </header>
+
+            <!-- Mission Brief -->
+            <section
+                class="mb-8 overflow-hidden rounded-xl
+               border border-(--iron-border)
+               bg-(--iron-paper)"
+            >
+                <div
+                    class="border-b border-(--iron-border)
+                 bg-(--iron-olive) px-5 py-3 md:px-6"
+                >
+                    <div
+                        class="text-xs font-bold uppercase tracking-[0.14em]
+                   text-white"
+                    >
+                        Mission Brief
+                    </div>
+                </div>
+
+                <div class="px-5 py-5 md:px-6">
+                    <p
+                        class="text-sm leading-6
+                   text-(--iron-ink)"
+                    >
+                        Progress is measured across repeated assessments. Look
+                        for consistent improvement rather than day-to-day
+                        fluctuations. Recovery, technique, and training quality
+                        matter as much as the number recorded.
+                    </p>
+                </div>
+            </section>
+
+            <div id="progress-root">
+                <div
+                    class="rounded-xl border border-(--iron-border)
+                 bg-(--iron-paper) p-6 text-sm
+                 text-(--iron-muted)"
+                >
+                    Loading progress…
+                </div>
+            </div>
+        </div>
+    </main>
+</BaseLayout>
+
+<script>
+    import { loadTrainingHistory } from "../../lib/training-records";
+    import { workoutCatalog } from "../../data/workout-catalog";
+
+    interface Metric {
+        label: string;
+        key: "pushUps" | "plank" | "airSquats";
+        unit: string;
+    }
+
+    const metrics: Metric[] = [
+        {
+            label: "Push-Ups",
+            key: "pushUps",
+            unit: "repetitions",
+        },
+        {
+            label: "Plank",
+            key: "plank",
+            unit: "duration",
+        },
+        {
+            label: "Air Squats",
+            key: "airSquats",
+            unit: "repetitions",
+        },
+    ];
+
+    const root = document.querySelector<HTMLElement>("#progress-root");
+    const workoutMap = new Map(
+        workoutCatalog.map((workout) => [workout.slug, workout]),
+    );
+    if (root) {
+        const history = loadTrainingHistory();
+
+        const records = history.filter(
+            (entry) => entry.pushUps || entry.plank || entry.airSquats,
+        );
+
+        if (records.length === 0) {
+            root.innerHTML = `
+        <div class="rounded-xl border border-[var(--iron-border)]
+                    bg-[var(--iron-paper)] p-8 text-center">
+          <div class="text-sm font-bold uppercase tracking-wide
+                      text-[var(--iron-ink)]">
+            Not Enough Data
+          </div>
+
+          <p class="mx-auto mt-2 max-w-md text-sm leading-6
+                    text-[var(--iron-muted)]">
+            Save assessment results from your workouts to begin
+            building your training history.
+          </p>
+        </div>
+      `;
+        } else {
+            const latest = records[0];
+
+            const bestFor = (key: Metric["key"]): string => {
+                const values = records
+                    .map((record) => Number(record[key]))
+                    .filter((value) => Number.isFinite(value));
+
+                if (values.length === 0) {
+                    return "—";
+                }
+
+                return String(Math.max(...values));
+            };
+
+            const firstNumeric = (key: Metric["key"]): number | null => {
+                const reversed = [...records].reverse();
+
+                for (const record of reversed) {
+                    const value = Number(record[key]);
+
+                    if (Number.isFinite(value)) {
+                        return value;
+                    }
+                }
+
+                return null;
+            };
+
+            const latestNumeric = (key: Metric["key"]): number | null => {
+                for (const record of records) {
+                    const value = Number(record[key]);
+
+                    if (Number.isFinite(value)) {
+                        return value;
+                    }
+                }
+
+                return null;
+            };
+
+            const changeFor = (key: Metric["key"]): string => {
+                const first = firstNumeric(key);
+                const current = latestNumeric(key);
+
+                if (first === null || current === null || first === 0) {
+                    return "—";
+                }
+
+                const difference = current - first;
+
+                if (difference === 0) {
+                    return "No change";
+                }
+
+                return difference > 0 ? `+${difference}` : String(difference);
+            };
+
+            root.innerHTML = `
+        <!-- Personal Bests -->
+        <section>
+          <div class="mb-4">
+            <div
+              class="text-xs font-bold uppercase tracking-[0.14em]
+                     text-[var(--iron-muted)]"
+            >
+              Personal Bests
+            </div>
+
+            <h2
+              class="mt-1 text-xl font-bold uppercase tracking-wide
+                     text-[var(--iron-ink)]"
+            >
+              Current Records
+            </h2>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-3">
+            ${metrics
+                .map(
+                    (metric) => `
+              <article
+                class="rounded-xl border
+                       border-[var(--iron-border)]
+                       bg-[var(--iron-paper)] p-5"
+              >
+                <div
+                  class="text-xs font-bold uppercase
+                         tracking-[0.12em]
+                         text-[var(--iron-muted)]"
+                >
+                  ${metric.label}
+                </div>
+
+                <div
+                  class="mt-2 text-3xl font-black
+                         text-[var(--iron-ink)]"
+                >
+                  ${bestFor(metric.key)}
+                </div>
+
+                <div
+                  class="mt-1 text-xs uppercase tracking-wider
+                         text-[var(--iron-muted)]"
+                >
+                  ${metric.unit}
+                </div>
+
+                <div
+                  class="mt-4 border-t
+                         border-[var(--iron-border)] pt-3
+                         text-xs"
+                >
+                  <span
+                    class="font-bold uppercase tracking-wider
+                           text-[var(--iron-muted)]"
+                  >
+                    Change
+                  </span>
+
+                  <span
+                    class="ml-2 font-bold
+                           text-[var(--iron-olive)]"
+                  >
+                    ${changeFor(metric.key)}
+                  </span>
+                </div>
+              </article>
+            `,
+                )
+                .join("")}
+          </div>
+        </section>
+
+        <!-- Trend -->
+        <section class="mt-10">
+          <div class="mb-4">
+            <div
+              class="text-xs font-bold uppercase tracking-[0.14em]
+                     text-[var(--iron-muted)]"
+            >
+              Performance Trend
+            </div>
+
+            <h2
+              class="mt-1 text-xl font-bold uppercase tracking-wide
+                     text-[var(--iron-ink)]"
+            >
+              Latest Assessment
+            </h2>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-xl border
+                   border-[var(--iron-border)]
+                   bg-[var(--iron-paper)]"
+          >
+            ${metrics
+                .map((metric) => {
+                    const value = Number(latest[metric.key]);
+
+                    if (!Number.isFinite(value)) {
+                        return `
+                  <div
+                    class="border-b border-[var(--iron-border)]
+                           px-5 py-5 last:border-b-0 md:px-6"
+                  >
+                    <div class="font-bold text-[var(--iron-ink)]">
+                      ${metric.label}
+                    </div>
+
+                    <div
+                      class="mt-1 text-sm
+                             text-[var(--iron-muted)]"
+                    >
+                      No recorded result.
+                    </div>
+                  </div>
+                `;
+                    }
+
+                    const best = Number(bestFor(metric.key));
+
+                    const percentage =
+                        best > 0
+                            ? Math.min(100, Math.round((value / best) * 100))
+                            : 0;
+
+                    return `
+                <div
+                  class="border-b border-[var(--iron-border)]
+                         px-5 py-5 last:border-b-0 md:px-6"
+                >
+                  <div class="flex items-baseline justify-between gap-4">
+                    <div>
+                      <div
+                        class="font-bold
+                               text-[var(--iron-ink)]"
+                      >
+                        ${metric.label}
+                      </div>
+
+                      <div
+                        class="mt-1 text-xs uppercase
+                               tracking-wider
+                               text-[var(--iron-muted)]"
+                      >
+                        ${value} ${metric.unit}
+                      </div>
+                    </div>
+
+                    <div
+                      class="text-sm font-bold
+                             text-[var(--iron-olive)]"
+                    >
+                      ${percentage}%
+                    </div>
+                  </div>
+
+                  <div
+                    class="mt-3 h-2 overflow-hidden
+                           rounded-full bg-[var(--iron-border)]"
+                    role="progressbar"
+                    aria-valuenow="${percentage}"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-label="${metric.label} progress"
+                  >
+                    <div
+                      class="h-full rounded-full
+                             bg-[var(--iron-olive)]"
+                      style="width: ${percentage}%"
+                    ></div>
+                  </div>
+                </div>
+              `;
+                })
+                .join("")}
+          </div>
+        </section>
+
+        <!-- Assessment History -->
+        <section class="mt-10">
+          <div class="mb-4">
+            <div
+              class="text-xs font-bold uppercase tracking-[0.14em]
+                     text-[var(--iron-muted)]"
+            >
+              Assessment History
+            </div>
+
+            <h2
+              class="mt-1 text-xl font-bold uppercase tracking-wide
+                     text-[var(--iron-ink)]"
+            >
+              Recorded Results
+            </h2>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-xl border
+                   border-[var(--iron-border)]
+                   bg-[var(--iron-paper)]"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr
+                    class="border-b border-[var(--iron-border)]
+                           text-xs uppercase tracking-wider
+                           text-[var(--iron-muted)]"
+                  >
+                    <th class="px-5 py-3 md:px-6">Session</th>
+                    <th class="px-5 py-3">Date</th>
+                    <th class="px-5 py-3">Push-Ups</th>
+                    <th class="px-5 py-3">Plank</th>
+                    <th class="px-5 py-3">Air Squats</th>
+                  </tr>
+                </thead>
+
+                <tbody
+                  class="divide-y
+                         divide-[var(--iron-border)]"
+                >
+                  ${records
+                      .map((entry) => {
+                          const workout = workoutMap.get(entry.workoutSlug);
+
+                          return `
+                    <tr>
+                      <td class="px-5 py-3 md:px-6">
+                        <a
+                          href="/training/${entry.workoutSlug}/"
+                          class="font-semibold text-[var(--iron-ink)]
+                          hover:text-[var(--iron-olive)]"
+                        >
+                          ${workout?.title ?? entry.workoutSlug}
+                        </a>
+                      </td>
+
+                      <td class="px-5 py-3">
+                        ${new Date(entry.updatedAt).toLocaleDateString()}
+                      </td>
+
+                      <td class="px-5 py-3 font-semibold">
+                        ${entry.pushUps || "—"}
+                      </td>
+
+                      <td class="px-5 py-3 font-semibold">
+                        ${entry.plank || "—"}
+                      </td>
+
+                      <td class="px-5 py-3 font-semibold">
+                        ${entry.airSquats || "—"}
+                      </td>
+                    </tr>
+                  `;
+                      })
+                      .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+        }
+    }
+</script>

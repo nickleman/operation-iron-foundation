@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getGraduationSummary } from "../../lib/graduation";
+
+const summary = getGraduationSummary("phase-1");
+---
+
+<BaseLayout
+    title="Training Completion"
+    description="Operation Iron Foundation training program."
+    section="Training Program"
+    number="TR"
+>
+    <main class="mx-auto max-w-5xl px-4 py-8">
+        <header class="border-b-2 border-iron-900">
+            <div
+                class="flex flex-col gap-4 py-8 md:flex-row md:items-end md:justify-between"
+            >
+                <div>
+                    <p class="field-label text-iron-700">
+                        Phase 1 / Foundations
+                    </p>
+
+                    <h1
+                        class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl"
+                    >
+                        {
+                            summary?.completed
+                                ? "Foundations Complete"
+                                : "Phase Incomplete"
+                        }
+                    </h1>
+
+                    <p class="mt-4 max-w-3xl text-lg leading-7 text-muted">
+                        Final phase status and assessment record.
+                    </p>
+                </div>
+
+                <div
+                    class="shrink-0 border border-iron-900 bg-iron-900 px-6 py-5 text-white"
+                >
+                    <p class="field-label text-khaki-200">Mission Status</p>
+
+                    <p class="mt-1 text-3xl font-bold uppercase">
+                        {summary?.completed ? "100%" : "INCOMPLETE"}
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        {
+            summary?.completed ? (
+                <div class="mt-8 space-y-8">
+                    <section>
+                        <p class="field-label text-iron-700">Mission Status</p>
+
+                        <h2 class="mt-2 text-3xl uppercase text-iron-900">
+                            Foundations Complete
+                        </h2>
+                    </section>
+
+                    <section class="border-t-2 border-iron-900 pt-6">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <h2 class="text-2xl uppercase text-iron-900">
+                                Final Assessment
+                            </h2>
+
+                            {summary.assessmentDate && (
+                                <p class="text-sm uppercase tracking-wider text-muted">
+                                    {summary.assessmentDate}
+                                </p>
+                            )}
+                        </div>
+
+                        <div class="mt-5 grid gap-4 sm:grid-cols-3">
+                            {summary.results.map((result) => (
+                                <div class="border border-iron-900 bg-paper p-5">
+                                    <p class="field-label text-iron-700">
+                                        {result.exercise}
+                                    </p>
+
+                                    <p class="mt-3 text-3xl font-bold text-iron-900">
+                                        {result.value}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+
+                    <section class="border-t-2 border-iron-900 pt-6">
+                        <p class="field-label text-iron-700">Next Objective</p>
+
+                        <h2 class="mt-2 text-3xl uppercase text-iron-900">
+                            {summary.nextPhaseName ?? "Phase 2"}
+                        </h2>
+
+                        <p class="mt-3 max-w-2xl text-muted">
+                            Phase 1 is complete. Proceed to the next training
+                            objective.
+                        </p>
+                    </section>
+                </div>
+            ) : (
+                <section class="mt-8 border border-iron-900 bg-paper p-6">
+                    <p class="field-label text-iron-700">Mission Status</p>
+
+                    <h2 class="mt-2 text-2xl uppercase text-iron-900">
+                        Phase Incomplete
+                    </h2>
+
+                    <p class="mt-3 text-muted">
+                        Complete all Phase 1 missions and the final assessment
+                        to close the training cycle.
+                    </p>
+                </section>
+            )
+        }
+    </main>
+</BaseLayout>
