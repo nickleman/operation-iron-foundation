@@ -10,9 +10,10 @@ import WorkoutRecovery from "../../components/WorkoutRecovery.astro";
 import WorkoutSection from "../../components/WorkoutSection.astro";
 import WorkoutWarmup from "../../components/WorkoutWarmup.astro";
 import { phase1Workouts } from "../../data/phase-1";
+import { phase2Workouts } from "../../data/phase-2";
 
 export function getStaticPaths() {
-    return phase1Workouts.map((workout) => ({
+return [...phase1Workouts, ...phase2Workouts].map((workout) => ({
         params: {
             slug: workout.slug,
         },
