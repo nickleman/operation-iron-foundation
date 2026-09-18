@@ -12074,7 +12074,9 @@ with the catalog remaining data-driven.
 
 Great. **2.5A — Phase-Aware Training Catalog** is next.
 
-We’ll start with inspection only, then make the smallest targeted change. The goal of 2.5A is to establish the catalog as explicitly phase-aware without prematurely changing the dashboard UX—that comes in 2.5E.
+We’ll start with inspection only, then make the smallest targeted change. The
+goal of 2.5A is to establish the catalog as explicitly phase-aware without
+prematurely changing the dashboard UX—that comes in 2.5E.
 
 ##### First, inspect the current catalog
 
@@ -12090,7 +12092,8 @@ Then:
 sed -n '1,220p' apps/manual/src/data/training-types.ts
 ```
 
-And finally, show where the training dashboard currently consumes `workoutCatalog`:
+And finally, show where the training dashboard currently consumes
+`workoutCatalog`:
 
 ```bash
 grep -R -nE 'workoutCatalog|phase1Workouts|phase2Workouts' \
@@ -12101,22 +12104,30 @@ grep -R -nE 'workoutCatalog|phase1Workouts|phase2Workouts' \
   --include='*.ts'
 ```
 
-**Don't change anything yet.** We'll use the actual current code to determine whether 2.5A needs a data-model/catalog change or whether the existing Phase 2 integration already satisfies the milestone.
+**Don't change anything yet.** We'll use the actual current code to determine
+whether 2.5A needs a data-model/catalog change or whether the existing Phase 2
+integration already satisfies the milestone.
 
-This inspection shows that **the catalog itself is already phase-aware enough for 2.5A at the data level**:
+This inspection shows that **the catalog itself is already phase-aware enough
+for 2.5A at the data level**:
 
 * `workoutCatalog` explicitly combines Phase 1 and Phase 2.
 * Each catalog entry carries `phase`, `week`, and `day`.
 * `getWorkoutBySlug()` operates across both phases.
-* The training index already groups the actual workouts into Phase 1 / Foundations and Phase 2 / Development.
+* The training index already groups the actual workouts into Phase 1 /
+Foundations and Phase 2 / Development.
 
-However, there is one important gap: **the navigation component is still Phase-1-only**. `TrainingNav.astro` imports only `phase1Workouts` and calculates previous/next/index against that array.
+However, there is one important gap: **the navigation component is still
+Phase-1-only**. `TrainingNav.astro` imports only `phase1Workouts` and calculates
+previous/next/index against that array.
 
-That may become a 2.5B concern, but it also tells us not to unnecessarily modify the catalog for 2.5A.
+That may become a 2.5B concern, but it also tells us not to unnecessarily modify
+the catalog for 2.5A.
 
 ##### 2.5A assessment
 
-The current `workout-catalog.ts` already satisfies the intended phase-aware catalog model. I don't see a justified code change for 2.5A.
+The current `workout-catalog.ts` already satisfies the intended phase-aware
+catalog model. I don't see a justified code change for 2.5A.
 
 Let's mechanically verify the catalog itself before calling it complete.
 
@@ -12128,7 +12139,8 @@ import("./apps/manual/src/data/workout-catalog.ts").catch(() => process.exit(1))
 '
 ```
 
-Actually, because this is TypeScript and Astro's module environment may not make that command useful, **skip that one**.
+Actually, because this is TypeScript and Astro's module environment may not make
+that command useful, **skip that one**.
 
 Instead use the project's existing tooling:
 
@@ -12143,9 +12155,12 @@ grep -nE 'phase1Workouts|phase2Workouts|phase:|week:|day:|getWorkoutBySlug' \
   apps/manual/src/data/workout-catalog.ts
 ```
 
-We already have the substantive inspection, so the important question is whether the existing implementation remains clean.
+We already have the substantive inspection, so the important question is whether
+the existing implementation remains clean.
 
-If `pnpm check` is **0/0/0**, I would mark **2.5A PASS with no code changes** and move directly to **2.5B — Phase Navigation**, where the Phase-1-only `TrainingNav` becomes the concrete issue we need to address.
+If `pnpm check` is **0/0/0**, I would mark **2.5A PASS with no code changes**
+and move directly to **2.5B — Phase Navigation**, where the Phase-1-only
+`TrainingNav` becomes the concrete issue we need to address.
 
 **2.5A — PASS.** ✅
 
@@ -12160,13 +12175,17 @@ The verification is clean:
 * `getWorkoutBySlug()` operates against the combined catalog.
 * No unnecessary data-model changes were needed.
 
-So we preserve the existing implementation rather than changing code simply to mark the milestone.
+So we preserve the existing implementation rather than changing code simply to
+mark the milestone.
 
 ##### Next: 2.5B — Phase Navigation
 
-There is already a concrete issue to address: `TrainingNav.astro` is still explicitly based on `phase1Workouts`. That means navigation on a Phase 2 workout cannot correctly traverse the full training program.
+There is already a concrete issue to address: `TrainingNav.astro` is still
+explicitly based on `phase1Workouts`. That means navigation on a Phase 2 workout
+cannot correctly traverse the full training program.
 
-For 2.5B, we'll inspect that component and the way it's invoked from the workout page, then make navigation phase-aware while preserving the existing UI.
+For 2.5B, we'll inspect that component and the way it's invoked from the workout
+page, then make navigation phase-aware while preserving the existing UI.
 
 Start with:
 
@@ -12194,7 +12213,115 @@ without making the interface unnecessarily complicated.
 
 #### Results
 
+This confirms the issue cleanly. `TrainingNav` is hard-coded to Phase 1 in four
+places:
 
+* imports `phase1Workouts`
+* finds the current workout only in Phase 1
+* derives previous/next from Phase 1
+* displays `of ${phase1Workouts.length}`
+
+There is also a stale Phase 1-specific label:
+
+> `Review all Phase 1 missions`
+
+For **2.5B**, the right fix is to make the navigation use the same combined
+catalog we established in 2.5A. We don't need to change the component's visual
+structure.
+
+##### Targeted change
+
+In `TrainingNav.astro`:
+
+1. Replace the Phase 1 import with `workoutCatalog`.
+2. Use `workoutCatalog` for current/previous/next/position.
+3. Change the center description to refer to the complete program.
+
+You can make those changes directly:
+
+```diff
+- import { phase1Workouts } from "../data/phase-1";
++ import { workoutCatalog } from "../data/workout-catalog";
+  import { loadTrainingRecord } from "../lib/training-records";
+
+  interface Props {
+      currentSlug: string;
+  }
+
+  const { currentSlug } = Astro.props;
+
+  const currentRecord = loadTrainingRecord(currentSlug);
+  const currentCompleted = currentRecord?.completed ?? false;
+
+- const currentIndex = phase1Workouts.findIndex(
++ const currentIndex = workoutCatalog.findIndex(
+      (workout) => workout.slug === currentSlug,
+  );
+
+- const currentWorkout = currentIndex >= 0 ? phase1Workouts[currentIndex] : null;
++ const currentWorkout =
++     currentIndex >= 0 ? workoutCatalog[currentIndex] : null;
+
+  const previousWorkout =
+-     currentIndex > 0 ? phase1Workouts[currentIndex - 1] : null;
++     currentIndex > 0 ? workoutCatalog[currentIndex - 1] : null;
+
+  const nextWorkout =
+-     currentIndex >= 0 && currentIndex < phase1Workouts.length - 1
+-         ? phase1Workouts[currentIndex + 1]
++     currentIndex >= 0 && currentIndex < workoutCatalog.length - 1
++         ? workoutCatalog[currentIndex + 1]
+          : null;
+
+  const position =
+-     currentIndex >= 0 ? `${currentIndex + 1} of ${phase1Workouts.length}` : "";
++     currentIndex >= 0 ? `${currentIndex + 1} of ${workoutCatalog.length}` : "";
+```
+
+And change:
+
+```diff
+- <p class="mt-1 text-sm text-muted">Review all Phase 1 missions</p>
++ <p class="mt-1 text-sm text-muted">Review all training missions</p>
+```
+
+That's deliberately all we're changing for now.
+
+##### Why this is the correct boundary
+
+The catalog now has **40 missions**: 20 Phase 1 + 20 Phase 2. Navigation will
+therefore become:
+
+**Phase 1 W1D1 → ... → Phase 1 W4D5 → Phase 2 W1D1 → ... → Phase 2 W4D5**
+
+without adding any special-case Phase 1/Phase 2 logic to the navigation
+component.
+
+It also means the existing `currentWorkout.phase` display automatically works
+for both phases.
+
+After applying the patch, run:
+
+```bash
+pnpm check
+```
+
+We want the same **0 errors / 0 warnings / 0 hints** before we inspect the
+behavior at the Phase 1 → Phase 2 boundary.
+
+**2.5B — PASS. ✅**
+
+Validation is clean:
+
+- 46 files checked
+- **0 errors**
+- **0 warnings**
+- **0 hints**
+- Navigation now uses the combined phase-aware catalog.
+- Previous/next missions can cross the Phase 1 → Phase 2 boundary.
+- Sequence position is based on the full training program.
+- The center navigation label is no longer Phase-1-specific.
+- Existing navigation structure and styling were preserved.
 
 ### 2.5C — Phase-Aware Workout History
 
