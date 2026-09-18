@@ -1,0 +1,370 @@
+---
+import type { Assessment } from "../data/assessment-types";
+
+interface Props {
+    assessment: Assessment;
+}
+
+const { assessment } = Astro.props;
+---
+
+<section
+    class="overflow-hidden rounded-xl border border-(--iron-border) bg-(--iron-paper) shadow-sm"
+    aria-labelledby="assessment-record-title"
+    data-assessment-record
+    data-assessment-id={assessment.id}
+>
+    <div
+        class="border-b border-(--iron-border) bg-(--iron-olive) px-5 py-5 md:px-6"
+    >
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <div
+                    class="text-xs font-bold uppercase tracking-[0.16em] text-white/70"
+                >
+                    Assessment Record
+                </div>
+                <h2
+                    id="assessment-record-title"
+                    class="mt-1 text-xl font-bold uppercase tracking-wide text-white"
+                >
+                    Record Results
+                </h2>
+            </div>
+            <div
+                id="assessment-record-indicator"
+                class="hidden shrink-0 border border-white/40 px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white"
+            >
+                ✓ Recorded
+            </div>
+        </div>
+    </div>
+
+    <div class="px-5 py-5 md:px-6">
+        <p class="text-sm leading-6 text-(--iron-muted)">
+            Record clean performance only. Use the same movement standards
+            practiced throughout Phase 2.
+        </p>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <label class="block">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+                    >Push-Ups</span
+                >
+                <input
+                    id="assessment-push-ups"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="Clean repetitions"
+                />
+            </label>
+
+            <label class="block">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+                    >Inverted Rows</span
+                >
+                <input
+                    id="assessment-inverted-rows"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="Clean repetitions"
+                />
+                <select
+                    id="assessment-row-modification"
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                >
+                    <option value="Standard">Standard body position</option>
+                    <option value="More Upright Regression"
+                        >More upright regression</option
+                    >
+                </select>
+            </label>
+
+            <label class="block">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+                    >Air Squats — 2 Minutes</span
+                >
+                <input
+                    id="assessment-air-squats"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="Clean repetitions"
+                />
+            </label>
+
+            <label class="block">
+                <span
+                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+                    >Plank</span
+                >
+                <input
+                    id="assessment-plank"
+                    type="text"
+                    required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="mm:ss"
+                />
+            </label>
+        </div>
+
+        <div class="mt-6 border-t border-(--iron-border) pt-5">
+            <div
+                class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+            >
+                6-Minute Work-Capacity Circuit
+            </div>
+            <p class="mt-1 text-xs leading-5 text-(--iron-muted)">
+                Repeat the prescribed circuit for six minutes. Record completed
+                rounds and any additional repetitions completed after the last
+                full round.
+            </p>
+
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <label class="block">
+                    <span class="text-xs font-semibold text-(--iron-muted)"
+                        >Completed Rounds</span
+                    >
+                    <input
+                        id="assessment-capacity-rounds"
+                        type="number"
+                        min="0"
+                        step="1"
+                        inputmode="numeric"
+                        required
+                        class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                        placeholder="0"
+                    />
+                </label>
+                <label class="block">
+                    <span class="text-xs font-semibold text-(--iron-muted)"
+                        >Additional Repetitions</span
+                    >
+                    <input
+                        id="assessment-capacity-reps"
+                        type="number"
+                        min="0"
+                        step="1"
+                        inputmode="numeric"
+                        required
+                        class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                        placeholder="0"
+                    />
+                </label>
+            </div>
+        </div>
+
+        <label class="mt-6 block">
+            <span
+                class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
+                >Assessment Notes</span
+            >
+            <textarea
+                id="assessment-notes"
+                rows="4"
+                class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                placeholder="Record technique notes, fatigue, recovery, or other useful observations..."
+            ></textarea>
+        </label>
+    </div>
+
+    <div
+        class="flex flex-col gap-3 border-t border-(--iron-border) bg-(--iron-paper-dark) px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6"
+    >
+        <div
+            id="assessment-record-status"
+            class="text-xs font-semibold text-(--iron-muted)"
+            aria-live="polite"
+        >
+            No assessment record saved
+        </div>
+        <button
+            id="assessment-record-save"
+            type="button"
+            class="rounded-md bg-(--iron-olive) px-4 py-2 text-sm font-bold text-white transition hover:bg-(--iron-olive-dark) focus:outline-none focus:ring-2 focus:ring-(--iron-olive) focus:ring-offset-2"
+        >
+            Save Assessment
+        </button>
+    </div>
+
+    <script>
+        import {
+            loadAssessmentHistoryFor,
+            saveAssessmentRecord,
+        } from "../lib/assessment-records";
+
+        const container = document.querySelector<HTMLElement>(
+            "[data-assessment-record]",
+        );
+
+        if (container) {
+            const assessmentId = container.dataset.assessmentId;
+            const pushUps = container.querySelector<HTMLInputElement>(
+                "#assessment-push-ups",
+            );
+            const invertedRows = container.querySelector<HTMLInputElement>(
+                "#assessment-inverted-rows",
+            );
+            const rowModification = container.querySelector<HTMLSelectElement>(
+                "#assessment-row-modification",
+            );
+            const airSquats = container.querySelector<HTMLInputElement>(
+                "#assessment-air-squats",
+            );
+            const plank =
+                container.querySelector<HTMLInputElement>("#assessment-plank");
+            const capacityRounds = container.querySelector<HTMLInputElement>(
+                "#assessment-capacity-rounds",
+            );
+            const capacityReps = container.querySelector<HTMLInputElement>(
+                "#assessment-capacity-reps",
+            );
+            const notes =
+                container.querySelector<HTMLTextAreaElement>(
+                    "#assessment-notes",
+                );
+            const saveButton = container.querySelector<HTMLButtonElement>(
+                "#assessment-record-save",
+            );
+            const status = container.querySelector<HTMLElement>(
+                "#assessment-record-status",
+            );
+            const indicator = container.querySelector<HTMLElement>(
+                "#assessment-record-indicator",
+            );
+
+            let recordId = "";
+
+            function setStatus(message: string): void {
+                if (status) status.textContent = message;
+            }
+
+            function numberValue(
+                input: HTMLInputElement | null,
+            ): number | null {
+                if (!input || input.value.trim() === "") return null;
+                const value = Number(input.value);
+                return Number.isInteger(value) && value >= 0 ? value : null;
+            }
+
+            function restore(): void {
+                if (!assessmentId) return;
+                const latest = loadAssessmentHistoryFor(assessmentId)[0];
+                if (!latest) return;
+
+                recordId = latest.id;
+                const result = (exercise: string) =>
+                    latest.results.find((item) => item.exercise === exercise);
+
+                const push = result("push-up");
+                const row = result("inverted-row");
+                const squat = result("air-squat");
+                const plankResult = result("plank");
+                const capacity = result("phase-2-work-capacity");
+
+                if (pushUps && push) pushUps.value = push.value;
+                if (invertedRows && row) invertedRows.value = row.value;
+                if (rowModification && row?.modification)
+                    rowModification.value = row.modification;
+                if (airSquats && squat) airSquats.value = squat.value;
+                if (plank && plankResult) plank.value = plankResult.value;
+                if (capacityRounds && capacity)
+                    capacityRounds.value = String(capacity.rounds ?? "");
+                if (capacityReps && capacity)
+                    capacityReps.value = String(capacity.additionalReps ?? "");
+                if (notes) notes.value = latest.notes ?? "";
+
+                indicator?.classList.remove("hidden");
+                setStatus(
+                    `Last saved ${new Date(latest.date).toLocaleString()}`,
+                );
+            }
+
+            saveButton?.addEventListener("click", () => {
+                const push = numberValue(pushUps);
+                const row = numberValue(invertedRows);
+                const squats = numberValue(airSquats);
+                const rounds = numberValue(capacityRounds);
+                const additionalReps = numberValue(capacityReps);
+                const plankValue = plank?.value.trim() ?? "";
+
+                if (
+                    push === null ||
+                    row === null ||
+                    squats === null ||
+                    rounds === null ||
+                    additionalReps === null ||
+                    plankValue === ""
+                ) {
+                    setStatus(
+                        "Enter all five assessment results before saving.",
+                    );
+                    return;
+                }
+
+                if (!recordId) {
+                    recordId = `${assessmentId}-${Date.now()}`;
+                }
+
+                const record = {
+                    id: recordId,
+                    assessmentId: assessmentId ?? "",
+                    date: new Date().toISOString(),
+                    results: [
+                        {
+                            exercise: "push-up",
+                            resultType: "repetitions" as const,
+                            value: String(push),
+                        },
+                        {
+                            exercise: "inverted-row",
+                            resultType: "repetitions" as const,
+                            value: String(row),
+                            modification: rowModification?.value ?? "Standard",
+                        },
+                        {
+                            exercise: "air-squat",
+                            resultType: "repetitions" as const,
+                            value: String(squats),
+                        },
+                        {
+                            exercise: "plank",
+                            resultType: "timed" as const,
+                            value: plankValue,
+                        },
+                        {
+                            exercise: "phase-2-work-capacity",
+                            resultType: "work-capacity" as const,
+                            value: String(rounds),
+                            rounds,
+                            additionalReps,
+                        },
+                    ],
+                    notes: notes?.value.trim() ?? "",
+                };
+
+                saveAssessmentRecord(record);
+                indicator?.classList.remove("hidden");
+                setStatus(
+                    `Assessment saved · ${new Date(record.date).toLocaleString()}`,
+                );
+            });
+
+            restore();
+        }
+    </script>
+</section>

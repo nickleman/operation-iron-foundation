@@ -1,14 +1,18 @@
-export type AssessmentResultType = "repetitions" | "timed";
+export type AssessmentResultType = "repetitions" | "timed" | "work-capacity";
 
 export interface AssessmentExercise {
     exercise: string;
     resultType: AssessmentResultType;
+    durationSeconds?: number;
 }
 
 export interface AssessmentResult {
     exercise: string;
     resultType: AssessmentResultType;
     value: string;
+    modification?: string;
+    rounds?: number;
+    additionalReps?: number;
 }
 
 export interface Assessment {
@@ -22,6 +26,7 @@ export interface AssessmentRecord {
     assessmentId: string;
     date: string;
     results: AssessmentResult[];
+    notes?: string;
 }
 
 export interface AssessmentResultHistoryEntry {

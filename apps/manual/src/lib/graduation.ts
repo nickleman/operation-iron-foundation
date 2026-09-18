@@ -11,8 +11,11 @@ import { isPhaseComplete } from "./progression";
 
 export interface GraduationAssessmentResult {
     exercise: string;
-    resultType: "repetitions" | "timed";
+    resultType: "repetitions" | "timed" | "work-capacity";
     value: string;
+    modification?: string;
+    rounds?: number;
+    additionalReps?: number;
 }
 
 export interface GraduationSummary {
@@ -69,6 +72,9 @@ export function getGraduationSummary(
                         exercise: result.exercise,
                         resultType: result.resultType,
                         value: result.value,
+                        modfication: result.modification,
+                        rounds: result.rounds,
+                        additionalReps: result.additionalReps,
                     },
                 ];
             })

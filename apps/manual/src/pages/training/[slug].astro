@@ -11,9 +11,11 @@ import WorkoutSection from "../../components/WorkoutSection.astro";
 import WorkoutWarmup from "../../components/WorkoutWarmup.astro";
 import { phase1Workouts } from "../../data/phase-1";
 import { phase2Workouts } from "../../data/phase-2";
+import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+import AssessmentRecord from "../../components/AssessmentRecord.astro";
 
 export function getStaticPaths() {
-return [...phase1Workouts, ...phase2Workouts].map((workout) => ({
+    return [...phase1Workouts, ...phase2Workouts].map((workout) => ({
         params: {
             slug: workout.slug,
         },
@@ -76,6 +78,17 @@ const { workout } = Astro.props;
                     Warm-Up
                 </a>
 
+                {
+                    workout.type === "assessment" && (
+                        <a
+                            href="#assessment-record"
+                            class="border border-khaki-400 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted transition hover:bg-khaki-100 hover:text-iron-900"
+                        >
+                            Assessment Record
+                        </a>
+                    )
+                }
+
                 <a
                     href="#main-training"
                     class="border border-khaki-400 bg-white px-3 py-1.5
@@ -119,13 +132,30 @@ const { workout } = Astro.props;
                 <div class="space-y-6">
                     {
                         workout.blocks.map((block) => (
-                            <WorkoutBlock block={block}  workoutSlug={workout.slug} />
+                            <WorkoutBlock
+                                block={block}
+                                workoutSlug={workout.slug}
+                            />
                         ))
                     }
                 </div>
             </section>
 
             <!-- Recovery -->
+            {
+                workout.type === "assessment" && (
+                    <section id="assessment-record">
+                        <AssessmentRecord
+                            assessment={
+                                workout.phase === 1
+                                    ? phase1Assessment
+                                    : phase2Assessment
+                            }
+                        />
+                    </section>
+                )
+            }
+
             <section id="recovery">
                 <WorkoutSection
                     number="03"

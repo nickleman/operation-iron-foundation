@@ -805,7 +805,90 @@ export const exercises: Exercise[] = [
             caption:
                 "Incline push-up — maintain a rigid body line while pressing from a stable elevated surface."
         }
-    }
+    },
+
+    {
+        number: "11",
+        slug: "inverted-row",
+        name: "Inverted Row",
+        subtitle:
+            "Foundational horizontal pulling movement for developing upper-back strength, pulling endurance, and trunk control.",
+
+        difficulty: "Recruit",
+        equipment: "Stable Load-Bearing Surface",
+        primary: "Upper Back / Biceps",
+        secondary: "Rear Shoulders / Core",
+
+        mission:
+            "Develop horizontal pulling strength while maintaining a controlled body position and stable shoulder mechanics.",
+
+        setup: [
+            {
+                description:
+                    "Use only a stable, load-bearing support that cannot slide, tip, fold, or collapse under your bodyweight.",
+            },
+            {
+                description:
+                    "Position yourself beneath the support with your hands gripping the edge and your body extended in a controlled line.",
+            },
+            {
+                description:
+                    "Set your shoulders down and back, brace your abdomen, and keep your feet planted.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Pull your chest toward the support while keeping your body aligned from shoulders through hips to feet.",
+            },
+            {
+                description:
+                    "Drive your elbows back in a controlled path without shrugging your shoulders toward your ears.",
+            },
+            {
+                description:
+                    "Pause briefly when your chest reaches the appropriate position without forcing the range of motion.",
+            },
+            {
+                description:
+                    "Lower yourself under control until your arms are extended, maintaining trunk and shoulder control.",
+            },
+        ],
+
+        commonMistakes: [
+            "Using an unstable or unsuitable support.",
+            "Allowing the hips to sag or the body to fold at the waist.",
+            "Shrugging the shoulders during the pull.",
+            "Jerking the body toward the support.",
+            "Dropping rapidly during the return.",
+        ],
+
+        coachTips: [
+            "Test the support before every session. Do not improvise if a suitable support is unavailable.",
+            "Keep the body moving as one unit throughout the repetition.",
+            "Think about bringing the chest to the support rather than pulling only with the arms.",
+            "Use a more upright body position to reduce the difficulty while learning the movement.",
+        ],
+
+        regressions: [
+            "More Upright Inverted Row",
+            "Bent-Knee Inverted Row",
+        ],
+
+        progressions: [
+            "More Horizontal Inverted Row",
+            "Feet-Elevated Inverted Row",
+        ],
+
+        illustration: {
+            src: "/illustrations/exercises/inverted-row.png",
+            alt: "Demonstration of an inverted row using a stable load-bearing support",
+            caption:
+                "Inverted row — pull the chest toward a stable support while maintaining whole-body alignment.",
+        },
+    },
+
 ];
 
 export function getExercise(slug: string): Exercise | undefined {

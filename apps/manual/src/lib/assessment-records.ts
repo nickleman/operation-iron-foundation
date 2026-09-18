@@ -56,7 +56,7 @@ export function clearAssessmentRecord(
         return;
     }
 
-    try{
+    try {
         localStorage.removeItem(storageKey(recordId));
     } catch {
         // Ignore unavailable storage.
@@ -146,9 +146,17 @@ export function getPersonalBest(
         );
     }
 
+    if (resultType === "timed") {
+        return results.reduce((best, current) =>
+            parseDuration(current.value) >
+                parseDuration(best.value)
+                ? current
+                : best,
+        );
+    }
+
     return results.reduce((best, current) =>
-        parseDuration(current.value) >
-            parseDuration(best.value)
+        compareWorkCapacity(current, best) > 0
             ? current
             : best,
     );
@@ -168,6 +176,20 @@ export function getAssessmentProgression(
                 new Date(a.date).getTime() -
                 new Date(b.date).getTime(),
         );
+}
+
+function compareWorkCapacity(
+    current: AssessmentResult,
+    best: AssessmentResult,
+): number {
+    const currentRounds = (current.rounds ?? Number(current.value)) || 0;
+    const bestRounds = (best.rounds ?? Number(best.value)) || 0;
+
+    if (currentRounds !== bestRounds) {
+        return currentRounds - bestRounds;
+    }
+
+    return (current.additionalReps ?? 0) - (best.additionalReps ?? 0);
 }
 
 function parseDuration(value: string): number {
@@ -293,10 +315,39 @@ function isAssessmentRecord(value: unknown): value is AssessmentRecord {
 
     // Validate every required AssessmentRecord field here.
     // Keep this aligned with the AssessmentRecord interface.
-    return (
-        typeof record.id === "string" &&
-        typeof record.assessmentSlug === "string" &&
-        typeof record.completedAt === "string" &&
-        !Number.isNaN(Date.parse(record.completedAt))
-    );
+    if (
+        typeof record.id !== "string" ||
+        typeof record.assessmentId !== "string" ||
+        typeof record.date !== "string" ||
+        Number.isNaN(Date.parse(record.date)) ||
+        !Array.isArray(record.results)
+    ) {
+        return false;
+    }
+
+    if (record.notes !== undefined && typeof record.notes !== "string") {
+        return false;
+    }
+
+    return record.results.every((result) => {
+        if (typeof result !== "object" || result === null) {
+            return false;
+        }
+
+        const entry = result as Record<string, unknown>;
+
+        return (
+            typeof entry.exercise === "string" &&
+            (entry.resultType === "repetitions" ||
+                entry.resultType === "timed" ||
+                entry.resultType === "work-capacity") &&
+            typeof entry.value === "string" &&
+            (entry.modification === undefined ||
+                typeof entry.modification === "string") &&
+            (entry.rounds === undefined ||
+                typeof entry.rounds === "number") &&
+            (entry.additionalReps === undefined ||
+                typeof entry.additionalReps === "number")
+        );
+    });
 }

@@ -1,463 +1,999 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
----
+import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+import {
+    getPersonalBest,
+} from "../../lib/assessment-records";
+import { workoutCatalog } from "../../data/workout-catalog";
+import { loadTrainingHistory } from "../../lib/training-records";
 
-<BaseLayout
-    title="Training Progress"
-    description="Review training assessment trends and personal progress."
-    section="Training Record"
-    number="PR"
->
-    <main>
-        <div class="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
-            <header class="mb-10">
-                <div
-                    class="text-xs font-bold uppercase tracking-[0.16em]
-                 text-(--iron-olive)"
-                >
-                    Training Record
-                </div>
+const phase1PushUpBest = getPersonalBest(phase1Assessment.id, "push-up");
+const phase1AirSquatBest = getPersonalBest(phase1Assessment.id, "air-squat");
+const phase1PlankBest = getPersonalBest(phase1Assessment.id, "plank");
 
-                <h1
-                    class="mt-2 text-3xl font-bold uppercase tracking-wide
-                 text-(--iron-ink)"
-                >
-                    Progress
-                </h1>
+const phase2PushUpBest = getPersonalBest(phase2Assessment.id, "push-up");
+const phase2AirSquatBest = getPersonalBest(phase2Assessment.id, "air-squat");
+const phase2PlankBest = getPersonalBest(phase2Assessment.id, "plank");
+const phase2InvertedRowBest = getPersonalBest(
+    phase2Assessment.id,
+    "inverted-row",
+);
 
-                <p
-                    class="mt-3 max-w-2xl text-sm leading-6
-                 text-(--iron-muted)"
-                >
-                    Track assessment results over time and identify meaningful
-                    improvements in strength, endurance, and work capacity.
-                </p>
-            </header>
+function numericBest(
+    first: ReturnType<typeof getPersonalBest>,
+    second: ReturnType<typeof getPersonalBest>,
+) {
+    if (!first) return second;
+    if (!second) return first;
 
-            <!-- Mission Brief -->
-            <section
-                class="mb-8 overflow-hidden rounded-xl
-               border border-(--iron-border)
-               bg-(--iron-paper)"
-            >
-                <div
-                    class="border-b border-(--iron-border)
-                 bg-(--iron-olive) px-5 py-3 md:px-6"
-                >
-                    <div
-                        class="text-xs font-bold uppercase tracking-[0.14em]
-                   text-white"
-                    >
-                        Mission Brief
-                    </div>
-                </div>
+    return Number(first.value) >= Number(second.value) ? first : second;
+}
 
-                <div class="px-5 py-5 md:px-6">
-                    <p
-                        class="text-sm leading-6
-                   text-(--iron-ink)"
-                    >
-                        Progress is measured across repeated assessments. Look
-                        for consistent improvement rather than day-to-day
-                        fluctuations. Recovery, technique, and training quality
-                        matter as much as the number recorded.
-                    </p>
-                </div>
-            </section>
+function durationToSeconds(value: string) {
+    const [minutes, seconds] = value.split(":").map(Number);
+    return minutes * 60 + seconds;
+}
 
-            <div id="progress-root">
-                <div
-                    class="rounded-xl border border-(--iron-border)
-                 bg-(--iron-paper) p-6 text-sm
-                 text-(--iron-muted)"
-                >
-                    Loading progress…
-                </div>
-            </div>
-        </div>
-    </main>
-</BaseLayout>
+function timedBest(
+    first: ReturnType<typeof getPersonalBest>,
+    second: ReturnType<typeof getPersonalBest>,
+) {
+    if (!first) return second;
+    if (!second) return first;
 
-<script>
-    import { loadTrainingHistory } from "../../lib/training-records";
-    import { workoutCatalog } from "../../data/workout-catalog";
+    return durationToSeconds(first.value) >= durationToSeconds(second.value)
+        ? first
+        : second;
+}
 
-    interface Metric {
-        label: string;
-        key: "pushUps" | "plank" | "airSquats";
-        unit: string;
-    }
+const pushUpBest = numericBest(phase1PushUpBest, phase2PushUpBest);
 
-    const metrics: Metric[] = [
-        {
-            label: "Push-Ups",
-            key: "pushUps",
-            unit: "repetitions",
-        },
-        {
-            label: "Plank",
-            key: "plank",
-            unit: "duration",
-        },
-        {
-            label: "Air Squats",
-            key: "airSquats",
-            unit: "repetitions",
-        },
+const airSquatBest = numericBest(phase1AirSquatBest, phase2AirSquatBest);
+
+const plankBest = timedBest(phase1PlankBest, phase2PlankBest);
+
+const invertedRowBest = phase2InvertedRowBest;
+
+const trainingHistory = loadTrainingHistory();
+
+const completedTrainingHistory = trainingHistory
+    .filter((entry) => entry.completed)
+    .sort(
+        (a, b) =>
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+    );
+
+const workoutBySlug = new Map(
+    workoutCatalog.map((workout) => [workout.slug, workout]),
+);
+
+function formatDate(value: string) {
+    const date = new Date(value);
+
+    return date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+    });
+}
+
+function formatPhaseLabel(phase: number) {
+    return `PHASE ${phase}`;
+}
+
+function formatDayLabel(day: number) {
+    const labels = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
     ];
 
-    const root = document.querySelector<HTMLElement>("#progress-root");
-    const workoutMap = new Map(
-        workoutCatalog.map((workout) => [workout.slug, workout]),
-    );
-    if (root) {
-        const history = loadTrainingHistory();
+    return labels[day - 1] ?? `Day ${day}`;
+}
 
-        const records = history.filter(
-            (entry) => entry.pushUps || entry.plank || entry.airSquats,
+---
+
+<BaseLayout title="Progress" section="TRAINING / PROGRESS">
+    <main class="mx-auto max-w-5xl space-y-8 px-4 py-8">
+        <section>
+            <div class="mb-4">
+                <p class="iron-label">01 / Performance Record</p>
+                <h1 class="mt-1 text-2xl font-bold uppercase tracking-wide">
+                    Personal Bests
+                </h1>
+                <p class="mt-2 max-w-3xl text-sm text-muted">
+                    Highest recorded training performance across completed
+                    phases. Results reflect the established movement standards
+                    and recorded training conditions.
+                </p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <article class="border border-iron-border bg-paper p-4">
+                    <p class="iron-label">Push-Ups</p>
+                    <p
+                        id="personal-best-push-ups"
+                        class="mt-2 text-3xl font-bold"
+                    >
+                        {pushUpBest ? pushUpBest.value : "—"}
+                    </p>
+                </article>
+
+                <article class="border border-iron-border bg-paper p-4">
+                    <p class="iron-label">Inverted Rows</p>
+                    <p
+                        id="personal-best-inverted-rows"
+                        class="mt-2 text-3xl font-bold"
+                    >
+                        {invertedRowBest ? invertedRowBest.value : "—"}
+                    </p>
+                </article>
+
+                <article class="border border-iron-border bg-paper p-4">
+                    <p class="iron-label">Air Squats</p>
+                    <p
+                        id="personal-best-air-squats"
+                        class="mt-2 text-3xl font-bold"
+                    >
+                        {airSquatBest ? airSquatBest.value : "—"}
+                    </p>
+                </article>
+
+                <article class="border border-iron-border bg-paper p-4">
+                    <p class="iron-label">Plank</p>
+                    <p id="personal-best-plank" class="mt-2 text-3xl font-bold">
+                        {plankBest ? plankBest.value : "—"}
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <div class="mb-4">
+                <p class="iron-label">02 / Formal Assessment</p>
+                <h2 class="mt-1 text-xl font-bold uppercase tracking-wide">
+                    Assessment Results
+                </h2>
+                <p class="mt-2 max-w-3xl text-sm text-muted">
+                    Formal assessment records are preserved separately from
+                    ordinary workout records. Comparisons are made only between
+                    assessments using the same phase assessment.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <article class="border border-iron-border bg-paper">
+                    <div
+                        class="border-b border-iron-border bg-khaki-100 px-4 py-3"
+                    >
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-2"
+                        >
+                            <div>
+                                <p class="iron-label">Phase 1</p>
+                                <h3 class="mt-1 font-bold uppercase">
+                                    Foundations Assessment
+                                </h3>
+                            </div>
+
+                            <p
+                                id="phase-1-assessment-date"
+                                class="text-xs uppercase text-muted"
+                            >
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="phase-1-assessment-results" class="p-4">
+                        <p class="text-sm text-muted">
+                            No Phase 1 assessment has been recorded.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="border border-iron-border bg-paper">
+                    <div
+                        class="border-b border-iron-border bg-khaki-100 px-4 py-3"
+                    >
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-2"
+                        >
+                            <div>
+                                <p class="iron-label">Phase 2</p>
+                                <h3 class="mt-1 font-bold uppercase">
+                                    Development Assessment
+                                </h3>
+                            </div>
+
+                            <p
+                                id="phase-2-assessment-date"
+                                class="text-xs uppercase text-muted"
+                            >
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="phase-2-assessment-results" class="p-4">
+                        <p class="text-sm text-muted">
+                            No Phase 2 assessment has been recorded.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="paper border border-(--iron-border)">
+            <div
+                class="border-b border-(--iron-border) bg-(--iron-olive) px-4 py-3"
+            >
+                <div
+                    class="text-xs font-bold uppercase tracking-[0.18em] text-white"
+                >
+                    03 / Transition Information
+                </div>
+            </div>
+
+            <div class="p-4">
+                <div class="mb-4 flex items-baseline justify-between gap-4">
+                    <h2
+                        class="text-lg font-bold uppercase tracking-wide text-(--iron-ink)"
+                    >
+                        Phase 2 Starting Point
+                    </h2>
+                    <span
+                        id="transition-assessment-date"
+                        class="text-xs font-semibold uppercase tracking-wide text-(--iron-muted)"
+                    >
+                        No assessment recorded
+                    </span>
+                </div>
+
+                <div
+                    id="transition-empty"
+                    class="border border-(--iron-border) bg-(--iron-paper) p-4 text-sm text-(--iron-muted)"
+                >
+                    Complete the Phase 2 assessment to establish the starting
+                    point for the next training phase.
+                </div>
+
+                <div id="transition-results" class="hidden">
+                    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="border border-(--iron-border) p-3">
+                            <div
+                                class="text-[10px] font-bold uppercase tracking-[0.16em] text-(--iron-muted)"
+                            >
+                                Push-Ups
+                            </div>
+                            <div
+                                id="transition-push-ups"
+                                class="mt-1 text-xl font-bold text-(--iron-ink)"
+                            >
+                                —
+                            </div>
+                            <div class="mt-1 text-xs text-(--iron-muted)">
+                                Maximum clean repetitions
+                            </div>
+                        </div>
+
+                        <div class="border border-(--iron-border) p-3">
+                            <div
+                                class="text-[10px] font-bold uppercase tracking-[0.16em] text-(--iron-muted)"
+                            >
+                                Inverted Rows
+                            </div>
+                            <div
+                                id="transition-inverted-rows"
+                                class="mt-1 text-xl font-bold text-(--iron-ink)"
+                            >
+                                —
+                            </div>
+                            <div
+                                id="transition-inverted-row-modification"
+                                class="mt-1 text-xs text-(--iron-muted)"
+                            >
+                                Standard position
+                            </div>
+                        </div>
+
+                        <div class="border border-(--iron-border) p-3">
+                            <div
+                                class="text-[10px] font-bold uppercase tracking-[0.16em] text-(--iron-muted)"
+                            >
+                                Air Squats
+                            </div>
+                            <div
+                                id="transition-air-squats"
+                                class="mt-1 text-xl font-bold text-(--iron-ink)"
+                            >
+                                —
+                            </div>
+                            <div class="mt-1 text-xs text-(--iron-muted)">
+                                Maximum clean repetitions / 2 min
+                            </div>
+                        </div>
+
+                        <div class="border border-(--iron-border) p-3">
+                            <div
+                                class="text-[10px] font-bold uppercase tracking-[0.16em] text-(--iron-muted)"
+                            >
+                                Plank
+                            </div>
+                            <div
+                                id="transition-plank"
+                                class="mt-1 text-xl font-bold text-(--iron-ink)"
+                            >
+                                —
+                            </div>
+                            <div class="mt-1 text-xs text-(--iron-muted)">
+                                Maximum clean hold
+                            </div>
+                        </div>
+
+                        <div
+                            class="border border-(--iron-border) p-3 sm:col-span-2"
+                        >
+                            <div
+                                class="text-[10px] font-bold uppercase tracking-[0.16em] text-(--iron-muted)"
+                            >
+                                Work Capacity
+                            </div>
+                            <div
+                                id="transition-work-capacity"
+                                class="mt-1 text-xl font-bold text-(--iron-ink)"
+                            >
+                                —
+                            </div>
+                            <div class="mt-1 text-xs text-(--iron-muted)">
+                                6-minute quality circuit
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="mt-4 border-l-4 border-(--iron-olive) bg-(--iron-paper) p-4"
+                    >
+                        <div
+                            class="text-[10px] font-bold uppercase tracking-[0.16em] text-(--iron-muted)"
+                        >
+                            Transition Guidance
+                        </div>
+                        <p
+                            id="transition-guidance"
+                            class="mt-2 text-sm leading-relaxed text-(--iron-ink)"
+                        >
+                            Use these results as the starting point for the next
+                            phase. Preserve movement quality while progressing
+                            from the demonstrated capacity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="mb-4">
+                <p class="iron-label">04 / Training Record</p>
+                <h2 class="mt-1 text-xl font-bold uppercase tracking-wide">
+                    Training History
+                </h2>
+                <p class="mt-2 max-w-3xl text-sm text-muted">
+                    Completed missions are listed chronologically with the
+                    training metrics recorded during each session.
+                </p>
+            </div>
+
+            {
+                completedTrainingHistory.length > 0 ? (
+                    <div class="space-y-3">
+                        {completedTrainingHistory.map((entry) => {
+                            const workout = workoutBySlug.get(
+                                entry.workoutSlug,
+                            );
+
+                            if (!workout) {
+                                return null;
+                            }
+
+                            return (
+                                <article class="border border-iron-border bg-paper">
+                                    <div class="p-4">
+                                        <div class="flex flex-wrap items-start justify-between gap-3">
+                                            <div>
+                                                <p class="iron-label">
+                                                    {formatPhaseLabel(
+                                                        workout.phase,
+                                                    )}{" "}
+                                                    · WEEK {workout.week} ·{" "}
+                                                    {formatDayLabel(
+                                                        workout.day,
+                                                    )}
+                                                </p>
+
+                                                <h3 class="mt-1 font-bold uppercase">
+                                                    {workout.title}
+                                                </h3>
+
+                                                <p class="mt-1 text-xs uppercase text-muted">
+                                                    Completed{" "}
+                                                    {formatDate(
+                                                        entry.updatedAt,
+                                                    )}
+                                                </p>
+                                            </div>
+
+                                            <a
+                                                href={`/training/${workout.slug}`}
+                                                class="text-xs font-bold uppercase tracking-wide text-iron-olive hover:underline"
+                                            >
+                                                View Mission →
+                                            </a>
+                                        </div>
+
+                                        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                                            {entry.pushUps != null && (
+                                                <div class="border-t border-iron-border pt-2">
+                                                    <p class="iron-label">
+                                                        Push-Ups
+                                                    </p>
+                                                    <p class="mt-1 font-bold">
+                                                        {entry.pushUps}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            {entry.airSquats != null && (
+                                                <div class="border-t border-iron-border pt-2">
+                                                    <p class="iron-label">
+                                                        Air Squats
+                                                    </p>
+                                                    <p class="mt-1 font-bold">
+                                                        {entry.airSquats}
+                                                    </p>
+                                                </div>
+                                            )}
+
+                                            {entry.plank != null &&
+                                                entry.plank !== "" && (
+                                                    <div class="border-t border-iron-border pt-2">
+                                                        <p class="iron-label">
+                                                            Plank
+                                                        </p>
+                                                        <p class="mt-1 font-bold">
+                                                            {entry.plank}
+                                                        </p>
+                                                    </div>
+                                                )}
+                                        </div>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div class="border border-iron-border bg-paper p-5">
+                        <p class="text-sm text-muted">
+                            No completed training sessions have been recorded.
+                        </p>
+                    </div>
+                )
+            }
+        </section>
+    </main>
+</BaseLayout>
+<script>
+    import { loadTrainingHistory } from "../../lib/training-records";
+
+    const history = loadTrainingHistory().filter((entry) => entry.completed);
+
+    function numericBest(values: string[]) {
+        const numbers = values
+            .map(Number)
+            .filter((value) => Number.isFinite(value));
+
+        return numbers.length > 0 ? Math.max(...numbers).toString() : null;
+    }
+
+    function timedBest(values: string[]) {
+        const valid = values.filter((value) => {
+            const parts = value.split(":").map(Number);
+
+            return (
+                parts.length === 2 &&
+                parts.every((part) => Number.isFinite(part))
+            );
+        });
+
+        if (valid.length === 0) return null;
+
+        return valid.reduce((best, current) => {
+            const [bestMinutes, bestSeconds] = best.split(":").map(Number);
+            const [currentMinutes, currentSeconds] = current
+                .split(":")
+                .map(Number);
+
+            const bestTotal = bestMinutes * 60 + bestSeconds;
+            const currentTotal = currentMinutes * 60 + currentSeconds;
+
+            return currentTotal > bestTotal ? current : best;
+        });
+    }
+
+    const pushUpBest = numericBest(history.map((entry) => entry.pushUps));
+
+    const airSquatBest = numericBest(history.map((entry) => entry.airSquats));
+
+    const plankBest = timedBest(history.map((entry) => entry.plank));
+
+    const pushUpElement = document.querySelector("#personal-best-push-ups");
+    const airSquatElement = document.querySelector("#personal-best-air-squats");
+    const plankElement = document.querySelector("#personal-best-plank");
+
+    if (pushUpElement && pushUpBest) {
+        pushUpElement.textContent = pushUpBest;
+    }
+
+    if (airSquatElement && airSquatBest) {
+        airSquatElement.textContent = airSquatBest;
+    }
+
+    if (plankElement && plankBest) {
+        plankElement.textContent = plankBest;
+    }
+</script>
+<script>
+    import {
+        getAssessmentResult,
+        loadAssessmentHistoryFor,
+    } from "../../lib/assessment-records";
+    import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+
+    type AssessmentResult = NonNullable<ReturnType<typeof getAssessmentResult>>;
+
+    function formatDate(value: string) {
+        return new Date(value).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+        });
+    }
+
+    function formatResult(result: AssessmentResult) {
+        if (result.resultType === "work-capacity") {
+            return `${result.rounds ?? Number(result.value)} rounds + ${
+                result.additionalReps ?? 0
+            } reps`;
+        }
+
+        if (result.resultType === "timed") {
+            return result.value;
+        }
+
+        return `${result.value} reps`;
+    }
+
+    function appendResultCard(
+        container: HTMLElement,
+        label: string,
+        result: AssessmentResult | null,
+    ) {
+        const card = document.createElement("div");
+        card.className = "border border-iron-border p-3";
+
+        const heading = document.createElement("p");
+        heading.className = "iron-label";
+        heading.textContent = label;
+
+        const value = document.createElement("p");
+        value.className = "mt-2 text-xl font-bold";
+        value.textContent = result ? formatResult(result) : "—";
+
+        card.append(heading, value);
+
+        if (result?.modification) {
+            const modification = document.createElement("p");
+            modification.className = "mt-1 text-xs text-muted";
+            modification.textContent = result.modification;
+            card.append(modification);
+        }
+
+        container.append(card);
+    }
+
+    function appendComparisonRow(
+        tbody: HTMLTableSectionElement,
+        label: string,
+        current: AssessmentResult | null,
+        previous: AssessmentResult | null,
+        change: string | null,
+    ) {
+        const row = document.createElement("tr");
+        row.className = "border-b border-iron-border";
+
+        const measure = document.createElement("td");
+        measure.className = "px-3 py-3 font-semibold";
+        measure.textContent = label;
+
+        const currentCell = document.createElement("td");
+        currentCell.className = "px-3 py-3";
+        currentCell.textContent = current ? formatResult(current) : "—";
+
+        if (current?.modification) {
+            const modification = document.createElement("span");
+            modification.className = "mt-1 block text-xs text-muted";
+            modification.textContent = current.modification;
+            currentCell.append(modification);
+        }
+
+        const previousCell = document.createElement("td");
+        previousCell.className = "px-3 py-3 text-muted";
+        previousCell.textContent = previous
+            ? formatResult(previous)
+            : "Baseline";
+
+        const changeCell = document.createElement("td");
+        changeCell.className = "px-3 py-3 font-semibold";
+
+        if (change === "Improved") {
+            changeCell.classList.add("text-field-green");
+        } else if (change === "Lower") {
+            changeCell.classList.add("text-field-red");
+        } else {
+            changeCell.classList.add("text-muted");
+        }
+
+        changeCell.textContent = change ?? "—";
+
+        row.append(measure, currentCell, previousCell, changeCell);
+
+        tbody.append(row);
+    }
+
+    function compareNumeric(
+        current: AssessmentResult | null,
+        previous: AssessmentResult | null,
+    ) {
+        if (!current || !previous) return null;
+
+        const currentValue = Number(current.value);
+        const previousValue = Number(previous.value);
+
+        if (!Number.isFinite(currentValue) || !Number.isFinite(previousValue)) {
+            return null;
+        }
+
+        if (currentValue > previousValue) return "Improved";
+        if (currentValue < previousValue) return "Lower";
+        return "No change";
+    }
+
+    function durationToSeconds(value: string) {
+        const parts = value.split(":").map(Number);
+
+        if (parts.length === 2) {
+            return parts[0] * 60 + parts[1];
+        }
+
+        if (parts.length === 3) {
+            return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        }
+
+        return Number(value);
+    }
+
+    function compareTimed(
+        current: AssessmentResult | null,
+        previous: AssessmentResult | null,
+    ) {
+        if (!current || !previous) return null;
+
+        const currentValue = durationToSeconds(current.value);
+        const previousValue = durationToSeconds(previous.value);
+
+        if (!Number.isFinite(currentValue) || !Number.isFinite(previousValue)) {
+            return null;
+        }
+
+        if (currentValue > previousValue) return "Improved";
+        if (currentValue < previousValue) return "Lower";
+        return "No change";
+    }
+
+    function compareWorkCapacity(
+        current: AssessmentResult | null,
+        previous: AssessmentResult | null,
+    ) {
+        if (!current || !previous) return null;
+
+        const currentRounds = current.rounds ?? Number(current.value);
+        const previousRounds = previous.rounds ?? Number(previous.value);
+
+        const currentAdditional = current.additionalReps ?? 0;
+        const previousAdditional = previous.additionalReps ?? 0;
+
+        if (
+            !Number.isFinite(currentRounds) ||
+            !Number.isFinite(previousRounds)
+        ) {
+            return null;
+        }
+
+        if (currentRounds > previousRounds) return "Improved";
+        if (currentRounds < previousRounds) return "Lower";
+
+        if (currentAdditional > previousAdditional) {
+            return "Improved";
+        }
+
+        if (currentAdditional < previousAdditional) {
+            return "Lower";
+        }
+
+        return "No change";
+    }
+
+    const phase1History = loadAssessmentHistoryFor(phase1Assessment.id);
+
+    const phase2History = loadAssessmentHistoryFor(phase2Assessment.id);
+
+    const latestPhase1 = phase1History[0];
+    const latestPhase2 = phase2History[0];
+    const previousPhase2 = phase2History[1];
+
+    const phase1ResultsContainer = document.querySelector<HTMLElement>(
+        "#phase-1-assessment-results",
+    );
+
+    if (phase1ResultsContainer && latestPhase1) {
+        phase1ResultsContainer.replaceChildren();
+
+        appendResultCard(
+            phase1ResultsContainer,
+            "Push-Ups",
+            getAssessmentResult(latestPhase1, "push-up"),
         );
 
-        if (records.length === 0) {
-            root.innerHTML = `
-        <div class="rounded-xl border border-[var(--iron-border)]
-                    bg-[var(--iron-paper)] p-8 text-center">
-          <div class="text-sm font-bold uppercase tracking-wide
-                      text-[var(--iron-ink)]">
-            Not Enough Data
-          </div>
+        appendResultCard(
+            phase1ResultsContainer,
+            "Air Squats",
+            getAssessmentResult(latestPhase1, "air-squat"),
+        );
 
-          <p class="mx-auto mt-2 max-w-md text-sm leading-6
-                    text-[var(--iron-muted)]">
-            Save assessment results from your workouts to begin
-            building your training history.
-          </p>
-        </div>
-      `;
-        } else {
-            const latest = records[0];
+        appendResultCard(
+            phase1ResultsContainer,
+            "Plank",
+            getAssessmentResult(latestPhase1, "plank"),
+        );
 
-            const bestFor = (key: Metric["key"]): string => {
-                const values = records
-                    .map((record) => Number(record[key]))
-                    .filter((value) => Number.isFinite(value));
+        const date = document.querySelector("#phase-1-assessment-date");
 
-                if (values.length === 0) {
-                    return "—";
-                }
-
-                return String(Math.max(...values));
-            };
-
-            const firstNumeric = (key: Metric["key"]): number | null => {
-                const reversed = [...records].reverse();
-
-                for (const record of reversed) {
-                    const value = Number(record[key]);
-
-                    if (Number.isFinite(value)) {
-                        return value;
-                    }
-                }
-
-                return null;
-            };
-
-            const latestNumeric = (key: Metric["key"]): number | null => {
-                for (const record of records) {
-                    const value = Number(record[key]);
-
-                    if (Number.isFinite(value)) {
-                        return value;
-                    }
-                }
-
-                return null;
-            };
-
-            const changeFor = (key: Metric["key"]): string => {
-                const first = firstNumeric(key);
-                const current = latestNumeric(key);
-
-                if (first === null || current === null || first === 0) {
-                    return "—";
-                }
-
-                const difference = current - first;
-
-                if (difference === 0) {
-                    return "No change";
-                }
-
-                return difference > 0 ? `+${difference}` : String(difference);
-            };
-
-            root.innerHTML = `
-        <!-- Personal Bests -->
-        <section>
-          <div class="mb-4">
-            <div
-              class="text-xs font-bold uppercase tracking-[0.14em]
-                     text-[var(--iron-muted)]"
-            >
-              Personal Bests
-            </div>
-
-            <h2
-              class="mt-1 text-xl font-bold uppercase tracking-wide
-                     text-[var(--iron-ink)]"
-            >
-              Current Records
-            </h2>
-          </div>
-
-          <div class="grid gap-4 md:grid-cols-3">
-            ${metrics
-                .map(
-                    (metric) => `
-              <article
-                class="rounded-xl border
-                       border-[var(--iron-border)]
-                       bg-[var(--iron-paper)] p-5"
-              >
-                <div
-                  class="text-xs font-bold uppercase
-                         tracking-[0.12em]
-                         text-[var(--iron-muted)]"
-                >
-                  ${metric.label}
-                </div>
-
-                <div
-                  class="mt-2 text-3xl font-black
-                         text-[var(--iron-ink)]"
-                >
-                  ${bestFor(metric.key)}
-                </div>
-
-                <div
-                  class="mt-1 text-xs uppercase tracking-wider
-                         text-[var(--iron-muted)]"
-                >
-                  ${metric.unit}
-                </div>
-
-                <div
-                  class="mt-4 border-t
-                         border-[var(--iron-border)] pt-3
-                         text-xs"
-                >
-                  <span
-                    class="font-bold uppercase tracking-wider
-                           text-[var(--iron-muted)]"
-                  >
-                    Change
-                  </span>
-
-                  <span
-                    class="ml-2 font-bold
-                           text-[var(--iron-olive)]"
-                  >
-                    ${changeFor(metric.key)}
-                  </span>
-                </div>
-              </article>
-            `,
-                )
-                .join("")}
-          </div>
-        </section>
-
-        <!-- Trend -->
-        <section class="mt-10">
-          <div class="mb-4">
-            <div
-              class="text-xs font-bold uppercase tracking-[0.14em]
-                     text-[var(--iron-muted)]"
-            >
-              Performance Trend
-            </div>
-
-            <h2
-              class="mt-1 text-xl font-bold uppercase tracking-wide
-                     text-[var(--iron-ink)]"
-            >
-              Latest Assessment
-            </h2>
-          </div>
-
-          <div
-            class="overflow-hidden rounded-xl border
-                   border-[var(--iron-border)]
-                   bg-[var(--iron-paper)]"
-          >
-            ${metrics
-                .map((metric) => {
-                    const value = Number(latest[metric.key]);
-
-                    if (!Number.isFinite(value)) {
-                        return `
-                  <div
-                    class="border-b border-[var(--iron-border)]
-                           px-5 py-5 last:border-b-0 md:px-6"
-                  >
-                    <div class="font-bold text-[var(--iron-ink)]">
-                      ${metric.label}
-                    </div>
-
-                    <div
-                      class="mt-1 text-sm
-                             text-[var(--iron-muted)]"
-                    >
-                      No recorded result.
-                    </div>
-                  </div>
-                `;
-                    }
-
-                    const best = Number(bestFor(metric.key));
-
-                    const percentage =
-                        best > 0
-                            ? Math.min(100, Math.round((value / best) * 100))
-                            : 0;
-
-                    return `
-                <div
-                  class="border-b border-[var(--iron-border)]
-                         px-5 py-5 last:border-b-0 md:px-6"
-                >
-                  <div class="flex items-baseline justify-between gap-4">
-                    <div>
-                      <div
-                        class="font-bold
-                               text-[var(--iron-ink)]"
-                      >
-                        ${metric.label}
-                      </div>
-
-                      <div
-                        class="mt-1 text-xs uppercase
-                               tracking-wider
-                               text-[var(--iron-muted)]"
-                      >
-                        ${value} ${metric.unit}
-                      </div>
-                    </div>
-
-                    <div
-                      class="text-sm font-bold
-                             text-[var(--iron-olive)]"
-                    >
-                      ${percentage}%
-                    </div>
-                  </div>
-
-                  <div
-                    class="mt-3 h-2 overflow-hidden
-                           rounded-full bg-[var(--iron-border)]"
-                    role="progressbar"
-                    aria-valuenow="${percentage}"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-label="${metric.label} progress"
-                  >
-                    <div
-                      class="h-full rounded-full
-                             bg-[var(--iron-olive)]"
-                      style="width: ${percentage}%"
-                    ></div>
-                  </div>
-                </div>
-              `;
-                })
-                .join("")}
-          </div>
-        </section>
-
-        <!-- Assessment History -->
-        <section class="mt-10">
-          <div class="mb-4">
-            <div
-              class="text-xs font-bold uppercase tracking-[0.14em]
-                     text-[var(--iron-muted)]"
-            >
-              Assessment History
-            </div>
-
-            <h2
-              class="mt-1 text-xl font-bold uppercase tracking-wide
-                     text-[var(--iron-ink)]"
-            >
-              Recorded Results
-            </h2>
-          </div>
-
-          <div
-            class="overflow-hidden rounded-xl border
-                   border-[var(--iron-border)]
-                   bg-[var(--iron-paper)]"
-          >
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm">
-                <thead>
-                  <tr
-                    class="border-b border-[var(--iron-border)]
-                           text-xs uppercase tracking-wider
-                           text-[var(--iron-muted)]"
-                  >
-                    <th class="px-5 py-3 md:px-6">Session</th>
-                    <th class="px-5 py-3">Date</th>
-                    <th class="px-5 py-3">Push-Ups</th>
-                    <th class="px-5 py-3">Plank</th>
-                    <th class="px-5 py-3">Air Squats</th>
-                  </tr>
-                </thead>
-
-                <tbody
-                  class="divide-y
-                         divide-[var(--iron-border)]"
-                >
-                  ${records
-                      .map((entry) => {
-                          const workout = workoutMap.get(entry.workoutSlug);
-
-                          return `
-                    <tr>
-                      <td class="px-5 py-3 md:px-6">
-                        <a
-                          href="/training/${entry.workoutSlug}/"
-                          class="font-semibold text-[var(--iron-ink)]
-                          hover:text-[var(--iron-olive)]"
-                        >
-                          ${workout?.title ?? entry.workoutSlug}
-                        </a>
-                      </td>
-
-                      <td class="px-5 py-3">
-                        ${new Date(entry.updatedAt).toLocaleDateString()}
-                      </td>
-
-                      <td class="px-5 py-3 font-semibold">
-                        ${entry.pushUps || "—"}
-                      </td>
-
-                      <td class="px-5 py-3 font-semibold">
-                        ${entry.plank || "—"}
-                      </td>
-
-                      <td class="px-5 py-3 font-semibold">
-                        ${entry.airSquats || "—"}
-                      </td>
-                    </tr>
-                  `;
-                      })
-                      .join("")}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-      `;
+        if (date) {
+            date.textContent = formatDate(latestPhase1.date);
         }
+    }
+
+    const phase2ResultsContainer = document.querySelector<HTMLElement>(
+        "#phase-2-assessment-results",
+    );
+
+    if (phase2ResultsContainer && latestPhase2) {
+        phase2ResultsContainer.replaceChildren();
+
+        const tableWrapper = document.createElement("div");
+        tableWrapper.className = "overflow-x-auto";
+
+        const table = document.createElement("table");
+        table.className = "w-full min-w-[640px] text-left text-sm";
+
+        table.innerHTML = `
+            <thead>
+                <tr class="border-b border-iron-border">
+                    <th class="px-3 py-2 text-xs uppercase tracking-wide">
+                        Measure
+                    </th>
+                    <th class="px-3 py-2 text-xs uppercase tracking-wide">
+                        Current
+                    </th>
+                    <th class="px-3 py-2 text-xs uppercase tracking-wide">
+                        Previous
+                    </th>
+                    <th class="px-3 py-2 text-xs uppercase tracking-wide">
+                        Change
+                    </th>
+                </tr>
+            </thead>
+        `;
+
+        const tbody = document.createElement("tbody");
+
+        const pushUpCurrent = getAssessmentResult(latestPhase2, "push-up");
+        const pushUpPrevious = previousPhase2
+            ? getAssessmentResult(previousPhase2, "push-up")
+            : null;
+
+        appendComparisonRow(
+            tbody,
+            "Push-Ups",
+            pushUpCurrent,
+            pushUpPrevious,
+            compareNumeric(pushUpCurrent, pushUpPrevious),
+        );
+
+        const invertedRowCurrent = getAssessmentResult(
+            latestPhase2,
+            "inverted-row",
+        );
+        const invertedRowPrevious = previousPhase2
+            ? getAssessmentResult(previousPhase2, "inverted-row")
+            : null;
+
+        appendComparisonRow(
+            tbody,
+            "Inverted Rows",
+            invertedRowCurrent,
+            invertedRowPrevious,
+            compareNumeric(invertedRowCurrent, invertedRowPrevious),
+        );
+
+        const airSquatCurrent = getAssessmentResult(latestPhase2, "air-squat");
+        const airSquatPrevious = previousPhase2
+            ? getAssessmentResult(previousPhase2, "air-squat")
+            : null;
+
+        appendComparisonRow(
+            tbody,
+            "Air Squats",
+            airSquatCurrent,
+            airSquatPrevious,
+            compareNumeric(airSquatCurrent, airSquatPrevious),
+        );
+
+        const plankCurrent = getAssessmentResult(latestPhase2, "plank");
+        const plankPrevious = previousPhase2
+            ? getAssessmentResult(previousPhase2, "plank")
+            : null;
+
+        appendComparisonRow(
+            tbody,
+            "Plank",
+            plankCurrent,
+            plankPrevious,
+            compareTimed(plankCurrent, plankPrevious),
+        );
+
+        const workCapacityCurrent = getAssessmentResult(
+            latestPhase2,
+            "phase-2-work-capacity",
+        );
+        const workCapacityPrevious = previousPhase2
+            ? getAssessmentResult(previousPhase2, "phase-2-work-capacity")
+            : null;
+
+        appendComparisonRow(
+            tbody,
+            "Work Capacity",
+            workCapacityCurrent,
+            workCapacityPrevious,
+            compareWorkCapacity(workCapacityCurrent, workCapacityPrevious),
+        );
+
+        table.append(tbody);
+        tableWrapper.append(table);
+        phase2ResultsContainer.append(tableWrapper);
+
+        const date = document.querySelector("#phase-2-assessment-date");
+
+        if (date) {
+            date.textContent = formatDate(latestPhase2.date);
+        }
+    }
+</script>
+<script>
+    import {
+        getAssessmentResult,
+        loadAssessmentHistoryFor,
+    } from "../../lib/assessment-records";
+    import { phase2Assessment } from "../../data/assessments";
+
+    const phase2History = loadAssessmentHistoryFor(phase2Assessment.id);
+    const latestPhase2 = phase2History[0];
+
+    const dateElement = document.querySelector<HTMLElement>(
+        "#transition-assessment-date",
+    );
+    const emptyElement =
+        document.querySelector<HTMLElement>("#transition-empty");
+    const resultsElement = document.querySelector<HTMLElement>(
+        "#transition-results",
+    );
+
+    if (latestPhase2 && dateElement && emptyElement && resultsElement) {
+        const formatDate = (date: string) =>
+            new Intl.DateTimeFormat("en-US", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+            }).format(new Date(date));
+
+        const formatTimedResult = (value: number | string | undefined) => {
+            if (typeof value !== "number" || !Number.isFinite(value)) {
+                return "—";
+            }
+
+            const minutes = Math.floor(value / 60);
+            const seconds = value % 60;
+
+            return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+        };
+
+        const pushUpResult = getAssessmentResult(latestPhase2, "push-up");
+        const invertedRowResult = getAssessmentResult(
+            latestPhase2,
+            "inverted-row",
+        );
+        const airSquatResult = getAssessmentResult(latestPhase2, "air-squat");
+        const plankResult = getAssessmentResult(latestPhase2, "plank");
+        const workCapacityResult = getAssessmentResult(
+            latestPhase2,
+            "phase-2-work-capacity",
+        );
+
+        dateElement.textContent = `Recorded ${formatDate(latestPhase2.date)}`;
+
+        const pushUpsElement = document.querySelector<HTMLElement>(
+            "#transition-push-ups",
+        );
+        const invertedRowsElement = document.querySelector<HTMLElement>(
+            "#transition-inverted-rows",
+        );
+        const invertedRowModificationElement =
+            document.querySelector<HTMLElement>(
+                "#transition-inverted-row-modification",
+            );
+        const airSquatsElement = document.querySelector<HTMLElement>(
+            "#transition-air-squats",
+        );
+        const plankElement =
+            document.querySelector<HTMLElement>("#transition-plank");
+        const workCapacityElement = document.querySelector<HTMLElement>(
+            "#transition-work-capacity",
+        );
+
+        if (pushUpsElement && pushUpResult) {
+            pushUpsElement.textContent = pushUpResult.value.toString();
+        }
+
+        if (invertedRowsElement && invertedRowResult) {
+            invertedRowsElement.textContent =
+                invertedRowResult.value.toString();
+        }
+
+        if (invertedRowModificationElement && invertedRowResult) {
+            invertedRowModificationElement.textContent =
+                invertedRowResult.modification
+                    ? `Modification: ${invertedRowResult.modification}`
+                    : "Standard position";
+        }
+
+        if (airSquatsElement && airSquatResult) {
+            airSquatsElement.textContent = airSquatResult.value.toString();
+        }
+
+        if (plankElement && plankResult) {
+            plankElement.textContent = formatTimedResult(plankResult.value);
+        }
+
+        if (workCapacityElement && workCapacityResult) {
+            const rounds = workCapacityResult.rounds ?? 0;
+            const additionalReps = workCapacityResult.additionalReps ?? 0;
+
+            workCapacityElement.textContent = `${rounds} rounds + ${additionalReps} reps`;
+        }
+
+        emptyElement.classList.add("hidden");
+        resultsElement.classList.remove("hidden");
     }
 </script>

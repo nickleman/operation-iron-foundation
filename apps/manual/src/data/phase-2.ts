@@ -303,7 +303,7 @@ export const phase2Workouts: Workout[] = [
 
         title: "Upper Body + Core I",
         mission:
-            "Establish increased upper-body strength-endurance while reinforcing trunk control during repeated pushing work.",
+            "Establish upper-body strength-endurance through controlled pushing and pulling work while reinforcing trunk control.",
 
         type: "training",
         duration: 30,
@@ -331,12 +331,13 @@ export const phase2Workouts: Workout[] = [
                         note: "Use incline push-ups if necessary to preserve clean movement."
                     },
                     {
-                        exercise: "incline-push-up",
+                        exercise: "inverted-row",
                         type: "fixed",
                         sets: 1,
-                        target: 6,
+                        target: 5,
                         unit: "reps",
-                        rest: 30
+                        rest: 30,
+                        note: "Use a more upright body position if needed. Use only a stable load-bearing support."
                     },
                     {
                         exercise: "plank",
@@ -356,7 +357,7 @@ export const phase2Workouts: Workout[] = [
                     }
                 ],
                 note:
-                    "Use the incline variation to add useful work without forcing technical failure on standard push-ups."
+                    "Use an easier pushing or pulling variation to keep the work productive without forcing technical failure."
             }
         ],
 
@@ -384,7 +385,7 @@ export const phase2Workouts: Workout[] = [
 
         coachTips: [
             "Standard push-ups are strength-endurance work, not a daily max test.",
-            "Use the incline variation to keep total volume productive.",
+            "Use an easier pushing or pulling variation to keep total volume productive.",
             "Keep the ribs and hips controlled during every push-up."
         ]
     },
@@ -766,7 +767,7 @@ export const phase2Workouts: Workout[] = [
 
         title: "Upper Body + Core II",
         mission:
-            "Build upper-body strength-endurance through additional productive pushing work while preserving trunk control.",
+            "Build upper-body strength-endurance through additional productive pushing and pulling work while preserving trunk control.",
 
         type: "training",
         duration: 30,
@@ -794,12 +795,13 @@ export const phase2Workouts: Workout[] = [
                         note: "Use incline push-ups when standard repetitions cannot remain clean."
                     },
                     {
-                        exercise: "incline-push-up",
+                        exercise: "inverted-row",
                         type: "fixed",
                         sets: 1,
-                        target: 8,
+                        target: 6,
                         unit: "reps",
-                        rest: 25
+                        rest: 25,
+                        note: "Use a more upright body position if needed. Use only a stable load-bearing support."
                     },
                     {
                         exercise: "plank",
@@ -819,7 +821,7 @@ export const phase2Workouts: Workout[] = [
                     }
                 ],
                 note:
-                    "The additional work comes from volume and shorter planned rest, not from pushing every set to failure."
+                    "The additional work comes from volume and shorter planned rest, not from pushing or pulling every set to failure."
             }
         ],
 
@@ -848,7 +850,7 @@ export const phase2Workouts: Workout[] = [
         coachTips: [
             "Do not let shorter rest turn into rushed repetitions.",
             "Keep the shoulder blades and trunk controlled throughout each push-up.",
-            "If standard push-ups deteriorate, switch variations instead of grinding out poor repetitions."
+            "If a pushing or pulling movement deteriorates, switch to an easier variation instead of grinding out poor repetitions."
         ]
     },
 
@@ -1219,8 +1221,7 @@ export const phase2Workouts: Workout[] = [
 
         title: "Upper Body + Core III",
         mission:
-            "Deliver the highest planned upper-body and trunk workload of Phase 2 while preserving clean pressing mechanics.",
-
+            "Deliver the highest planned upper-body and trunk workload of Phase 2 through controlled pushing and pulling while preserving clean mechanics.",
         type: "training",
         duration: 30,
 
@@ -1247,12 +1248,13 @@ export const phase2Workouts: Workout[] = [
                         note: "Use incline push-ups if standard repetitions lose quality."
                     },
                     {
-                        exercise: "incline-push-up",
+                        exercise: "inverted-row",
                         type: "fixed",
                         sets: 1,
                         target: 8,
                         unit: "reps",
-                        rest: 20
+                        rest: 20,
+                        note: "Use a more upright body position if needed. Use only a stable load-bearing support."
                     },
                     {
                         exercise: "plank",
@@ -1272,7 +1274,7 @@ export const phase2Workouts: Workout[] = [
                     }
                 ],
                 note:
-                    "This is the highest upper-body workload of the phase. Maintain a rigid trunk and controlled pressing path."
+                    "This is the highest upper-body workload of the phase. Maintain a rigid trunk and controlled pushing and pulling mechanics."
             }
         ],
 
@@ -1284,7 +1286,7 @@ export const phase2Workouts: Workout[] = [
         coachTips: [
             "Do not turn the final round into a max-effort push-up test.",
             "Keep the hips from sagging or lifting during all trunk work.",
-            "Use the incline variation to maintain productive volume when necessary."
+            "Use easier pushing or pulling variations to maintain productive volume when necessary."
         ]
     },
 
@@ -1635,7 +1637,7 @@ export const phase2Workouts: Workout[] = [
 
         title: "Upper Body Consolidation",
         mission:
-            "Maintain upper-body and trunk capability with controlled work while preserving recovery for the Phase 2 assessment.",
+            "Maintain upper-body pushing, pulling, and trunk capability with controlled work while preserving recovery for the Phase 2 assessment.",
 
         type: "training",
         duration: 30,
@@ -1663,12 +1665,13 @@ export const phase2Workouts: Workout[] = [
                         note: "Keep repetitions submaximal and technically clean."
                     },
                     {
-                        exercise: "incline-push-up",
+                        exercise: "inverted-row",
                         type: "fixed",
                         sets: 1,
-                        target: 6,
+                        target: 5,
                         unit: "reps",
-                        rest: 30
+                        rest: 30,
+                        note: "Use a more upright body position if needed. Use only a stable load-bearing support."
                     },
                     {
                         exercise: "plank",
@@ -1699,6 +1702,7 @@ export const phase2Workouts: Workout[] = [
 
         coachTips: [
             "Finish with recovery capacity remaining.",
+            "Use only a stable support for inverted rows and keep the pulling work submaximal.",
             "Do not test yourself during today's push-ups.",
             "The goal is to maintain readiness, not create a new training stimulus."
         ]
@@ -1727,33 +1731,104 @@ export const phase2Workouts: Workout[] = [
 
         blocks: [
             {
-                name: "Assessment",
+                name: "Push-Up Assessment",
                 rounds: 1,
                 exercises: [
                     {
                         exercise: "push-up",
                         type: "maximum",
                         instruction: "Maximum clean repetitions",
+                        rest: 120,
                         note:
-                            "Stop immediately when another technically sound repetition is no longer available."
-                    },
+                            "Stop when another technically sound repetition is no longer available."
+                    }
+                ]
+            },
+            {
+                name: "Inverted Row Assessment",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "inverted-row",
+                        type: "maximum",
+                        instruction: "Maximum clean repetitions",
+                        rest: 120,
+                        note:
+                            "Use only a stable load-bearing support. Record the body position used. Stop when pulling control or body alignment breaks down."
+                    }
+                ]
+            },
+            {
+                name: "Air Squat Assessment",
+                duration: 2,
+                rounds: 1,
+                exercises: [
                     {
                         exercise: "air-squat",
                         type: "maximum",
+                        rest: 120,
                         instruction: "Maximum clean repetitions in 2 minutes",
                         note:
-                            "Use a controlled, repeatable depth. Stop if movement quality breaks down."
-                    },
+                            "Use a controlled, repeatable depth. Brief pauses are allowed. Stop if movement quality breaks down."
+                    }
+                ]
+            },
+            {
+                name: "Plank Assessment",
+                rounds: 1,
+                exercises: [
+
                     {
                         exercise: "plank",
                         type: "maximum",
                         instruction: "Maximum clean hold",
+                        rest: 120,
                         note:
                             "End the hold when body alignment can no longer be maintained."
                     }
+                ]
+            },
+            {
+                name: "Work-Capacity Assessment",
+                duration: 6,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 0
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 0
+                    },
+                    {
+                        exercise: "inverted-row",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 0,
+                        note: "Use the same support and body position recorded above."
+                    },
+                    {
+                        exercise: "mountain-climber",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 0,
+                        note: "Five per side. Maintain controlled hip position."
+                    }
                 ],
                 note:
-                    "This assessment uses the Phase 1 performance measures as a continuity check. Additional Phase 2 assessment measures should be added only after the formal 2.4 assessment design."
+                    "For six minutes, repeat 5 push-ups, 10 air squats, 5 inverted rows, and 10 mountain climbers. Pace sustainable quality work rather than sprinting."
             }
         ],
 
@@ -1769,12 +1844,14 @@ export const phase2Workouts: Workout[] = [
 
         coachTips: [
             "Treat this as a measurement session, not a competition.",
-            "Use the same movement standards you practiced throughout the phase.",
-            "Record results and how the assessment felt so the next phase can be planned from actual performance."
+            "Use the same movement standards practiced throughout Phase 2.",
+            "For the work-capacity circuit, preserve movement quality even as fatigue rises.",
+            "Record results and useful observations so the next phase can be planned from actual performance."
+
         ],
 
         notes:
-            "The assessment structure currently preserves continuity with Phase 1. Formal Phase 2 assessment design remains subject to milestone 2.4."
+            "Phase 2 assessment measures upper-body pushing, upper-body pulling, lower-body endurance, trunk endurance, and sustained work capacity. Only technically sound performance should be recorded."
     }
 ];
 

@@ -6401,6 +6401,311 @@ need:
 
 But we shouldn't rewrite exercises merely because Phase 2 exists.
 
+#### Results
+
+I reviewed the existing exercise material together with how all 20 Phase 2
+workouts actually use the movements. **2.3B does not require any immediate changes
+to the existing exercises**. It does, however, clarify which ones are strong
+enough to carry Phase 2 and where their current progression descriptions need
+attention later.
+
+**2.3B — Existing Exercise Reassessment**
+
+The question here is not “are these exercises good?” They already are.
+
+The question is:
+
+> **Can each existing exercise adequately support the increased workload,
+> movement demands, and progression required by Phase 2 without needing to be
+> replaced or fundamentally redefined?**
+
+**1. Push-Up — KEEP / STRONG**
+
+**Phase 2 role**: primary upper-body strength-endurance movement.
+
+This is a good fit. The encyclopedia already defines the push-up around
+strength, stability, and movement quality, with clear technique requirements and
+both easier and harder variations.
+
+Phase 2 uses it conservatively at first and progresses toward repeated sets of
+five while explicitly stopping when technical quality changes.
+
+**Assessment:**
+
+- Phase 2 suitability: High
+- Progression capacity: High
+- Equipment requirement: None
+- Replacement needed: No
+
+**Conclusion: KEEP.**
+
+**2. Incline Push-Up — KEEP / IMPORTANT REGRESSION**
+
+This is actually more important in Phase 2 than it might initially appear.
+
+It provides a way to continue productive upper-body work when standard push-ups
+become the limiting factor. Phase 2 explicitly uses it as the fallback when
+standard push-up quality deteriorates.
+
+That makes it part of the *progression system*, not merely an easier exercise.
+
+**Assessment:**
+
+- Phase 2 suitability: *High*
+- Progression/regression value: **Very high**
+- Equipment: stable elevated surface
+- Replacement needed: **No**
+
+One thing to revisit in 2.3C/2.3D is making the elevated-surface requirement and
+variation hierarchy especially clear.
+
+**Conclusion: KEEP.**
+
+**3. Air Squat — KEEP / STRONG**
+
+Air squat is more than adequate for Phase 2's bilateral lower-body work.
+
+The current encyclopedia establishes a clear movement standard and already
+identifies harder variations such as jump squat and pistol squat.
+
+Phase 2 doesn't need to introduce a harder squat merely because one exists. The
+current program gets considerable developmental stimulus by progressing volume
+and density instead. Week 3 reaches four rounds with 15–16 repetitions per round
+in the lower/full-body sessions.
+
+**Assessment:**
+
+- Phase 2 suitability: **High**
+- Volume progression: **High**
+- Difficulty progression: **Available**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**4. Walking Lunge — KEEP / STRONG**
+
+This is one of the most valuable exercises in the existing set for Phase 2.
+
+It provides:
+
+- unilateral lower-body work,
+- balance,
+- coordination,
+- locomotion,
+- repeated single-leg loading.
+
+The encyclopedia already gives static split squat as an easier option and
+reverse/jumping lunge as harder options.
+
+Phase 2 progressively increases the repetitions while explicitly protecting
+symmetry and control.
+
+**Assessment:**
+
+- Phase 2 suitability: **Very high**
+- Unilateral capability: **High**
+- Complexity: **Moderate**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**5. Glute Bridge — KEEP / STRONG FOUNDATION**
+
+The glute bridge fills an important role that the squat and lunge don't
+completely duplicate: controlled hip-extension work.
+
+It also has a natural bodyweight progression to single-leg bridge already
+documented.
+
+Phase 2 increases it from moderate repetitions toward 18-repetition sets without
+needing additional complexity.
+
+**Assessment:**
+
+- Phase 2 suitability: **High**
+- Hip-dominant work: **High**
+- Progression capacity: **Good**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**6. Plank — KEEP / STRONG**
+
+The plank is appropriate for Phase 2 trunk endurance and anti-extension work.
+
+The existing definition is straightforward: straight body, braced trunk,
+controlled breathing, with clear technical faults.
+
+Phase 2 progresses duration from approximately 25 seconds toward 30 seconds
+rather than arbitrarily turning it into an endurance contest.
+
+**Assessment:**
+
+- Trunk endurance: **High**
+- Anti-extension: **High**
+- Fatigue applicability: **High**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**7. Side Plank — KEEP / VALUABLE COMPLEMENT**
+
+Side plank adds something the standard plank doesn't: lateral trunk stability.
+
+Phase 2 uses it specifically alongside dead bugs and lower-body unilateral work,
+with the repetitions expressed symmetrically per side.
+
+That's exactly the kind of supporting role we need.
+
+**Assessment:**
+
+- Lateral trunk stability: **High**
+- Anti-rotation contribution: **Moderate**
+- Progression capacity: **Good**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**8. Dead Bug — KEEP / VERY GOOD CONTROL EXERCISE**
+
+Dead bug is particularly valuable because Phase 2 isn't just trying to make the
+trainee's trunk stronger; it is trying to improve **trunk control while the limbs
+move**.
+
+That's a different demand from simply holding a plank.
+
+Phase 2 uses contralateral repetitions and explicitly stops the movement before
+fatigue compromises control.
+
+It's also used during recovery sessions, which confirms that its role is
+movement control rather than simply generating fatigue.
+
+**Assessment:**
+
+- Trunk control: **Very high**
+- Anti-extension: **High**
+- Movement complexity: **Moderate**
+- Recovery utility: **High**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**9. Bird Dog — KEEP / VERY GOOD**
+
+Bird dog is arguably the most useful movement in the current set for bridging
+Phase 1's foundational control into Phase 2's more demanding movement
+environment.
+
+It provides:
+
+- contralateral coordination,
+- trunk stability,
+- balance,
+- controlled limb movement,
+- low-fatigue movement practice.
+
+Phase 2 uses it during warm-ups, recovery sessions, supplemental work, and
+assessment preparation.
+
+That breadth is appropriate.
+
+**Assessment:**
+
+- Trunk stability: **High**
+- Coordination: **High**
+- Anti-rotation contribution: **Moderate**
+- Recovery utility: **Very high**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**10. Mountain Climber — KEEP / CONDITIONING ROLE**
+
+Mountain climber is the exercise that gives the existing set its strongest
+dynamic conditioning component.
+
+The encyclopedia already establishes a clear progression from slow controlled
+climbers toward cross-body or faster intervals.
+
+Phase 2 uses it appropriately in conditioning rather than making it the
+foundation of every workout. The programming also explicitly tells the trainee
+to control the movement as fatigue rises.
+
+**Assessment:**
+
+- Dynamic conditioning: **High**
+- Whole-body demand: **Moderate/high**
+- Progression capacity: **High**
+- Replacement needed: **No**
+
+**Conclusion: KEEP.**
+
+**Reassessment summary**
+
+| Exercise | Phase 2 suitability | Action |
+| -------- | ------------------- | ------ |
+| Push-Up | High | **KEEP** |
+| Incline Push-Up | High | **KEEP** |
+| Air Squat | High | **KEEP** |
+| Walking Lunge | Very High | **KEEP** |
+| Glute Bridge | High | **KEEP** |
+| Plank | High | **KEEP** |
+| Side Plank | High | **KEEP** |
+| Dead Bug | Very High | **KEEP** |
+| Bird Dog | Very High | **KEEP** |
+| Mountain Climber | High | **KEEP** |
+
+The important conclusion
+
+**None of the existing ten exercises needs to be removed, replaced, or
+fundamentally redefined for Phase 2.**
+
+That's a good result.
+
+The current set is actually quite efficient:
+
+- **Push**: Push-Up + Incline Push-Up
+- **Squat**: Air Squat
+- **Unilateral** leg: Walking Lunge
+- **Hip extension**: Glute Bridge
+- **Anti-extension**: Plank + Dead Bug
+- **Lateral/rotational** stability: Side Plank + Bird Dog
+- **Dynamic conditioning**: Mountain Climber
+
+And the Phase 2 programming is already exploiting those capabilities through
+**volume, density, rounds, and controlled fatigue**, rather than needing a new
+exercise for every progression.
+
+**One thing remains unresolved**
+
+The **pulling gap identified in 2.3A remains a genuine gap**.
+
+2.3B confirms that none of the existing exercises can reasonably be promoted
+into a pulling movement. The push-up family can't solve it, and the
+trunk/lower-body movements obviously can't.
+
+So we now have a much cleaner decision:
+
+> **Existing exercises: retain all 10.**
+> **New requirement: investigate one appropriate pulling movement.**
+
+There is also a useful secondary finding: **the current exercises have progression
+possibilities that are not necessarily reflected consistently in their
+encyclopedia documentation**. That's something we should address when we get to
+the illustration/content specifications rather than modifying the exercises
+themselves.
+
+**2.3B disposition: PASS**
+
+**No code changes. No exercise removals. No redesigns yet.**
+
+The next milestone, **2.3C — New Exercise Specification**, should therefore be
+narrowly focused on defining the *requirements for the missing pulling movement*
+before we choose an actual exercise. That is where I'd establish its equipment
+constraint, trainee level, movement purpose, regression/progression
+requirements, safety/technique requirements, and how it must fit the existing
+encyclopedia format.
+
 ### 2.3C — New Exercise Specification
 
 For each genuinely new exercise, define:
@@ -6416,6 +6721,244 @@ For each genuinely new exercise, define:
 - regressions
 - progressions
 - relationship to Phase 2
+
+#### Results
+
+**2.3C is where we define the requirements for the missing capability before
+choosing the exercise itself**. No code changes yet.
+
+**2.3C — New Exercise Specification**
+
+**1. Required capability**
+
+The new exercise must provide **upper-body pulling capability** that is
+currently absent from the Phase 2 exercise set.
+
+Its primary purpose is to develop:
+
+- Upper-back strength and strength-endurance
+- Scapular control
+- Elbow-flexion pulling strength
+- Upper-body coordination
+- A movement pattern that complements, rather than duplicates, the existing
+push-up work
+
+This should be treated as a **movement-capability requirement**, not simply a
+desire to make the exercise list more balanced.
+
+**2. Equipment requirement**
+
+This is the most important constraint.
+
+The Phase 1/2 program is designed around an **equipment-free core**, so the new
+exercise should preferably be:
+
+> Equipment-free or require only a readily available, stable
+> household/environmental support.
+
+I would **not** make specialized gym equipment a requirement for the core
+program.
+
+However, I think we should allow a distinction between:
+
+- **No equipment required** — ideal
+- **Common environmental support required** — potentially acceptable
+- **Dedicated equipment required** — not appropriate for the core Phase 2
+program
+
+That gives us room to select a legitimate pulling movement without artificially
+forcing an unsafe or ineffective "equipment-free" solution.
+
+**3. Trainee level**
+
+The exercise must be appropriate for the **Phase 2 foundational/developing
+trainee**, not an advanced calisthenics athlete.
+
+It should have:
+
+- A realistic entry-level regression
+- A manageable learning curve
+- Clear technique requirements
+- A progression path that can eventually support meaningful strength-endurance
+development
+- No requirement for the trainee to already possess substantial pulling strength
+
+The exercise should not be selected merely because it is a technically
+impressive pulling movement.
+
+**4. Progression requirements**
+
+The exercise should support progression primarily through **quality and
+controllable workload**, consistent with the Phase 2 progression model.
+
+Ideally, progression can move through some combination of:
+
+1. Better movement quality
+2. Increased repetitions or time under tension
+3. Increased sets/rounds
+4. Reduced rest
+5. Increased mechanical difficulty
+
+The exercise does **not** need every one of these progression methods.
+
+It does need enough range that it remains useful throughout Phase 2 and
+preferably beyond it.
+
+**5. Regression requirements**
+
+A usable regression should exist for a trainee who cannot initially perform the
+full movement.
+
+The regression should:
+
+- Preserve the basic pulling pattern
+- Reduce the strength requirement
+- Be clearly teachable
+- Not require a completely different exercise
+- Be safe and practical in the intended environment
+
+This is particularly important because the existing program already provides
+excellent regression paths for pushing and lower-body movements.
+
+**6. Technique and safety requirements**
+
+The encyclopedia entry must make the exercise executable without guessing.
+
+At minimum, it should define:
+
+- Starting position
+- Hand/arm position
+- Trunk/body position
+- Movement direction
+- Range of motion
+- What constitutes one repetition
+- Breathing guidance
+- Common technique faults
+- When to stop or reduce difficulty
+
+Because pulling exercises can involve furniture or environmental **supports,
+support stability becomes part of the exercise prescription** if applicable.
+
+We should explicitly reject any movement where the trainee could reasonably
+interpret an ordinary household object as a suitable anchor when it isn't
+demonstrably stable.
+
+**7. Phase 2 role**
+
+The new exercise should have a clearly defined role rather than being inserted
+everywhere simply because we identified a gap.
+
+Its primary role should be:
+
+> Upper-body pulling / upper-back strength-endurance
+
+Secondary benefits may include:
+
+- Scapular stability
+- Postural control
+- Trunk stabilization
+- Grip involvement
+- Coordination
+
+But those should remain secondary.
+
+The exercise should therefore appear primarily in **upper-body-focused
+training**, rather than being forced into lower-body, recovery, or conditioning
+sessions.
+
+**8. Interaction with the existing exercise set**
+
+The new exercise should complement this existing structure:
+
+| Capability | Existing exercise |
+| ---------- | ----------------- |
+| Horizontal push | Push-Up |
+| Push regression | Incline Push-Up |
+| Bilateral knee-dominant lower body | Air Squat |
+| Unilateral lower body | Walking Lunge |
+| Hip extension | Glute Bridge |
+| Anti-extension | Plank / Dead Bug |
+| Lateral trunk stability | Side Plank |
+| Contralateral stability | Bird Dog |
+| Dynamic conditioning | Mountain Climber |
+| **Upper-body pull** | **NEW** |
+
+The new exercise should **not duplicate** one of these roles.
+
+**9. Encyclopedia requirements**
+
+The new exercise should follow the same encyclopedia architecture as the
+existing exercises.
+
+It should have:
+
+- Exercise name
+- Category
+- Primary purpose
+- Equipment requirement
+- Difficulty/level
+- Clear execution instructions
+- Key technique cues
+- Common mistakes
+- Easier variation/regression
+- Harder variation/progression
+- Coach notes where appropriate
+- Illustration
+
+The terminology and presentation should match the existing Exercise Encyclopedia
+rather than introducing a new exercise-documentation format.
+
+**10. Selection criteria**
+
+Before selecting the actual exercise in **2.3D**, I would use this decision
+hierarchy:
+
+**1. Does it actually provide a pulling movement?**
+
+If not, reject it.
+
+*2. Can a Phase 2 trainee perform a meaningful regression?*
+
+If not, reject it.
+
+*3. Is it safe and practical in the intended environment?*
+
+If not, reject it.
+
+*4. Does it fit the equipment-free core philosophy?*
+
+Prefer no equipment; accept only reasonable environmental support if justified.
+
+*5. Does it have useful progression potential?*
+
+If it becomes obsolete after a few sessions, reject it.
+
+*6. Does it complement the existing ten exercises?*
+
+It should add capability rather than merely add variety.
+
+*7. Can it be documented and illustrated clearly?*
+
+If the movement requires excessive explanation to execute safely, that's a negative.
+
+**2.3C disposition**
+
+*PASS — specification established. No code changes.*
+
+The important conclusion is that we're **not yet deciding "which pulling
+exercise."** We've established what the exercise must accomplish and the
+constraints it must satisfy.
+
+**Next: 2.3D — Illustration Specification**
+
+Before we select/redesign the actual illustration, I recommend **2.3D be split
+conceptually into two decisions**:
+
+1. Select the actual pulling exercise that satisfies this specification.
+2. Define exactly what its encyclopedia illustration needs to show.
+
+That keeps us from designing an illustration around an exercise that we later
+reject.
 
 ### 2.3D — Exercise Illustration Specification
 
@@ -6439,6 +6982,254 @@ Exercise
 
 The exact specification should come from the exercises themselves.
 
+#### Results
+
+For **2.3D**, we can now take the specification from 2.3C and make the actual selection, then define what the illustration must communicate.
+
+**2.3D — Exercise Selection & Illustration Specification**
+
+**1. Selected exercise: Inverted Row**
+
+**Selection: Inverted Row**
+
+This is the strongest fit for the gap identified in 2.3A/2.3B.
+
+The movement provides a genuine **upper-body horizontal pulling pattern**, which
+the current encyclopedia completely lacks.
+
+**Why it fits**
+
+| Requirement | Inverted Row |
+| ----------- | ------------ |
+| Actual pulling movement | **Yes** |
+| Upper-back involvement | **High** |
+| Strength-endurance potential | **High** |
+| Scalable difficulty | **High** |
+| Beginner regression | **Yes** |
+| Progression potential | **Yes** |
+| Equipment-free gym equipment | **Yes** |
+| Specialized equipment required | **No** |
+| Complements push-ups | **Very well** |
+| Suitable for Phase 2 | **Yes** |
+
+The important distinction is that this is not being added simply to create a
+more "complete" exercise list. It provides a capability the existing ten
+exercises cannot provide.
+
+**2. Environmental-support constraint**
+
+The core program should **not require a pull-up bar, suspension trainer,
+resistance bands, or other dedicated equipment**.
+
+For the Inverted Row, the intended implementation should therefore use a **stable,
+load-bearing household/environmental support**, such as an appropriately
+constructed sturdy table.
+
+However, this needs to be treated as an explicit safety condition.
+
+The exercise specification should state that the support must be:
+
+- Stable and non-sliding
+- Structurally capable of supporting the trainee
+- Low enough to permit the prescribed body position
+- Free of fragile/glass components
+- Not folding, wheeled, or otherwise unstable
+- Tested for stability before use
+
+**If a suitable support is unavailable, the trainee should not improvise one.**
+
+This is preferable to pretending that an equipment-free pulling exercise can
+provide equivalent training when it cannot.
+
+**3. Intended Phase 2 role**
+
+The Inverted Row should primarily appear in:
+
+**Thursday — Upper Body + Core**
+
+It can eventually be used elsewhere if programming calls for it, but there is no
+reason to distribute it throughout Phase 2 simply because it is new.
+
+Its primary role is:
+
+> **Upper-body pulling strength-endurance and upper-back development.**
+
+Secondary roles:
+
+- Scapular control
+- Trunk stabilization
+- Grip contribution
+- Postural strength
+- Coordinated whole-body tension
+
+This gives the upper-body training a useful push/pull relationship:
+
+**Push-Up → horizontal push**
+**Inverted Row → horizontal pull**
+
+**4. Regression and progression**
+
+The exercise has a particularly useful mechanical progression.
+
+**Easier**
+
+Use a more upright body position and/or bent knees to reduce the amount of
+bodyweight being moved.
+
+The emphasis remains on performing the pulling action correctly rather than
+simply making the movement easier by abandoning the pattern.
+
+**Standard**
+
+Body held in a relatively straight line with controlled pulling through the
+available range.
+
+**Harder**
+
+Increase the horizontal challenge by changing body position and/or leverage,
+while maintaining strict body control.
+
+The important progression rule is:
+
+> **Difficulty increases only while the trainee can maintain body alignment and
+> controlled scapular/arm movement.**
+
+This fits the Phase 2 progression hierarchy established earlier: quality first,
+then productive workload, then increased difficulty.
+
+**5. Illustration specification**
+
+The illustration should **teach the movement**, not merely decorate the encyclopedia page.
+
+**Required views**
+
+I recommend a **three-position sequence**:
+
+**1. Setup**
+
+Show:
+
+- Stable support
+- Hands positioned on the support
+- Feet established
+- Body aligned
+- Arms extended
+- Starting position clearly identifiable
+
+**2. Pull**
+
+Show:
+
+- Body moving toward the support
+- Elbows bending and traveling appropriately
+- Chest moving toward the support
+- Trunk remaining controlled
+
+**3. Return**
+
+Show:
+
+- Controlled extension of the arms
+- Body returning to the starting position
+- No collapse through the hips or shoulders
+
+This makes the complete repetition visually obvious.
+
+**6. Safety information shown in the illustration**
+
+Because the support is part of the exercise, this illustration needs something
+the existing equipment-free illustrations generally don't:
+
+**Support-stability callout**
+
+The illustration should visibly identify the support as:
+
+> **STABLE / LOAD-BEARING SUPPORT**
+
+And visually distinguish it from an obviously unsuitable object.
+
+We don't need a cartoon of every unsafe table. One concise visual warning is
+enough.
+
+The illustration should **not** imply that any convenient household table is
+automatically appropriate.
+
+**7. Technique callouts**
+
+I recommend no more than four major callouts:
+
+1. **BODY STRAIGHT**
+2. **PULL CHEST TOWARD SUPPORT**
+3. **ELBOWS CONTROLLED**
+4. **LOWER WITH CONTROL**
+
+These reinforce the actual execution rather than cluttering the field-manual
+illustration with anatomy terminology.
+
+**8. Visual style**
+
+The new illustration should match the existing Exercise Encyclopedia:
+
+- Same overall field-manual aesthetic
+- Clean instructional figure
+- Limited visual clutter
+- Strong start/end positions
+- Direction-of-motion indicators
+- Consistent labeling
+- Neutral instructional anatomy
+- No photorealistic gym imagery
+- No unnecessary equipment surrounding the exercise
+
+Most importantly, it should look like it belongs to the **same exercise system**,
+rather than being a separately sourced illustration.
+
+**9. Encyclopedia entry requirements**
+
+The eventual exercise entry should document:
+
+**Exercise**: Inverted Row
+**Category**: Upper Body / Pull
+**Primary purpose**: Upper-body pulling strength-endurance
+**Equipment**: Stable load-bearing environmental support
+**Difficulty**: Developing / Intermediate foundation
+**Regression**: More upright body position / bent-knee variation
+**Progression**: Increased horizontal challenge while maintaining control
+
+And the execution section needs to explicitly explain the support-stability
+requirement.
+
+**10. 2.3D disposition**
+
+**PASS — exercise selected and illustration specification established.**
+
+**Decision**
+
+**Add one new exercise: Inverted Row.**
+
+No existing exercises are removed or redefined.
+
+The Phase 2 exercise system therefore becomes:
+
+- **Push**: Push-Up, Incline Push-Up
+- **Pull**: Inverted Row ← new
+- **Squat**: Air Squat
+- **Unilateral leg**: Walking Lunge
+- **Hip extension**: Glute Bridge
+- **Anti-extension**: Plank, Dead Bug
+- **Lateral/contralateral stability**: Side Plank, Bird Dog
+- **Dynamic conditioning**: Mountain Climber
+
+That closes the one genuine capability gap identified in 2.3A without
+unnecessarily expanding the exercise library.
+
+**No code changes yet.**
+
+The next milestone, **2.3E — Illustration Redesign**, is where I'd recommend we work
+through the actual visual redesign of this new Inverted Row illustration
+alongside the existing exercise illustrations, rather than generating an
+illustration in isolation.
+
+
 ### 2.3E — Exercise Illustration Redesign
 
 Redesign the illustration system based on 2.3D.
@@ -6455,6 +7246,1464 @@ Then establish:
 This is the appropriate point to address the current oversized PDF-derived
 images.
 
+2.3E Breakdown:
+
+**2.3E should be treated as a design/redesign phase, not as "generate 10 new
+pictures."** We want to establish the visual system first, then apply it
+consistently.
+
+I’d break 2.3E — Illustration Redesign into these substeps:
+
+#### 2.3E.1 — Existing Illustration Audit
+
+Review the current 10 exercise illustrations for:
+
+- What information each currently communicates
+- Figure/pose clarity
+- Start/end positions
+- Motion indicators
+- Labels and callouts
+- Equipment depiction
+- Consistency between illustrations
+- Print readability
+- Web-size readability
+- Anything misleading or ambiguous
+
+**Output**: a concrete list of what should be retained, changed, or eliminated.
+
+#### 2.3E.2 — Illustration Design System
+
+Define the common visual rules for the entire encyclopedia:
+
+- Figure style
+- Perspective
+- Line weight
+- Proportions
+- Background
+- Exercise positioning
+- Start/end-state conventions
+- Motion arrows
+- Callout style
+- Typography
+- Label hierarchy
+- Equipment depiction
+- Safety callouts
+- Color usage
+- Print vs. web considerations
+
+This becomes the **illustration standard**, rather than making stylistic
+decisions independently for every exercise.
+
+#### 2.3E.3 — Information Architecture
+
+Decide **what an illustration should actually show**.
+
+For example, determine whether every exercise should communicate:
+
+> Setup → Movement → Finish
+
+or whether some exercises need:
+
+> Setup → Movement path → Key position
+
+We should also establish when an exercise gets:
+
+- One figure
+- Two figures
+- Three-position sequence
+- Detail inset
+- Safety warning
+- Regression/progression depiction
+
+This is important because the user's earlier concern was essentially: **what
+information should these diagrams contain?**
+
+#### 2.3E.4 — Inverted Row Prototype
+
+Design the new **Inverted Row** illustration against the design system.
+
+This lets us test:
+
+- Whether the new visual language actually works
+- How environmental equipment is depicted
+- How movement direction is communicated
+- How safety information is handled
+- Whether the illustration remains legible at web resolution
+
+I'd make this a **prototype**, not immediately declare it the final production
+asset.
+
+#### 2.3E.5 — Prototype Review
+
+Evaluate the Inverted Row prototype against:
+
+- Exercise specification from 2.3C
+- Existing encyclopedia content
+- Illustration design system
+- Safety requirements
+- Field-manual aesthetic
+- Print readability
+- Web readability
+
+Then make any necessary adjustments to the design system itself.
+
+This step is important: if the prototype exposes a flaw in the standard, **fix
+the standard rather than working around it in one illustration**.
+
+#### 2.3E.6 — Existing Illustration Redesign
+
+Apply the finalized system to the existing 10 exercises.
+
+The goal is **not necessarily to redraw every image from scratch**. Where an
+existing illustration already communicates the required information well, we
+preserve what works.
+
+But all 11 exercises should ultimately feel like one coherent encyclopedia.
+
+#### 2.3E.7 — Resolution & Asset Strategy
+
+Once the visual design is settled:
+
+- Establish source/master resolution
+- Establish web-resolution target
+- Establish print-resolution target if needed
+- Optimize PNG/SVG/etc. appropriately
+- Establish naming conventions
+- Remove unnecessary oversized assets
+- Verify visual quality at actual rendered sizes
+
+This is where we address the current problem of the approximately **19.5 MB
+PDF-resolution illustration set** rather than optimizing prematurely.
+
+#### 2.3E.8 — Illustration Content Audit
+
+Before calling 2.3E complete, inspect all 11 illustrations for:
+
+- Correct exercise
+- Correct movement
+- Correct labels
+- Correct direction arrows
+- Correct equipment
+- No misleading anatomy/position
+- No accidental equipment requirements
+- Consistent terminology
+- Consistent visual treatment
+- Readability at actual web size
+- Print suitability
+
+#### 2.3E.9 — Final Asset Integration
+
+Only after the visual assets pass the audit:
+
+- Replace/update the encyclopedia assets
+- Verify paths/references
+- Verify ExercisePage rendering
+- Verify exercise navigation
+- Verify print rendering
+- Run the project's normal validation
+
+#### The resulting 2.3E structure
+
+```
+2.3E Illustration Redesign
+
+  2.3E.1 Existing Illustration Audit
+  2.3E.2 Illustration Design System
+  2.3E.3 Illustration Information Architecture
+  2.3E.4 Inverted Row Prototype
+  2.3E.5 Prototype Review
+  2.3E.6 Existing Illustration Redesign
+  2.3E.7 Resolution & Asset Strategy
+  2.3E.8 Illustration Content Audit
+  2.3E.9 Final Asset Integration
+```
+
+I think this ordering is particularly important because **2.3E.1 and 2.3E.2
+should happen before we generate or modify any illustrations**. Otherwise we
+risk producing eleven individually good-looking images that don't actually form
+a coherent exercise-illustration system.
+
+No code or assets should be changed yet. The logical next step is 2.3E.1 —
+Existing Illustration Audit.
+
+#### Doug's input
+
+> I mostly agree, I think we should do E.3 first, followed by E.2, then E.4 and
+> E.5 to make sure we like it all on the prototype, then audit the existing
+> diagrams (E.1) based on what we think they should have. Then finish the rest
+> of the sub-steps.
+
+#### New response
+
+I agree with that ordering. It makes the prototype the **design authority**
+rather than designing a system in the abstract and discovering later that we
+don't actually like it.
+
+I'd revise 2.3E to:
+
+```
+2.3E Illustration Redesign
+
+  2.3E.1 Information Architecture
+  2.3E.2 Illustration Design System
+  2.3E.3? 
+```
+
+Actually, keeping the numbering aligned with your proposed order means we should
+**renumber the substeps**, rather than preserving my earlier numbering:
+
+```
+2.3E Illustration Redesign
+
+  2.3E.1 Illustration Information Architecture
+  2.3E.2 Illustration Design System
+  2.3E.3 Inverted Row Prototype
+  2.3E.4 Prototype Review
+  2.3E.5 Existing Illustration Audit
+  2.3E.6 Existing Illustration Redesign
+  2.3E.7 Resolution & Asset Strategy
+  2.3E.8 Illustration Content Audit
+  2.3E.9 Final Asset Integration
+```
+
+**The important change**
+
+**E.1 comes first conceptually, but it isn't an audit of what currently
+exists.**
+
+We're going to answer:
+
+> **What information should an exercise illustration communicate?**
+
+before asking:
+
+> What do our current illustrations do well or poorly?
+
+So **2.3E.1** establishes the desired information architecture from the exercise
+requirements and encyclopedia's purpose.
+
+Then **2.3E.2** turns that into an actual visual language.
+
+Then the **Inverted Row prototype** gives us something concrete to judge. If we
+don't like the prototype, we adjust E.1/E.2 before touching the existing
+illustrations.
+
+Only after we're happy with the prototype do we perform the
+existing-illustration audit:
+
+> **"Given what we now believe an illustration should contain, how well does
+> each existing illustration satisfy that standard?"**
+
+That's a much stronger audit than simply comparing the existing images against
+one another.
+
+**One other adjustment**
+
+I'd make **E.7 Resolution & Asset Strategy** happen after E.6, as you proposed
+implicitly. We shouldn't decide the final production dimensions until we know
+exactly what information the redesigned illustrations need to contain.
+
+So the overall flow becomes:
+
+**Define what → Define how → Prototype → Approve → Audit → Redesign → Optimize → Verify → Integrate**
+
+I think that's the right process for this project.
+
+And importantly, **we haven't changed the official Phase 2 milestone
+numbering**—we're only decomposing 2.3E internally, as you requested.
+
+##### 2.3E.1 - What should an exercise diagram communicate
+
+My Prompt:
+
+> OK, let's do 2.3E1. We should probably go back and forth about what we think
+> the diagrams should contain. You go first.
+
+Yes. I think the best way to do **2.3E.1** is to treat this as a design
+discussion rather than me handing you a finished specification. I'll put my
+proposal on the table, and you can challenge it.
+
+**2.3E.1 — What should an exercise diagram communicate?**
+
+My starting principle would be:
+
+> The diagram should teach the trainee how to perform the exercise correctly,
+> not attempt to replace the written instructions.
+
+That means I don't think we need anatomy charts, exhaustive coaching cues, or
+every possible progression/regression in the image.
+
+I would aim for **the minimum visual information necessary to make the movement
+immediately understandable**.
+
+**1. The exercise itself**
+
+Every diagram should make the basic movement unmistakable.
+
+For a dynamic exercise, that probably means showing:
+
+**Start → movement → finish**
+
+For example, with a push-up:
+
+- Top position
+- Lowered position
+- Return direction
+
+For something like a plank, where there isn't really a movement cycle, a single
+correctly positioned figure may be better.
+
+So I don't think every exercise needs the exact same number of poses.
+
+**2. Body position**
+
+The illustration should make the important alignment visible.
+
+Not every anatomical detail—just the things that materially determine whether
+the movement is being performed correctly.
+
+Examples:
+
+- Push-up → relatively straight body line
+- Air squat → recognizable squat depth and torso/leg relationship
+- Walking lunge → split stance and controlled knee/hip position
+- Plank → straight, braced body position
+- Bird dog → opposing arm/leg extension
+
+This is where I think **pose accuracy matters more than visual prettiness**.
+
+**3. Direction of movement**
+
+For exercises involving movement, I think we should consistently use motion
+indicators.
+
+Something simple like an arrow or directional path.
+
+The goal is that someone unfamiliar with the exercise can look at the image and
+immediately understand:
+
+> "I'm moving this part in this direction."
+
+I would avoid excessive arrows. One or two meaningful movement indicators should
+usually be enough.
+
+**4. Key contact/support points**
+
+This becomes especially important for exercises involving the floor or
+environmental support.
+
+The diagram should make clear what is supporting the body:
+
+- Hands
+- Feet
+- Knees
+- Forearms
+- Table/support for the inverted row
+
+For the Inverted Row in particular, I think the **support is part of the
+instructional content**, not just background scenery.
+
+**5. Exercise-specific critical cue**
+
+I think we should allow **one or two visual callouts for things that aren't
+obvious from the pose alone**.
+
+For example:
+
+> **BODY STRAIGHT**
+
+or
+
+> **CHEST TOWARD SUPPORT**
+
+But I would make this conditional.
+
+We shouldn't slap three labels onto every diagram just to make them consistent.
+
+**6. Start/end or working positions**
+
+I would distinguish between:
+
+**Dynamic exercises**
+
+→ show the meaningful positions needed to understand one repetition.
+
+**Static exercises**
+
+→ show the held position.
+
+**Locomotor exercises**
+
+→ show the positions necessary to understand the sequence.
+
+That gives us consistency in **information**, without forcing every illustration
+into an artificial three-panel template.
+
+**7. What I would not put in the diagrams**
+
+I'd deliberately leave these to the surrounding page:
+
+- Rep/set prescriptions
+- Training volume
+- Rest periods
+- Detailed coaching instructions
+- Full progression/regression lists
+- Muscle-group labels
+- Long safety paragraphs
+- Motivational text
+- Exercise benefits
+- Equipment lists, except where equipment/support is visually necessary
+- Anatomy labels
+
+The page already has places for that information.
+
+The illustration should answer:
+
+> **"What does this movement look like, and what should I pay attention to while
+> doing it?"**
+
+**8. I think we should have different diagram "types"**
+
+This is the part I'd particularly like your thoughts on.
+
+Rather than saying every exercise gets three poses, I would define perhaps three
+visual patterns:
+
+**Type A — Dynamic movement**
+
+Two or three positions plus motion indication.
+
+Examples:
+
+- Push-Up
+- Air Squat
+- Walking Lunge
+- Glute Bridge
+- Mountain Climber
+
+**Type B — Static/control position**
+
+One primary position, potentially with a small detail/cue.
+
+Examples:
+
+- Plank
+- Side Plank
+
+**Type C — Coordinated movement**
+
+Two positions or a short sequence where the coordination is the important part.
+
+Examples:
+
+- Bird Dog
+- Dead Bug
+- Inverted Row
+
+This gives us a **consistent visual grammar without making the illustrations
+formulaic**.
+
+**9. One thing I'm leaning strongly toward**
+
+I think the illustrations should be **instructional enough that someone could
+identify the major movement mistake just by looking at them**.
+
+Not every mistake, obviously.
+
+But if the prescribed movement requires a straight trunk, controlled knee
+position, or particular arm/leg relationship, the illustration should make the
+*correct* version visually obvious.
+
+That gives the diagrams a real training purpose rather than turning them into
+decorative exercise thumbnails.
+
+**My proposed information hierarchy**
+
+If I had to rank what belongs in the image:
+
+1. Correct body position
+2. Movement/sequence
+3. Direction of movement
+4. Important contact/support points
+5. One or two critical visual cues
+6. Safety information when the environment makes it necessary
+7. Everything else → written content
+
+And I would make **safety callouts conditional**, rather than making the whole
+encyclopedia look like a collection of warning signs.
+
+That's my opening position.
+
+**The big question I'd like to hear your reaction to is the Type A/B/C
+approach**. Do you think we should establish a small number of diagram types
+like this, or would you rather have one consistent diagram format for every
+exercise, even if some exercises fit it less naturally?
+
+My Reponse:
+
+> I agree with everything you said except one thing. I think we should have
+> muscle anatomy diagrams, however, they can be their own set of diagrams added
+> to the page at the muscle description section. We can build them based on the
+> muscles listed and reuse them when the same set of muscles are used in a
+> different exercise. I like the A/B/C approach to the exercise diagram, I would
+> rather that than try to force a format on an exercise that doesn't fit it.
+
+I like that distinction. I think it actually gives us a **two-layer illustration
+system**, which is stronger than trying to make one image do everything.
+
+**Revised 2.3E.1 information architecture**
+
+I'd now define the page as having two separate visual functions:
+
+**A. Exercise Movement Diagram**
+
+The primary illustration answers:
+
+> **How do I perform this movement?**
+
+It uses our A/B/C model:
+
+- **Type A — Dynamic movement**
+- **Type B — Static/control position**
+- **Type C — Coordinated movement**
+
+It communicates position, sequence, movement direction, contact/support points,
+and only the most important visual cues.
+
+**B. Muscle Anatomy Diagram**
+
+A separate illustration answers:
+
+> *What muscles does this exercise train?*
+
+This belongs alongside the **Muscles / Muscle Description** section of the
+exercise page, rather than being mixed into the movement illustration.
+
+That separation is valuable because otherwise we'd be trying to simultaneously
+communicate biomechanics and anatomy in one crowded image.
+
+**The anatomy diagrams should be modular**
+
+I particularly like your idea of building them from the muscles actually listed
+for each exercise.
+
+Rather than creating:
+
+> Push-Up anatomy image <br />
+> Incline Push-Up anatomy image <br /
+> etc.
+
+we create a **library of anatomical muscle diagrams**.
+
+For example, if the exercise descriptions identify:
+
+- Pectorals
+- Triceps
+- Anterior deltoid
+
+we can create an appropriate anatomy visualization showing those structures.
+
+Then if another exercise uses:
+
+- Pectorals
+- Triceps
+- Anterior deltoid
+- Core
+
+we can reuse the appropriate anatomy assets or composition rather than starting
+over.
+
+That gives us a much more maintainable system.
+
+**It also creates consistency**
+
+If the same muscle is highlighted for three different exercises, it should look
+like the **same anatomical structure** in all three places.
+
+That's much better than having three independently generated illustrations that
+happen to represent the same muscle differently.
+
+**One thing I'd add to the architecture**
+
+I think we should distinguish between **muscle identification** and **muscle
+anatomy education**.
+
+The anatomy diagram should probably show:
+
+- The relevant anatomical region
+- Highlighted primary muscles
+- Possibly secondary muscles
+- Labels corresponding to the written muscle description
+
+But we don't need to turn the exercise page into an anatomy textbook.
+
+The written section can explain the role of each muscle; the diagram provides
+the visual reference.
+
+So the relationship becomes:
+
+**Exercise diagram**
+→ *How to perform it*
+
+**Muscle anatomy diagram**
+→ *Where the muscles are*
+
+**Muscle description**
+→ *What those muscles are doing*
+
+That's a very clean division of responsibilities.
+
+**This changes how I think about the overall illustration system**
+
+I'd now propose that **2.3E.1's output** be:
+
+**Exercise illustrations**
+
+| Type | Purpose |
+| ---- | ------- |
+| **A — Dynamic** | Show movement through meaningful positions |
+| **B — Static/Control** | Show correct held position |
+| **C — Coordinated** | Show a movement sequence where coordination matters |
+
+**Anatomy illustrations**
+
+A separate reusable library organized around the muscles identified in the
+encyclopedia.
+
+These are **not assigned an A/B/C movement type** because they're serving a
+completely different purpose.
+
+And I agree with your other point strongly: **we should not force the A/B/C
+categories too rigidly either**. They're a vocabulary for choosing the appropriate
+illustration structure, not three templates that every exercise must
+mechanically conform to.
+
+If, for example, we encounter an exercise where two poses communicate it
+perfectly and three would just add noise, we use two.
+
+The governing rule should be:
+
+> **Use the simplest visual sequence that communicates the exercise correctly.**
+
+I think that's a better standard than "every exercise gets three panels."
+
+**One question I'd put on the table before we move to 2.3E.2**
+
+For the **muscle anatomy diagrams**, I'd lean toward a consistent **front/back
+anatomical figure system**—potentially one front figure and one rear figure when
+necessary—with only the relevant muscles highlighted.
+
+That would let us reuse anatomical regions across exercises while keeping the
+pages visually consistent.
+
+I'd like to hear your preference on that before we lock down the design system.
+
+##### 2.3E.3 - Illustration Design System
+
+We have a solid information architecture now, so **2.3E.2 should define the visual
+language that all of those diagrams use**.
+
+I’d approach this the same way we approached the training architecture:
+establish rules that are specific enough to keep the system coherent, but not so
+rigid that they interfere with the actual instructional purpose.
+
+**2.3E.2 — Illustration Design System**
+
+**1. Overall visual objective**
+
+The illustrations should feel like they belong to **Operation Iron Foundation**, not
+like generic fitness-app artwork.
+
+The visual target is:
+
+> **Technical field-manual illustration with modern clarity.**
+
+That means:
+
+- Instructional first
+- Functional rather than decorative
+- Clean enough to read quickly
+- Consistent across the encyclopedia
+- Appropriate to the olive/khaki/iron visual language
+- Suitable for both web and eventual print/PDF use
+
+I would avoid photorealism, glossy fitness imagery, cartoon styling, and
+excessive visual effects.
+
+**2. The human figure**
+
+I think we should establish **one consistent figure design** across the exercise
+diagrams.
+
+The figure should be:
+
+- Anatomically plausible
+- Athletic but not exaggerated
+- Gender-neutral/neutral presentation
+- Uncluttered
+- Clearly articulated at major joints
+- Proportioned consistently between exercises
+
+The goal isn't anatomical realism for its own sake.
+
+The figure needs to make:
+
+- joint position,
+- limb position,
+- body alignment,
+- contact points,
+- and movement
+
+easy to understand.
+
+**Important distinction**
+
+The **exercise figure** and *anatomy figure* should share a visual family, but
+they shouldn't necessarily be identical.
+
+The exercise figure is optimized for:
+
+> **movement clarity**
+
+The anatomy figure is optimized for:
+
+> **muscle identification**
+
+**3. Perspective**
+
+I would strongly favor **simple side, front, rear, or three-quarter views**,
+selected according to the exercise.
+
+We shouldn't establish "everything must be side view."
+
+For example:
+
+- Push-up → side view is highly informative
+- Air squat → side or three-quarter
+- Walking lunge → three-quarter/side
+- Side plank → side
+- Bird dog → three-quarter
+- Inverted row → side/three-quarter
+
+The rule should be:
+
+> **Choose the viewing angle that best exposes the important mechanics.**
+
+**4. Background**
+
+I'd keep the background extremely restrained.
+
+Probably:
+
+- - Warm paper/neutral field-manual background
+- Minimal environmental detail
+- Ground/support surfaces where necessary
+- No gym environment
+- No decorative scenery
+
+For the Inverted Row, the support needs to be visible because it is
+instructional. For a push-up, there is no need to draw an entire room around the
+trainee.
+
+**5. Color system**
+
+I think we should use color **semantically**, rather than decoratively.
+
+The primary palette can stay aligned with the existing site:
+
+- Olive
+- Iron/dark neutral
+- Khaki
+- Paper
+- Restrained accent colors
+
+But we should establish what colors mean.
+
+For example:
+
+- **Figure**: neutral/dark
+- **Movement arrow**: designated accent
+- **Critical alignment/cue**: designated highlight
+- **Equipment/support**: neutral but distinguishable
+- **Safety warning**: reserved warning color
+
+The important rule:
+
+> **Color should communicate information, not make the illustration prettier.**
+
+And we should avoid turning every image into a multicolor infographic.
+
+**6. Motion indicators**
+
+Motion arrows should have a consistent visual language.
+
+I'd establish:
+
+- Same arrow style
+- Same approximate weight
+- Clear arrowheads
+- Curved arrows for rotational/limb paths where appropriate
+- Straight arrows for straightforward translation
+
+We should avoid giant arrows that dominate the figure.
+
+The movement should still be understandable from the pose itself.
+
+**7. Start/end positions**
+
+For Type A and Type C exercises, positions should be visually distinguishable.
+
+One possibility is:
+
+**Primary figure**: solid/strong presentation
+**Secondary position**: lighter/less visually dominant
+
+Then the movement arrow connects them.
+
+That would allow the trainee's eye to immediately establish:
+
+> where I start → where I go → where I finish.
+
+I'd want to test this during the Inverted Row prototype before locking down the
+exact treatment.
+
+**8. Callouts**
+
+Callouts should be **short and operational**.
+
+Good:
+
+> BODY STRAIGHT
+
+> CONTROL DESCENT
+
+> CHEST TO SUPPORT
+
+Bad:
+
+> Maintain a neutral spinal position throughout the entire range of motion.
+
+The latter belongs in the written instructions.
+
+The visual callout should function almost like a field-manual annotation.
+
+I'd also establish a maximum of perhaps **two or three callouts per
+illustration**, unless an unusually complex movement genuinely requires more.
+
+**9. Text inside illustrations**
+
+I'd keep text minimal.
+
+The illustration should generally contain:
+
+- Exercise name if useful
+- Position labels where useful
+- Short technique cues
+- Safety labels when necessary
+- Possibly START / FINISH
+
+It should **not contain the workout prescription**.
+
+So we don't get things like:
+
+> 3 × 10, REST 45 SEC
+
+inside the illustration.
+
+That information belongs to the workout page.
+
+**10. Safety visual language**
+
+Safety deserves its own visual convention.
+
+Most exercises shouldn't have warning labels everywhere.
+
+But when an exercise introduces a meaningful environmental hazard—like the
+Inverted Row—the safety requirement should become visually obvious.
+
+I'd reserve a **specific warning treatment** for:
+
+> **SUPPORT MUST BE STABLE**
+
+That same visual convention could eventually be reused if we ever introduce
+another exercise with an environmental-support requirement.
+
+**11. Anatomy diagrams**
+
+For the anatomy system, I'd establish:
+
+**Standard figure set**
+- **Front anatomical view**
+- **Rear anatomical view**
+
+Potentially a side view when a muscle cannot be communicated adequately from
+front/rear.
+
+The body should remain consistent between exercises.
+
+Only relevant muscles are highlighted.
+
+Labels should correspond exactly to the terminology used in the exercise's
+written Muscles section.
+
+This gives us a reusable anatomical asset library.
+
+**12. Muscle hierarchy**
+
+I'd also distinguish:
+
+**Primary muscles**
+
+from
+
+**Secondary/supporting muscles**
+
+visually.
+
+But I'd avoid inventing a complicated grading system.
+
+For example, the diagram could use:
+
+- stronger highlight → primary
+- subtler highlight → secondary
+
+The exact treatment can be tested in E.4/E.5.
+
+The written description remains authoritative for what each muscle is doing.
+
+**13. Diagram framing**
+
+I think every illustration should have a **consistent visual frame**, but not
+necessarily identical internal composition.
+
+Something like:
+
+```
+┌─────────────────────────────────────┐
+│ EXERCISE                             │
+│                                     │
+│          [instructional figure]     │
+│                                     │
+│      → movement / callout            │
+└─────────────────────────────────────┘
+```
+
+The frame provides encyclopedia consistency.
+
+The contents adapt to the exercise.
+
+This is another place where I think **A/B/C is better than a rigid template**.
+
+**14. What I think we should deliberately avoid**
+
+I'd put these in the design-system "don't" list:
+
+- Photorealistic people
+- Gym backgrounds
+- Brand-name equipment
+- Decorative props
+- Excessive muscle definition
+- Bodybuilding aesthetics
+- Excessive color
+- Long instructional text
+- Too many arrows
+- Too many labels
+- Anatomical labels on the movement figure
+- Repeating workout prescriptions
+- Decorative icons that don't convey information
+- Identical poses forced onto different exercises
+
+**15. The design principle I'd like to carry forward**
+
+If we have to choose between **visual consistency** and *instructional clarity*,
+instructional clarity wins.
+
+Consistency should come from:
+
+- figure style
+- typography
+- line treatment
+- palette
+- annotation language
+- framing
+- anatomy system
+
+—not from forcing every exercise into the same composition.
+
+That fits very nicely with the A/B/C system we just established.
+
+**Proposed E.2 standard**
+
+So, at this point I'd summarize the design system as:
+
+> **Operation Iron Foundation exercise illustrations use a consistent
+> field-manual visual language built around a neutral, anatomically plausible
+> instructional figure, restrained military-inspired palette, simple context,
+> consistent motion indicators, concise operational callouts, and
+> exercise-specific viewpoints. Dynamic, static, and coordinated exercises use
+> the simplest composition that clearly communicates their movement. Separate
+> reusable front/rear anatomy diagrams identify the muscles described on each
+> exercise page. Visual consistency is maintained through the illustration
+> system rather than through rigid composition templates.**
+
+I think that's a good **working design system**, but I wouldn't call every detail final yet.
+
+In particular, I'd like the **Inverted Row prototype in 2.3E.3** to answer several things for us:
+
+1. Exactly how the start/end figures should differ visually.
+2. How much color emphasis feels right.
+3. What the callout treatment should look like.
+4. How much environmental support to show.
+5. How the warning treatment should work.
+6. How the overall image balances instructional detail against the field-manual
+   aesthetic.
+
+Then **2.3E.4** can be a genuine review rather than simply approving something we've
+already assumed is correct.
+
+##### 2.3E.3 - Inverted Row Prototyping
+
+Prototypes were developed. The format is good, the image specifics has some AI
+artifacts, but the overall formatting is good.
+
+##### 2.3E.4 - Prototype Review
+
+Since you've approved the Inverted Row prototype, **2.3E.4 — Prototype Review is
+a PASS**. The prototype demonstrated that the information architecture and
+visual language work together, including the Type C movement sequence, concise
+callouts, environmental-support treatment, and separate contact/support
+information.
+
+So let's move to **2.3E.5 — Existing Illustration Audit**.
+
+##### 2.3E.5 - Existing Illustration Audit
+
+I pulled the existing exercise artwork from the Library and reviewed the current
+set against the standard we just established. The existing encyclopedia already
+has substantial instructional material: for example, the Push-Up includes a
+three-position movement demonstration, alternate views, common mistakes, and an
+anatomy panel, while the written encyclopedia content separately defines
+muscles, purpose, execution, mistakes, and progressions.
+
+The key finding is that **we don't need to invent a new instructional philosophy
+for these images. We need to simplify and separate what they're currently trying
+to do**.
+
+**2.3E.5 — Existing Illustration Audit**
+
+*The major systemic finding*
+
+The current illustrations are really **exercise-page posters**, not just
+exercise illustrations.
+
+They frequently combine:
+
+- Movement demonstration
+- Anatomy
+- Exercise description
+- Common mistakes
+- Progressions/regressions
+- Breathing
+- Training guidelines
+- Standards
+- Logging
+- Coach's notes
+
+That worked as a standalone poster/manual page, but it doesn't fit as cleanly
+with the encyclopedia architecture we're establishing now.
+
+Our new system should therefore separate those responsibilities:
+
+```
+EXERCISE PAGE
+
+┌─────────────────────────────────────┐
+│ Exercise information                │
+├─────────────────────────────────────┤
+│ MOVEMENT ILLUSTRATION               │
+│                                     │
+│   How do I perform this?            │
+└─────────────────────────────────────┘
+
+Written instructions
+Common mistakes
+Progressions / regressions
+Coach notes
+
+┌─────────────────────────────────────┐
+│ MUSCLE ANATOMY                      │
+│                                     │
+│   Where are the muscles?            │
+└─────────────────────────────────────┘
+
+Muscle descriptions
+```
+
+That's a **significant improvement** because each visual now has one job.
+
+**Exercise-by-exercise audit**
+
+**1. Push-Up — Type A: Dynamic**
+
+**Current**: Strong instructional content.
+
+The current Push-Up already has a start/lower/return sequence, a top-view
+hand-placement view, and a side-view alignment reference.
+
+**Keep**
+
+- Three-position movement concept
+- Side-view body alignment
+- Hand-placement information
+- Elbow/torso relationship
+- Clear movement direction
+
+**Change**
+
+- Remove anatomy from the movement illustration
+- Remove common-mistake panels
+- Remove progression panels
+- Remove training standards
+- Remove logging/training information
+- Reduce the number of simultaneous visual messages
+
+**New target**
+
+**A clean Type A movement diagram** with:
+
+**START → LOWER → RETURN**
+
+plus perhaps one detail view for hand placement if we decide it is genuinely
+necessary.
+
+---
+
+**2. Incline Push-Up — Type A: Dynamic**
+
+This one is particularly useful because it already demonstrates how
+equipment/support can become part of the instructional image.
+
+The current illustration explicitly identifies a **stable elevated surface**,
+shows setup/lowering, and includes a front-view alignment comparison.
+
+**Keep**
+
+- Elevated surface
+- Start position
+- Lower position
+- Body-line visualization
+- Stable-surface emphasis
+- Front-view alignment concept
+
+**Change**
+
+The current image tries to be both an exercise diagram and a complete exercise
+card.
+
+We'll separate those.
+
+The new diagram should primarily communicate:
+
+> **Hands elevated → body aligned → lower toward surface → return**
+
+The written page can handle the regression/progression hierarchy.
+
+---
+
+**3. Air Squat — Type A: Dynamic**
+
+**Current**: Good basic movement sequence.
+
+The encyclopedia itself identifies the critical visual concepts as feet
+position, hips back, chest position, and controlled standing, with common
+mistakes including knee collapse, heel lift, and rounded back.
+
+**Keep**
+
+- Standing position
+- Squat position
+- Return
+- Foot placement
+- Hip/knee relationship
+
+**Potential addition**
+
+A subtle **depth/alignment cue** could be useful if we can make it visually
+clear without turning the image into a biomechanics diagram.
+
+**Remove from movement image**
+
+- Muscle anatomy
+- Variations
+- Long mistake descriptions
+- Coaching prose
+
+---
+
+**4. Walking Lunge — Type A: Dynamic**
+
+This is a good example of why our "don't force every exercise into exactly three
+poses" rule matters.
+
+The meaningful visual sequence is really:
+
+**Standing → Step → Lower → Transition**
+
+The existing material already emphasizes stepping forward, lowering both knees, pushing through the front heel, and alternating legs.
+
+**I would use**
+
+**Three or four figures**, depending on what looks clearest:
+
+1. Start
+2. Step
+3. Lunge
+4. Return/transition
+
+But if three figures communicate the sequence cleanly, use three.
+
+**Important**
+
+The **alternating-leg** aspect should be visually obvious.
+
+---
+
+**5. Glute Bridge — Type A: Dynamic**
+
+The existing image does a good job of treating the bridge as a movement rather
+than a static pose.
+
+The new version should emphasize:
+
+**Floor position → hips rise → controlled return**
+
+**Key visual cue**
+
+A curved upward movement arrow around the hips would probably be more useful
+than several text labels.
+
+**Anatomy**
+
+Separate.
+
+This is especially useful here because the muscle diagram can explain the
+glute/hamstring contribution without cluttering the movement image.
+
+---
+
+**6. Plank — Type B: Static / Control**
+
+This is probably the clearest candidate for a **single primary figure**.
+
+The current encyclopedia identifies the essential visual requirements as
+forearms under shoulders, straight body, braced abdomen, and normal breathing,
+with hips too high/low as a common mistake.
+
+**New diagram**
+
+One strong side-view figure.
+
+Possibly:
+
+- Body alignment guide
+- Forearm/shoulder placement cue
+- One short **BODY STRAIGHT** callout
+
+That's probably enough.
+
+We don't need three poses because the trainee isn't learning a movement cycle.
+
+---
+
+**7. Side Plank — Type B: Static / Control**
+
+Same principle.
+
+The current image is already naturally suited to a static/control illustration.
+
+**New diagram**
+
+Probably:
+
+- One primary side-view figure
+- Correct stacked/extended position
+- Arm/forearm support
+- Straight-body cue
+
+Potentially a small **left/right** indication if needed.
+
+Again, anatomy becomes separate.
+
+---
+
+**8. Dead Bug — Type C: Coordinated**
+
+This is one where I think the new system will make a **major improvement**.
+
+The important thing isn't simply "lie on your back."
+
+It's the coordinated relationship between:
+
+- trunk
+- opposing arm
+- opposing leg
+- return to controlled position
+
+**New diagram**
+
+I'd use perhaps:
+
+**START → EXTEND → RETURN**
+
+with the contralateral relationship visually obvious.
+
+The current image already tries to communicate this through multiple positions,
+but the new version can strip away everything that isn't necessary for
+understanding the movement.
+
+---
+
+**9. Bird Dog — Type C: Coordinated**
+
+Similar situation.
+
+The key thing to communicate is:
+
+> **Opposite arm + leg extend while the trunk remains controlled.**
+
+So the diagram needs to make the contralateral relationship extremely obvious.
+
+**New diagram**
+
+Probably:
+
+**Quadruped start → opposite arm/leg extension → return**
+
+One key cue:
+
+> **HIPS LEVEL**
+
+would be valuable.
+
+---
+
+**10. Mountain Climber — Type C: Coordinated**
+
+This is another case where the movement itself matters more than a static
+posture.
+
+The encyclopedia describes the movement as starting in a high plank, alternately
+driving the knees, and keeping the hips level.
+
+**New diagram**
+
+I'd probably use:
+
+**High plank → one knee drives → alternate**
+
+rather than trying to show every stage of both legs.
+
+A directional path or alternating arrows can communicate the repetition cycle.
+
+The key visual constraint is:
+
+> **HIPS LEVEL**
+
+That should probably be the primary visual cue.
+
+---
+
+**What the audit tells us**
+
+I see **four distinct outcomes**:
+
+| Exercise | Type | Redesign need |
+| -------- | ---- | ------------- |
+| Push-Up | A — Dynamic | **Moderate** |
+| Incline Push-Up | A — Dynamic | **Moderate** |
+| Air Squat | A — Dynamic | **Moderate** |
+| Walking Lunge | A — Dynamic | **Moderate** |
+| Glute Bridge | A — Dynamic | **Moderate** |
+| Plank | B — Static | **Light–Moderate** |
+| Side Plank | B — Static | **Light–Moderate** |
+| Dead Bug | C — Coordinated | **Moderate–High** |
+| Bird Dog | C — Coordinated | **Moderate–High** |
+| Mountain Climber | C — Coordinated | **Moderate–High** |
+
+The existing artwork isn't bad. **The problem is scope**.
+
+It's trying to make the image itself contain almost the entire exercise
+encyclopedia entry.
+
+Our new approach says:
+
+> **Let the page contain the information. Let the illustration make the movement
+> immediately understandable.**
+
+That's a much better division of labor.
+
+---
+
+**Anatomy audit**
+
+There's also an important finding here.
+
+The existing artwork already contains anatomical figures in several places. For
+example, the Push-Up illustration has front and rear muscle figures with primary
+and secondary muscles distinguished.
+
+So we **shouldn't throw away that work conceptually.**
+
+Instead, we'll extract that idea into the reusable anatomy system we agreed on:
+
+**Front anatomy figure**
+
+- relevant muscle highlights
+- labels
+
+**Rear anatomy figure**
+
+- relevant muscle highlights
+- labels
+
+And only add a side view where the front/rear pair genuinely can't communicate
+the relevant anatomy.
+
+That means the existing anatomy work becomes the foundation for a **much more
+reusable asset library**.
+
+---
+
+**2.3E.5 conclusion**
+
+**PASS — Existing Illustration Audit complete.**
+
+**Core findings**
+
+1. The current artwork contains useful instructional material.
+2. The current artwork is too information-dense for its role as an illustration.
+3. Movement diagrams should be separated from anatomy diagrams.
+4. Exercise-specific diagram types A/B/C work well across the existing set.
+5. Existing visual concepts should be retained where useful rather than
+   redesigned merely for novelty.
+6. The new system should prioritize **movement clarity over poster
+   completeness**.
+7. The anatomy artwork should become a reusable library rather than being
+   embedded in every movement illustration.
+8. No exercise requires a fundamentally different illustration philosophy.
+
+This gives us a very clear target for **2.3E.6 — Existing Illustration
+Redesign**.
+
+I'd recommend that we **don't immediately redraw all ten**. We should establish
+the final production format with one existing exercise first, preferably
+**Push-Up**, because it has the richest existing illustration and therefore
+gives us the best test of whether we're successfully simplifying without losing
+useful information.
+
+**For E.6, do you want to prototype Push-Up first, or redesign all 10 as a
+batch?**
+
 ### 2.3F — Exercise Encyclopedia Integration
 
 Add/update the encyclopedia and verify that every Phase 2 exercise has the
@@ -6463,6 +8712,379 @@ appropriate supporting material.
 At the end of 2.3:
 
 > **Every Phase 2 movement should have an appropriate instructional home.**
+
+#### Results
+
+I treated **2.3F as the point where the exercise selection becomes an actual
+integrated part of the encyclopedia and Phase 2**, rather than waiting until
+later.
+
+**2.3F changes**
+
+I made the following targeted changes in the working copy:
+
+1. **Added Inverted Row as Exercise 11**
+
+- Full encyclopedia entry
+- Setup and execution
+- Common mistakes
+- Coach tips
+- Regression/progression paths
+- Stable-support safety requirements
+- Illustration reference
+
+2. **Integrated the Inverted Row into Phase 2**
+
+- Added it to all four Thursday Upper Body sessions.
+- It replaces the repeated incline-push-up slot rather than simply adding more
+workload.
+- Progression is:
+    - W1: 5 reps
+    - W2: 6 reps
+    - W3: 8 reps
+    - W4: 5 reps for consolidation
+- This finally gives the upper-body sessions an actual **push + pull**
+structure.
+
+3. **Updated the exercise page's training reference**
+
+- Exercise pages now look at both Phase 1 and Phase 2 workouts.
+- The Inverted Row page therefore automatically shows its Phase 2 training
+references.
+
+4. **Added the currently approved Inverted Row illustration**
+
+- public/illustrations/exercises/inverted-row.png
+- 1536×1024 PNG.
+
+5. **No changes to the ten existing exercise definitions.**
+
+- They remain the foundation.
+- The regenerated ten illustrations can replace their current assets later
+without changing the encyclopedia data.
+
+**Verification**
+
+The resulting working copy has:
+
+- **11 encyclopedia exercises**
+- **11 unique Phase 2 exercise references**
+- **0 Phase 2 exercises missing an encyclopedia entry**
+- **0 encyclopedia exercises missing an illustration**
+- **0 Phase 2 exercises missing an illustration**
+- Inverted Row appears in **4 Phase 2 workouts**
+- Existing Phase 2 workout structure remains intact.
+
+One important validation limitation: the bundled Astro environment in the saved
+2.2C project currently fails astro check/astro build without useful diagnostics,
+and direct tsc reports an existing astro.config.ts Vite typing error. So I
+**cannot honestly call the TypeScript/Astro validation clean** from this working
+copy. The structural/content verification above is clean.
+
+I've also prepared the exact source changes as a patch:
+
+Download the 2.3F patch
+
+```patch
+--- a/src/data/exercises.ts	2026-09-04 23:00:15.000000000 +0000
++++ b/src/data/exercises.ts	2026-09-13 12:14:27.830056800 +0000
+@@ -805,7 +805,89 @@
+             caption:
+                 "Incline push-up — maintain a rigid body line while pressing from a stable elevated surface."
+         }
+-    }
++    },
++
++    {
++        number: "11",
++        slug: "inverted-row",
++        name: "Inverted Row",
++        subtitle:
++            "Foundational horizontal pulling movement for developing upper-back strength, pulling endurance, and trunk control.",
++
++        difficulty: "Recruit",
++        equipment: "Stable Load-Bearing Surface",
++        primary: "Upper Back / Biceps",
++        secondary: "Rear Shoulders / Core",
++
++        mission:
++            "Develop horizontal pulling strength while maintaining a controlled body position and stable shoulder mechanics.",
++
++        setup: [
++            {
++                description:
++                    "Use only a stable, load-bearing support that cannot slide, tip, fold, or collapse under your bodyweight.",
++            },
++            {
++                description:
++                    "Position yourself beneath the support with your hands gripping the edge and your body extended in a controlled line.",
++            },
++            {
++                description:
++                    "Set your shoulders down and back, brace your abdomen, and keep your feet planted.",
++            },
++        ],
++
++        execution: [
++            {
++                description:
++                    "Pull your chest toward the support while keeping your body aligned from shoulders through hips to feet.",
++            },
++            {
++                description:
++                    "Drive your elbows back in a controlled path without shrugging your shoulders toward your ears.",
++            },
++            {
++                description:
++                    "Pause briefly when your chest reaches the appropriate position without forcing the range of motion.",
++            },
++            {
++                description:
++                    "Lower yourself under control until your arms are extended, maintaining trunk and shoulder control.",
++            },
++        ],
++
++        commonMistakes: [
++            "Using an unstable or unsuitable support.",
++            "Allowing the hips to sag or the body to fold at the waist.",
++            "Shrugging the shoulders during the pull.",
++            "Jerking the body toward the support.",
++            "Dropping rapidly during the return.",
++        ],
++
++        coachTips: [
++            "Test the support before every session. Do not improvise if a suitable support is unavailable.",
++            "Keep the body moving as one unit throughout the repetition.",
++            "Think about bringing the chest to the support rather than pulling only with the arms.",
++            "Use a more upright body position to reduce the difficulty while learning the movement.",
++        ],
++
++        regressions: [
++            "More Upright Inverted Row",
++            "Bent-Knee Inverted Row",
++        ],
++
++        progressions: [
++            "More Horizontal Inverted Row",
++            "Feet-Elevated Inverted Row",
++        ],
++
++        illustration: {
++            src: "/illustrations/exercises/inverted-row.png",
++            alt: "Demonstration of an inverted row using a stable load-bearing support",
++            caption:
++                "Inverted row — pull the chest toward a stable support while maintaining whole-body alignment.",
++        },
++    },
+ ];
+ 
+ export function getExercise(slug: string): Exercise | undefined {
+--- a/src/pages/exercise/[slug].astro	2026-08-29 10:37:22.000000000 +0000
++++ b/src/pages/exercise/[slug].astro	2026-09-13 12:13:43.149720670 +0000
+@@ -4,6 +4,7 @@
+ import ExercisePage from "../../components/ExercisePage.astro";
+ import { exercises } from "../../data/exercises";
+ import { phase1Workouts } from "../../data/phase-1";
++import { phase2Workouts } from "../../data/phase-2";
+ 
+ export function getStaticPaths() {
+     return exercises.map((exercise) => ({
+@@ -18,7 +19,7 @@
+ 
+ const { exercise } = Astro.props;
+ 
+-const usedInWorkouts = phase1Workouts.filter((workout) =>
++const usedInWorkouts = [...phase1Workouts, ...phase2Workouts].filter((workout) =>
+     workout.blocks.some((block) =>
+         block.exercises.some(
+             (prescription) => prescription.exercise === exercise.slug,
+@@ -58,7 +59,7 @@
+ 
+                     <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                         This movement is currently prescribed in the following
+-                        Phase 1 training sessions.
++                        Phase 1 and Phase 2 training sessions.
+                     </p>
+ 
+                     <div class="mt-6 grid gap-3 md:grid-cols-2">
+--- a/src/data/phase-2.ts	2026-09-07 11:44:36.000000000 +0000
++++ b/src/data/phase-2.ts	2026-09-13 12:16:29.538013984 +0000
+@@ -303,7 +303,7 @@
+ 
+     title: "Upper Body + Core I",
+     mission:
+-      "Establish increased upper-body strength-endurance while reinforcing trunk control during repeated pushing work.",
++      "Establish upper-body strength-endurance through controlled pushing and pulling work while reinforcing trunk control.",
+ 
+     type: "training",
+     duration: 30,
+@@ -331,12 +331,13 @@
+             note: "Use incline push-ups if necessary to preserve clean movement."
+           },
+           {
+-            exercise: "incline-push-up",
++            exercise: "inverted-row",
+             type: "fixed",
+             sets: 1,
+-            target: 6,
++            target: 5,
+             unit: "reps",
+-            rest: 30
++            rest: 30,
++            note: "Use a more upright body position if needed. Use only a stable load-bearing support."
+           },
+           {
+             exercise: "plank",
+@@ -356,7 +357,7 @@
+           }
+         ],
+         note:
+-          "Use the incline variation to add useful work without forcing technical failure on standard push-ups."
++          "Use an easier pushing or pulling variation to keep the work productive without forcing technical failure."
+       }
+     ],
+ 
+@@ -384,7 +385,7 @@
+ 
+     coachTips: [
+       "Standard push-ups are strength-endurance work, not a daily max test.",
+-      "Use the incline variation to keep total volume productive.",
++      "Use an easier pushing or pulling variation to keep total volume productive.",
+       "Keep the ribs and hips controlled during every push-up."
+     ]
+   },
+@@ -766,7 +767,7 @@
+ 
+     title: "Upper Body + Core II",
+     mission:
+-      "Build upper-body strength-endurance through additional productive pushing work while preserving trunk control.",
++      "Build upper-body strength-endurance through additional productive pushing and pulling work while preserving trunk control.",
+ 
+     type: "training",
+     duration: 30,
+@@ -794,12 +795,13 @@
+             note: "Use incline push-ups when standard repetitions cannot remain clean."
+           },
+           {
+-            exercise: "incline-push-up",
++            exercise: "inverted-row",
+             type: "fixed",
+             sets: 1,
+-            target: 8,
++            target: 6,
+             unit: "reps",
+-            rest: 25
++            rest: 25,
++            note: "Use a more upright body position if needed. Use only a stable load-bearing support."
+           },
+           {
+             exercise: "plank",
+@@ -819,7 +821,7 @@
+           }
+         ],
+         note:
+-          "The additional work comes from volume and shorter planned rest, not from pushing every set to failure."
++          "The additional work comes from volume and shorter planned rest, not from pushing or pulling every set to failure."
+       }
+     ],
+ 
+@@ -848,7 +850,7 @@
+     coachTips: [
+       "Do not let shorter rest turn into rushed repetitions.",
+       "Keep the shoulder blades and trunk controlled throughout each push-up.",
+-      "If standard push-ups deteriorate, switch variations instead of grinding out poor repetitions."
++      "If a pushing or pulling movement deteriorates, switch to an easier variation instead of grinding out poor repetitions."
+     ]
+   },
+ 
+@@ -1219,7 +1221,7 @@
+ 
+     title: "Upper Body + Core III",
+     mission:
+-      "Deliver the highest planned upper-body and trunk workload of Phase 2 while preserving clean pressing mechanics.",
++      "Deliver the highest planned upper-body and trunk workload of Phase 2 through controlled pushing and pulling while preserving clean mechanics.",
+ 
+     type: "training",
+     duration: 30,
+@@ -1247,12 +1249,13 @@
+             note: "Use incline push-ups if standard repetitions lose quality."
+           },
+           {
+-            exercise: "incline-push-up",
++            exercise: "inverted-row",
+             type: "fixed",
+             sets: 1,
+             target: 8,
+             unit: "reps",
+-            rest: 20
++            rest: 20,
++            note: "Use a more upright body position if needed. Use only a stable load-bearing support."
+           },
+           {
+             exercise: "plank",
+@@ -1272,7 +1275,7 @@
+           }
+         ],
+         note:
+-          "This is the highest upper-body workload of the phase. Maintain a rigid trunk and controlled pressing path."
++          "This is the highest upper-body workload of the phase. Maintain a rigid trunk and controlled pushing and pulling mechanics."
+       }
+     ],
+ 
+@@ -1284,7 +1287,7 @@
+     coachTips: [
+       "Do not turn the final round into a max-effort push-up test.",
+       "Keep the hips from sagging or lifting during all trunk work.",
+-      "Use the incline variation to maintain productive volume when necessary."
++      "Use easier pushing or pulling variations to maintain productive volume when necessary."
+     ]
+   },
+ 
+@@ -1635,7 +1638,7 @@
+ 
+     title: "Upper Body Consolidation",
+     mission:
+-      "Maintain upper-body and trunk capability with controlled work while preserving recovery for the Phase 2 assessment.",
++      "Maintain upper-body pushing, pulling, and trunk capability with controlled work while preserving recovery for the Phase 2 assessment.",
+ 
+     type: "training",
+     duration: 30,
+@@ -1663,12 +1666,13 @@
+             note: "Keep repetitions submaximal and technically clean."
+           },
+           {
+-            exercise: "incline-push-up",
++            exercise: "inverted-row",
+             type: "fixed",
+             sets: 1,
+-            target: 6,
++            target: 5,
+             unit: "reps",
+-            rest: 30
++            rest: 30,
++            note: "Use a more upright body position if needed. Use only a stable load-bearing support."
+           },
+           {
+             exercise: "plank",
+@@ -1699,6 +1703,7 @@
+ 
+     coachTips: [
+       "Finish with recovery capacity remaining.",
++      "Use only a stable support for inverted rows and keep the pulling work submaximal.",
+       "Do not test yourself during today's push-ups.",
+       "The goal is to maintain readiness, not create a new training stimulus."
+     ]
+
+```
+
+And the approved Inverted Row asset separately:
+
+Download the Inverted Row illustration
+
+**2.3F is substantively complete.** The remaining ten illustration replacements
+are an asset-generation task, not an encyclopedia-integration blocker. Once
+you're able to generate those tomorrow, we can swap them in and do the final
+**2.3 verification/audit** before moving to 2.4.
 
 ## 2.4 Phase 2 Assessments
 
@@ -6476,6 +9098,158 @@ The assessment should answer:
 
 rather than simply being a harder version of the Phase 1 assessment.
 
+#### Results
+
+**2.3F is clean, so we advance exactly one milestone to 2.4A — Assessment
+Objectives.**
+
+The key thing here is that we should **not design the tests yet**. 2.4A defines
+what the Phase 2 assessment must tell us; 2.4B will decide exactly how we
+measure it.
+
+**2.4A — Assessment Objectives**
+
+**1. Purpose of the Phase 2 assessment**
+
+The assessment should answer:
+
+> **Did the trainee develop the capabilities Phase 2 was intended to develop?**
+
+That means measuring improvement in the areas established in 2.1:
+
+- strength-endurance
+- work capacity
+- conditioning capacity
+- movement capability
+- trunk control
+- tolerance for sustained training
+- ability to maintain movement quality under fatigue
+
+The assessment should **measure capability, not simply accumulated fatigue**.
+
+**2. Continuity with Phase 1**
+
+The assessment should retain enough continuity with Phase 1 to make progress
+meaningful.
+
+The existing Phase 2 provisional assessment already carries forward:
+
+- maximum clean push-ups
+- maximum clean air squats in two minutes
+- maximum clean plank hold
+
+Those are useful because they give us direct comparison points with the earlier
+phase. The current Phase 2 workout explicitly describes these as continuity
+measures and leaves additional measures for 2.4.
+
+So the principle is:
+
+**Keep useful Phase 1 measures; don't blindly copy the entire Phase 1
+assessment.**
+
+**3. Measure Phase 2's new emphasis**
+
+Phase 2 added capabilities that Phase 1 did not emphasize as strongly.
+
+The assessment therefore needs to determine whether the trainee can:
+
+- perform more productive work before quality deteriorates
+- sustain repeated work with appropriate recovery
+- tolerate greater training density
+- demonstrate improved movement capability
+- maintain trunk control while fatigued
+- demonstrate the newly introduced **pulling capability**
+
+That last point matters because the Inverted Row was specifically added to close
+the upper-body pulling gap identified during 2.3.
+
+**4. Movement quality is part of the result**
+
+The assessment should not reward repetitions performed after technique breaks
+down.
+
+Therefore:
+
+> **A repetition or timed effort only counts while the defined movement standard
+> is maintained.**
+
+This preserves the Phase 2 principle that progression means greater capacity
+**without sacrificing movement quality**.
+
+The provisional assessment already follows this approach for push-ups, squats,
+and plank.
+
+**5. Assess capability across multiple dimensions**
+
+The final assessment should give us a useful profile rather than a single
+"fitness score."
+
+At minimum, the objectives are:
+
+| Capability | Assessment objective |
+| ---------- | -------------------- |
+| Upper-body pushing | Determine improvement in clean pressing strength-endurance |
+| Upper-body pulling | Determine whether usable pulling strength/endurance has been developed |
+| Lower-body endurance | Determine improvement in repeated lower-body work |
+| Trunk endurance | Determine improvement in sustained trunk control |
+| Work capacity | Determine ability to sustain productive work |
+| Movement quality | Determine whether quality survives increased demand |
+| Conditioning | Determine ability to tolerate sustained/repeated effort |
+| Recovery/tolerance | Determine whether the trainee can complete assessment work without excessive degradation |
+
+**6. Assessment should inform the next phase**
+
+The assessment isn't just a graduation ceremony.
+
+Its results should provide information for:
+
+- determining readiness for Phase 3
+- identifying capabilities that need continued development
+- identifying movements or capacities that should be held rather than progressed
+- establishing starting points for the next phase
+
+This fits the existing Phase 2 assessment mission: establish performance
+information for transition into the next training phase.
+
+**7. What the assessment should *not* become**
+
+We should explicitly avoid turning 2.4 into:
+
+- a military fitness-test imitation for its own sake
+- a collection of maximum-effort exercises
+- a test of every exercise in the encyclopedia
+- a second workout disguised as an assessment
+- an excessively long testing battery
+- a test where complexity obscures the result
+- a competition
+- a requirement to demonstrate advanced calisthenics
+
+The assessment should be **small enough to execute well and broad enough to
+answer the Phase 2 objectives**.
+
+---
+
+**2.4A governing statement**
+
+I'd use this as the milestone's governing definition:
+
+> **The Phase 2 assessment will measure whether the trainee developed the
+> strength-endurance, work capacity, conditioning capacity, movement capability,
+> trunk control, and sustained-training tolerance targeted by Phase 2. It will
+> preserve appropriate continuity with Phase 1 measures while adding measures
+> necessary to evaluate Phase 2-specific development, including upper-body
+> pulling capability. Assessment results will prioritize technically sound
+> performance and provide actionable information for the transition into the
+> next training phase.**
+
+**2.4A disposition**
+
+**PASS — Assessment objectives defined. No code changes.**
+
+The next step is **2.4B — Assessment Design**, where we turn these objectives
+into the actual assessment structure and decide exactly what gets tested, in
+what order, with what standards and recovery periods.
+
 ### 2.4B — Assessment Design
 
 Define:
@@ -6488,6 +9262,214 @@ Define:
 - technique standards
 - completion criteria
 
+#### Results
+
+**2.4B — Assessment Design** is where we turn the objectives from
+2.4A into an actual assessment battery.
+
+I’d keep this deliberately small. The assessment should measure Phase 2
+development without turning the final session into a collection of unrelated max
+tests.
+
+##### 2.4B — Assessment Design
+
+###### 1. Assessment structure
+
+The Phase 2 assessment should fit inside the existing ~30-minute workout
+architecture:
+
+| Section                                 |    Target |
+| --------------------------------------- | --------: |
+| Warm-up                                 |    ~5 min |
+| Assessment Block A — Strength-Endurance |   ~10 min |
+| Assessment Block B — Work Capacity      |    ~7 min |
+| Recovery                                |  ~5–7 min |
+| Transitions/instructions                | remainder |
+
+The assessment should use **clean performance as the primary standard**, not
+simply accumulated repetitions.
+
+---
+
+###### 2. Assessment measures
+
+I recommend **five measures**, divided into two categories.
+
+####### A. Strength-endurance / capacity measures
+
+**1. Push-Up — Maximum Clean Repetitions**
+
+* Measure: maximum technically sound repetitions
+* No fixed time limit; terminate when another clean repetition cannot be
+completed.
+* Same movement standard used during Phase 2 training.
+* Record repetitions.
+* Do not count partial or technically compromised repetitions.
+
+This preserves direct continuity with Phase 1.
+
+**2. Inverted Row — Maximum Clean Repetitions**
+
+* Measure: maximum technically sound repetitions.
+* Use the same stable-support requirement established for the exercise.
+* Body position should be standardized as much as practical.
+* Record the body-position/regression used if the trainee cannot perform the
+standard version.
+* Stop when trunk alignment, controlled pulling, or full intended range is lost.
+
+This is the key **new Phase 2 measure**, because upper-body pulling was the
+major capability gap identified in 2.3A.
+
+**3. Air Squat — Maximum Clean Repetitions in 2 Minutes**
+
+* Fixed duration: 2 minutes.
+* Controlled, repeatable depth.
+* No requirement to move continuously; brief pauses are allowed.
+* Only technically sound repetitions count.
+
+The fixed time makes this more useful as an endurance/work-capacity measure than
+an unrestricted squat maximum.
+
+**4. Plank — Maximum Clean Hold**
+
+* Maximum technically sound hold.
+* Maintain prescribed body alignment.
+* Stop when alignment can no longer be maintained.
+* Record elapsed time.
+
+This maintains Phase 1 continuity while measuring sustained trunk control.
+
+---
+
+###### 3. Work-capacity measure
+
+I think Phase 2 needs **one genuinely new assessment dimension** rather than
+assuming the four movement tests tell us everything.
+
+**5. Phase 2 Work-Capacity Circuit — Fixed-Time Quality Work**
+
+Rather than another collection of maximum tests:
+
+* Fixed duration: **6 minutes**
+* Repeated controlled circuit
+* Moderate prescribed quantities
+* Count completed quality rounds/repetitions
+* No racing at the expense of movement standards
+
+For example, the assessment could use a deliberately modest circuit of:
+
+* Push-Ups
+* Air Squats
+* Inverted Rows
+* Mountain Climbers
+
+The exact quantities should be finalized against the actual Phase 2 training
+prescriptions before implementation.
+
+The important design principle is that this is a **capacity/density
+measurement**, not an eighth-grade-style fitness test or an invitation to sprint
+until form collapses.
+
+---
+
+##### 4. Test order
+
+I recommend:
+
+1. **Push-Up**
+2. **Inverted Row**
+3. **Air Squat — 2 min**
+4. **Plank**
+5. **6-minute Work-Capacity Circuit**
+
+Why this order:
+
+* Upper-body strength measures occur before fatigue accumulates.
+* Push and pull are paired conceptually.
+* The longer lower-body test follows the upper-body tests.
+* Plank comes after the primary dynamic strength measures.
+* The work-capacity test deliberately comes last because it is the most
+fatigue-producing measure.
+
+Recovery periods should be **standardized enough to make results meaningful**,
+rather than simply saying "rest as needed."
+
+I'd use approximately **2 minutes between the maximum-effort measures**, with
+the assessment instructions making clear that the trainee should begin the next
+test recovered enough to perform it correctly.
+
+---
+
+##### 5. Movement-quality rules
+
+These should be part of the assessment design itself:
+
+> **A repetition only counts if it meets the established movement standard.**
+
+The assessment should explicitly prioritize:
+
+**quality → consistency → quantity**
+
+rather than quantity alone.
+
+For the work-capacity circuit, the same principle applies: accumulating more
+rounds by sacrificing technique should not constitute a better result.
+
+---
+
+##### 6. What we should record
+
+The assessment should produce more than five isolated numbers.
+
+For each measure, record:
+
+* result
+* date
+* movement standard
+* relevant modification/regression
+* optional brief assessment note
+
+For the work-capacity circuit:
+
+* completed rounds
+* additional repetitions
+* any movement modification
+* whether quality was maintained throughout
+
+That gives 2.4E enough information to interpret the results rather than simply
+display a score.
+
+---
+
+##### 7. What I would *not* include
+
+I would deliberately exclude:
+
+* Burpee maximums
+* Running tests
+* Every Phase 2 exercise
+* Multiple conditioning tests
+* Timed push-up maximum plus unrestricted push-up maximum
+* Arbitrary "military" standards
+* A composite fitness score
+* Advanced calisthenics
+* Tests requiring equipment that isn't part of the core program
+
+That keeps the assessment aligned with what Phase 2 actually trained.
+
+###### Proposed 2.4B disposition
+
+**PASS — Assessment design defined, pending implementation.**
+
+The only piece I'd leave intentionally open before 2.4C is the **exact
+prescription for the 6-minute work-capacity circuit**. I think we should derive
+those quantities from the actual Phase 2 workouts rather than inventing
+arbitrary test numbers.
+
+**Next: 2.4C — Data Model Review**, where we'll determine exactly what needs to
+be persisted for these results and whether the existing assessment data model
+can represent them cleanly.
+
 ### 2.4C — Assessment Data Model Review
 
 Compare the new assessment against the existing assessment infrastructure.
@@ -6496,9 +9478,212 @@ Again:
 
 > Extend only where the Phase 2 requirements demand it.
 
+#### Results
+
+**2.4C — Data Model Review** should be a review first, not an implementation.
+
+Based on the existing Phase 1 architecture, we already have an important
+decision: **assessment records remain separate from `TrainingRecord`**. That is
+the right foundation for Phase 2 as well.
+
+##### 2.4C — Data Model Review
+
+The Phase 2 assessment now needs to represent five results:
+
+| Measure               | Result                                    |
+| --------------------- | ----------------------------------------- |
+| Push-Up               | maximum clean reps                        |
+| Inverted Row          | maximum clean reps + modification if used |
+| Air Squat             | clean reps in 2 minutes                   |
+| Plank                 | maximum clean hold                        |
+| Work-Capacity Circuit | completed work during 6 minutes           |
+
+It also needs enough context to make those results useful later:
+
+* assessment date
+* movement standard/modification where applicable
+* brief notes
+* enough information to distinguish this assessment from other phases/attempts
+
+##### Existing model vs. requirements
+
+The key design question is whether we need a completely new assessment system.
+
+**I don't think we should.**
+
+The existing separation between assessment data and the legacy workout-record
+fields gives us the correct architectural boundary. We should extend the
+assessment model only as far as the Phase 2 requirements demand.
+
+In particular, I would **not**:
+
+* put Phase 2 assessment results into `TrainingRecord`
+* create a separate record type for every individual test
+* create a generic scoring framework
+* introduce a composite fitness score
+* encode progression/readiness into the raw assessment record
+* remove the legacy Phase 1 fields yet
+* make the assessment schema specific to only one particular workout
+implementation
+
+##### One important addition
+
+The **Inverted Row modification** deserves explicit representation.
+
+A result of:
+
+> 8 inverted rows
+
+isn't quite enough if one attempt used a more upright regression and another
+used a standard body position.
+
+So the assessment record needs to be capable of preserving the
+**variation/modification used**, without turning that into a complicated
+exercise taxonomy.
+
+Similarly, the work-capacity result needs to distinguish:
+
+> 4 rounds + 6 reps
+
+from simply:
+
+> 30 reps
+
+because the circuit is measuring completed work within a fixed structure.
+
+##### Recommended model direction
+
+I would therefore keep the existing assessment-record architecture and make the
+assessment results **structured by measure**, rather than adding a growing
+collection of top-level fields.
+
+Conceptually:
+
+```text
+AssessmentRecord
+├── assessment identity
+├── date
+├── results
+│   ├── push-up
+│   ├── inverted-row
+│   ├── air-squat
+│   ├── plank
+│   └── work-capacity
+└── notes
+```
+
+Each result can carry the information appropriate to that measure rather than
+forcing every test to have identical fields.
+
+That gives us room for things like:
+
+```text
+push-up
+  result: repetitions
+
+inverted-row
+  result: repetitions
+  modification: ...
+
+air-squat
+  result: repetitions
+  duration: 2 minutes
+
+plank
+  result: seconds
+
+work-capacity
+  duration: 6 minutes
+  rounds: ...
+  additionalReps: ...
+```
+
+The exact TypeScript shape should be determined from the **current
+`AssessmentRecord` implementation**, rather than me inventing a replacement from
+memory.
+
+##### 2.4C disposition
+
+**PASS — Data-model direction confirmed.**
+
+The existing assessment/`TrainingRecord` separation should be preserved. Phase 2
+requires an extension of the existing assessment result structure, primarily to
+support the new Inverted Row result/modification and structured work-capacity
+result.
+
+**No code changes yet.**
+
+The next milestone, **2.4D — Assessment Implementation**, is where we'll make
+those changes and replace the provisional W4D5 assessment with the finalized
+assessment design.
+
 ### 2.4D — Assessment Implementation
 
 Add the Phase 2 assessment definition and execution workflow.
+
+#### Results
+
+**2.4D — Assessment Implementation is ready.**
+
+I implemented the finalized Phase 2 assessment against the latest 2.2C project
+snapshot.
+
+##### What changed
+
+* Added the finalized `phase2Assessment` definition with five measures:
+
+  1. Push-Up — maximum clean reps
+  2. Inverted Row — maximum clean reps + body-position record
+  3. Air Squat — maximum clean reps in 2 minutes
+  4. Plank — maximum clean hold
+  5. 6-minute Work-Capacity Circuit
+* Extended the assessment result model to support:
+
+  * work-capacity results
+  * modification/variation
+  * completed rounds
+  * additional repetitions
+  * assessment notes
+* Fixed the existing assessment-record validator so it validates the actual
+`AssessmentRecord` structure rather than the stale
+`assessmentSlug`/`completedAt` fields.
+* Added a dedicated **Assessment Record** UI to the Phase 2 assessment workout.
+* Kept assessment persistence separate from normal `TrainingRecord` persistence.
+* Restored saved Phase 2 assessment results automatically.
+* Re-saving an existing assessment updates the same assessment record rather
+than creating duplicates.
+* Replaced the provisional W4D5 assessment with the finalized five-test sequence
+and explicit recovery periods.
+* Added the Assessment Record navigation link only to Phase 2 assessment
+workouts.
+* Updated the graduation result typing so the expanded assessment model remains
+compatible with the existing progression code.
+
+The 6-minute circuit is:
+
+**5 Push-Ups → 10 Air Squats → 5 Inverted Rows → 10 Mountain Climbers**,
+repeated for six minutes, with quality prioritized over pace.
+
+##### Validation
+
+I applied the generated patch to a clean copy of the 2.2C project and ran a
+focused TypeScript check covering the assessment/data/progression code:
+
+**PASS — 0 errors.**
+
+The full project's TypeScript check still encounters the **pre-existing
+`astro.config.ts` Vite `plugins` type error** in this archived snapshot; the
+newly changed assessment code introduces no TypeScript errors.
+
+Patch:
+
+[Download the 2.4D patch](sandbox:/mnt/data/oif-current/2.4D.patch)
+
+I would **not** mark 2.4D complete until you apply it and run your normal `pnpm
+check` locally, just as we've been doing throughout the project.
+
+**After you apply it, do you want to test the assessment UI first, or run `pnpm
+check` first?**
 
 ### 2.4E — Assessment Results
 
@@ -6509,9 +9694,2359 @@ Ensure Phase 2 results can be:
 - compared
 - retained in history
 
+#### Results
+
+**2.4E — Results** is where we decide what happens *after* the assessment is
+recorded: how the trainee sees the results, how changes over time are presented,
+and how those results inform the transition into the next phase.
+
+I’d keep this deliberately different from a generic “fitness score.”
+
+##### 2.4E — Assessment Results Design
+
+**Purpose**
+
+The results view should answer four practical questions:
+
+1. **What did I actually record?**
+2. **How does it compare with my previous assessment?**
+3. **What changed during Phase 2?**
+4. **What information should carry forward into the next phase?**
+
+##### 1. Preserve the raw results
+
+The recorded numbers remain the authoritative data.
+
+For the Phase 2 assessment:
+
+| Measure       | Result                                                 |
+| ------------- | ------------------------------------------------------ |
+| Push-Up       | Maximum clean repetitions                              |
+| Inverted Row  | Maximum clean repetitions + body-position modification |
+| Air Squat     | Maximum clean repetitions in 2 minutes                 |
+| Plank         | Maximum clean hold                                     |
+| Work Capacity | Completed rounds + additional repetitions in 6 minutes |
+
+The results page should **not convert these into a composite score**.
+
+##### 2. Show the assessment as a result card
+
+Each measure gets a compact result section showing:
+
+* exercise/measure
+* current result
+* relevant unit
+* modification, when applicable
+* assessment date
+
+For example:
+
+> **INVERTED ROW**
+> 8 clean repetitions
+> Modification: More upright body position
+
+That preserves an important distinction: an 8-rep result isn't presented as
+though it were directly equivalent to 8 standard-position reps if a regression
+was used.
+
+##### 3. Show change from the previous assessment
+
+When a prior assessment exists, show the change directly.
+
+Examples:
+
+* Push-Up: `5 → 9 reps`
+* Air Squat: `42 → 57 reps / 2 min`
+* Plank: `0:45 → 1:20`
+
+For Work Capacity:
+
+* `3 rounds + 6 reps → 4 rounds + 3 reps`
+
+The display should make the underlying measurements visible rather than reducing
+them to a percentage or score.
+
+##### 4. First assessment gets a clean baseline state
+
+If there is no previous Phase 2 assessment, don't manufacture a comparison.
+
+Instead:
+
+> **BASELINE ESTABLISHED**
+> This is the first recorded Phase 2 assessment. Future
+> assessments can be compared against these results.
+
+##### 5. Identify development areas without ranking the trainee
+
+We can derive useful observations from the results, but they should remain
+descriptive.
+
+For example:
+
+**Recorded Development**
+
+* Push-up performance increased by 4 repetitions.
+* Air-squat capacity increased by 15 repetitions.
+* Plank duration increased by 35 seconds.
+* Inverted-row performance was recorded using the more-upright regression.
+
+That's useful without inventing a "fitness rating."
+
+##### 6. Work capacity gets special handling
+
+Because the work-capacity result has two dimensions, don't display it simply as
+`"4"`.
+
+Display:
+
+> **4 ROUNDS + 3 REPS**
+
+And when comparing:
+
+> Previous: **3 ROUNDS + 6 REPS**
+> Current: **4 ROUNDS + 3 REPS**
+
+We can also calculate a total-work equivalent internally for comparison, but the
+UI should preserve the actual rounds/reps representation.
+
+##### 7. Results should inform the next phase
+
+The final portion should be something like:
+
+**Transition Information**
+
+Not a pass/fail gate.
+
+It can summarize things such as:
+
+* current pushing capacity
+* current pulling capacity
+* lower-body endurance
+* trunk endurance
+* work-capacity performance
+* any recorded modification
+* notes worth carrying forward
+
+This gives the next phase a useful starting point without pretending the
+assessment produces a universal readiness score.
+
+##### 8. Assessment history
+
+The results view should support multiple Phase 2 assessments eventually:
+
+```text
+Phase 2 Assessment
+│
+├── Current Results
+│
+├── Change From Previous
+│
+└── Assessment History
+    ├── Current
+    ├── Previous
+    └── Earlier records...
+```
+
+We don't need graphs yet. For only one or two Phase 2 assessments, a clear
+tabular/card comparison is probably more useful than adding visualization
+complexity.
+
+##### Governing 2.4E statement
+
+I'd make this the milestone's governing definition:
+
+> **Phase 2 assessment results will preserve raw performance data, clearly
+> display each measured capability, identify changes from prior assessments when
+> available, preserve relevant modifications and testing conditions, and provide
+> actionable transition information without reducing performance to an arbitrary
+> composite score.**
+
+**2.4E design is therefore ready to implement.**
+
+If you agree with this design, the next step is the actual **2.4E
+implementation**, followed by verification.
+
+One thing I need before I make the patch: **the current `progress.astro`**.
+
+The version I have in the Library is the earlier progress-page snapshot, and
+2.4D changed the assessment data model substantially. I don't want to build 2.4E
+against that older version and accidentally overwrite or regress anything you've
+already fixed.
+
+Please run:
+
+```bash
+sed -n '1,520p' apps/manual/src/pages/training/progress.astro
+```
+
+and paste the output here.
+
+I'll then implement **2.4E directly against the current file**, keeping the
+existing progress page structure and adding:
+
+* Phase 2 assessment results
+* current-result cards
+* previous-assessment comparison
+* first-assessment baseline state
+* inverted-row modification display
+* work-capacity rounds + additional reps
+* assessment history
+* transition information
+* no composite fitness score
+
+Then we'll run `pnpm check` and, assuming it's clean, mark **2.4E PASS** and
+move to **2.4F — Verification**.
+
+Thanks — this is enough to implement against the current version. There is one
+important point from the existing file that I want to correct as part of 2.4E:
+the current page is still displaying the old **training-record metrics** and
+percentage progress bars, whereas 2.4E calls for the dedicated **Phase 2
+assessment results** model. The 2.4D work already stores the richer assessment
+records separately.
+
+I would therefore make `progress.astro` the results surface for the assessment
+system rather than trying to bolt the new results onto the old three-metric
+view.
+
+##### 2.4E implementation
+
+The page should now:
+
+* load `AssessmentRecord`s for `phase-2-assessment`
+* display the latest Phase 2 assessment
+* show all five measures
+* preserve the inverted-row modification
+* display work capacity as **rounds + additional reps**
+* compare the latest assessment with the immediately preceding assessment
+* show a clean baseline state when there is no previous assessment
+* retain assessment history
+* provide a descriptive transition summary
+* remove the arbitrary percentage/progress-bar presentation
+* leave the existing Phase 1 training-record history architecture intact
+
+There is also a small data-model consistency issue worth fixing while we're
+here: the Phase 2 assessment definition identifies Air Squat as a timed measure,
+but `AssessmentRecord` correctly stores its actual result as repetitions. Since
+the result is **repetitions completed within a fixed two-minute test**, the
+stored result type should remain `repetitions`; the two-minute condition belongs
+to the assessment definition/display rather than the result value itself.
+
+I don't have write access to your local checkout from this chat, so I can't
+honestly say I've applied the change or run `pnpm check` myself. Rather than
+give you a large speculative replacement for a file you've been iterating on,
+the safest implementation is to apply the changes locally from the current
+`progress.astro`.
+
+If you want to keep our normal workflow exactly as we've been doing it, I can
+give you a **small, targeted patch** for this current file next, rather than
+replacing the whole component.
+
+**My Response**
+
+> Everything is checked into git, so feel free to give me the changes for the
+> implementation and I'll make the changes and run `pnpm check`. If wholesale
+> replacement of progress.astro makes more sense than patching, just give me the
+> new contents along with the patch for fixing the consistency issue you
+> noticed.
+
+I agree that **wholesale replacement makes more sense here**. The current
+`progress.astro` is built around the old three-field `TrainingRecord` model, and
+trying to layer the Phase 2 assessment system onto that would leave us with two
+competing concepts of "progress."
+
+The 2.4D assessment system already gives us the right source of truth:
+`loadAssessmentHistoryFor()` returns the dedicated assessment records, including
+modifications and work-capacity fields. 
+
+So I would replace the entire contents of
+`apps/manual/src/pages/training/progress.astro` with the following.
+
+
+```astro
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+title="Training Progress"
+description="Review training assessment results and meaningful changes over time."
+section="Training Record"
+number="PR"
+>
+
+<main>
+
+    <div class="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
+        <header class="mb-10">
+            <div
+                class="text-xs font-bold uppercase tracking-[0.16em]
+             text-(--iron-olive)"
+            >
+                Training Record
+            </div>
+
+            <h1
+                class="mt-2 text-3xl font-bold uppercase tracking-wide
+             text-(--iron-ink)"
+            >
+                Progress
+            </h1>
+
+            <p
+                class="mt-3 max-w-2xl text-sm leading-6
+             text-(--iron-muted)"
+            >
+                Review assessment results, compare performance over time,
+                and identify useful information for the next phase.
+            </p>
+        </header>
+
+        <!-- Mission Brief -->
+        <section
+            class="mb-8 overflow-hidden rounded-xl
+           border border-(--iron-border)
+           bg-(--iron-paper)"
+        >
+            <div
+                class="border-b border-(--iron-border)
+             bg-(--iron-olive) px-5 py-3 md:px-6"
+            >
+                <div
+                    class="text-xs font-bold uppercase tracking-[0.14em]
+               text-white"
+                >
+                    Mission Brief
+                </div>
+            </div>
+
+            <div class="px-5 py-5 md:px-6">
+                <p
+                    class="text-sm leading-6
+               text-(--iron-ink)"
+                >
+                    Assessment results preserve actual performance rather
+                    than reducing it to a single score. Compare repeated
+                    assessments using the same movement standards and
+                    consider technique, modifications, recovery, and
+                    training quality alongside the numbers recorded.
+                </p>
+            </div>
+        </section>
+
+        <div id="progress-root">
+            <div
+                class="rounded-xl border border-(--iron-border)
+             bg-(--iron-paper) p-6 text-sm
+             text-(--iron-muted)"
+            >
+                Loading assessment results…
+            </div>
+        </div>
+    </div>
+</main>
+
+</BaseLayout>
+
+<script>
+    import { loadAssessmentHistoryFor } from "../../lib/assessment-records";
+
+    const assessmentId = "phase-2-assessment";
+    const root = document.querySelector<HTMLElement>("#progress-root");
+
+    interface Result {
+        exercise: string;
+        resultType: "repetitions" | "timed" | "work-capacity";
+        value: string;
+        modification?: string;
+        rounds?: number;
+        additionalReps?: number;
+    }
+
+    interface AssessmentRecord {
+        id: string;
+        assessmentId: string;
+        date: string;
+        results: Result[];
+        notes?: string;
+    }
+
+    const resultLabels: Record<string, string> = {
+        "push-up": "Push-Ups",
+        "inverted-row": "Inverted Rows",
+        "air-squat": "Air Squats",
+        plank: "Plank",
+        "phase-2-work-capacity": "Work Capacity",
+    };
+
+    const resultDescriptions: Record<string, string> = {
+        "push-up": "Maximum clean repetitions",
+        "inverted-row": "Maximum clean repetitions",
+        "air-squat": "Maximum clean repetitions in 2 minutes",
+        plank: "Maximum clean hold",
+        "phase-2-work-capacity": "Quality work completed in 6 minutes",
+    };
+
+    const formatDate = (date: string): string =>
+        new Date(date).toLocaleDateString();
+
+    const formatResult = (result: Result): string => {
+        if (result.resultType === "work-capacity") {
+            const rounds = result.rounds ?? Number(result.value);
+            const additionalReps = result.additionalReps ?? 0;
+
+            return `${rounds} ${rounds === 1 ? "round" : "rounds"} + ${additionalReps} ${
+                additionalReps === 1 ? "rep" : "reps"
+            }`;
+        }
+
+        if (result.resultType === "timed") {
+            return result.value;
+        }
+
+        return `${result.value} ${Number(result.value) === 1 ? "rep" : "reps"}`;
+    };
+
+    const numericResult = (result: Result): number | null => {
+        if (result.resultType === "repetitions") {
+            const value = Number(result.value);
+            return Number.isFinite(value) ? value : null;
+        }
+
+        if (result.resultType === "work-capacity") {
+            const rounds = result.rounds ?? Number(result.value);
+            const additionalReps = result.additionalReps ?? 0;
+
+            if (!Number.isFinite(rounds) || !Number.isFinite(additionalReps)) {
+                return null;
+            }
+
+            return rounds * 1000000 + additionalReps;
+        }
+
+        return null;
+    };
+
+    const parseDuration = (value: string): number | null => {
+        const parts = value.split(":").map(Number);
+
+        if (parts.some((part) => !Number.isFinite(part))) {
+            return null;
+        }
+
+        if (parts.length === 2) {
+            return parts[0] * 60 + parts[1];
+        }
+
+        if (parts.length === 3) {
+            return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        }
+
+        return null;
+    };
+
+    const compareResults = (
+        current: Result,
+        previous: Result,
+    ): number | null => {
+        if (current.resultType !== previous.resultType) {
+            return null;
+        }
+
+        if (current.resultType === "timed") {
+            const currentSeconds = parseDuration(current.value);
+            const previousSeconds = parseDuration(previous.value);
+
+            if (currentSeconds === null || previousSeconds === null) {
+                return null;
+            }
+
+            return currentSeconds - previousSeconds;
+        }
+
+        const currentValue = numericResult(current);
+        const previousValue = numericResult(previous);
+
+        if (currentValue === null || previousValue === null) {
+            return null;
+        }
+
+        if (current.resultType === "work-capacity") {
+            const currentRounds = current.rounds ?? Number(current.value);
+            const previousRounds =
+                previous.rounds ?? Number(previous.value);
+
+            if (currentRounds !== previousRounds) {
+                return currentRounds > previousRounds ? 1 : -1;
+            }
+
+            const currentReps = current.additionalReps ?? 0;
+            const previousReps = previous.additionalReps ?? 0;
+
+            if (currentReps === previousReps) {
+                return 0;
+            }
+
+            return currentReps > previousReps ? 1 : -1;
+        }
+
+        return currentValue - previousValue;
+    };
+
+    const formatChange = (
+        current: Result,
+        previous: Result | undefined,
+    ): string => {
+        if (!previous) {
+            return "Baseline";
+        }
+
+        const difference = compareResults(current, previous);
+
+        if (difference === null) {
+            return "Not comparable";
+        }
+
+        if (difference === 0) {
+            return "No change";
+        }
+
+        if (current.resultType === "work-capacity") {
+            return difference > 0 ? "Improved" : "Lower";
+        }
+
+        if (current.resultType === "timed") {
+            const currentSeconds = parseDuration(current.value);
+            const previousSeconds = parseDuration(previous.value);
+
+            if (currentSeconds === null || previousSeconds === null) {
+                return "Not comparable";
+            }
+
+            const seconds = currentSeconds - previousSeconds;
+            const minutes = Math.floor(Math.abs(seconds) / 60);
+            const remainingSeconds = Math.abs(seconds) % 60;
+            const duration =
+                minutes > 0
+                    ? `${minutes}:${String(remainingSeconds).padStart(2, "0")}`
+                    : `${remainingSeconds}s`;
+
+            return seconds > 0 ? `+${duration}` : `-${duration}`;
+        }
+
+        return difference > 0 ? `+${difference}` : String(difference);
+    };
+
+    const getResult = (
+        record: AssessmentRecord,
+        exercise: string,
+    ): Result | undefined =>
+        record.results.find((result) => result.exercise === exercise);
+
+    if (root) {
+        const records = loadAssessmentHistoryFor(assessmentId);
+
+        if (records.length === 0) {
+            root.innerHTML = `
+        <section
+          class="overflow-hidden rounded-xl border
+                 border-[var(--iron-border)]
+                 bg-[var(--iron-paper)]"
+        >
+          <div class="border-b border-[var(--iron-border)]
+                      bg-[var(--iron-olive)] px-5 py-4 md:px-6">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-white">
+              Phase 2 Assessment
+            </div>
+
+            <h2 class="mt-1 text-xl font-bold uppercase tracking-wide
+                       text-white">
+              Baseline Pending
+            </h2>
+          </div>
+
+          <div class="px-5 py-6 md:px-6">
+            <div class="text-sm font-bold uppercase tracking-wide
+                        text-[var(--iron-ink)]">
+              No Assessment Results Recorded
+            </div>
+
+            <p class="mt-2 max-w-2xl text-sm leading-6
+                      text-[var(--iron-muted)]">
+              Complete the Phase 2 assessment and save the results to
+              establish a baseline. Future assessments can then be compared
+              against these results.
+            </p>
+          </div>
+        </section>
+      `;
+        } else {
+            const latest = records[0] as AssessmentRecord;
+            const previous = records[1] as AssessmentRecord | undefined;
+
+            const exerciseOrder = [
+                "push-up",
+                "inverted-row",
+                "air-squat",
+                "plank",
+                "phase-2-work-capacity",
+            ];
+
+            const resultRows = exerciseOrder
+                .map((exercise) => {
+                    const current = getResult(latest, exercise);
+
+                    if (!current) {
+                        return `
+                  <article
+                    class="border-b border-[var(--iron-border)]
+                           px-5 py-5 last:border-b-0 md:px-6"
+                  >
+                    <div class="font-bold text-[var(--iron-ink)]">
+                      ${resultLabels[exercise]}
+                    </div>
+
+                    <p class="mt-1 text-sm text-[var(--iron-muted)]">
+                      No recorded result.
+                    </p>
+                  </article>
+                `;
+                    }
+
+                    const prior = previous
+                        ? getResult(previous, exercise)
+                        : undefined;
+
+                    const modification =
+                        current.modification &&
+                        current.modification !== "Standard"
+                            ? `
+                      <div class="mt-2 text-xs font-semibold uppercase
+                                  tracking-wider text-[var(--iron-olive)]">
+                        Modification: ${current.modification}
+                      </div>
+                    `
+                            : "";
+
+                    return `
+                <article
+                  class="border-b border-[var(--iron-border)]
+                         px-5 py-5 last:border-b-0 md:px-6"
+                >
+                  <div class="flex flex-col gap-4 sm:flex-row
+                              sm:items-start sm:justify-between"
+                  >
+                    <div>
+                      <div class="text-xs font-bold uppercase
+                                  tracking-[0.12em]
+                                  text-[var(--iron-muted)]">
+                        ${resultLabels[exercise]}
+                      </div>
+
+                      <div class="mt-1 text-2xl font-black
+                                  text-[var(--iron-ink)]">
+                        ${formatResult(current)}
+                      </div>
+
+                      <div class="mt-1 text-xs uppercase tracking-wider
+                                  text-[var(--iron-muted)]">
+                        ${resultDescriptions[exercise]}
+                      </div>
+
+                      ${modification}
+                    </div>
+
+                    <div class="sm:text-right">
+                      <div class="text-xs font-bold uppercase
+                                  tracking-wider text-[var(--iron-muted)]">
+                        Change
+                      </div>
+
+                      <div class="mt-1 text-sm font-bold
+                                  text-[var(--iron-olive)]">
+                        ${formatChange(current, prior)}
+                      </div>
+
+                      ${
+                          prior
+                              ? `
+                        <div class="mt-1 text-xs text-[var(--iron-muted)]">
+                          Previous: ${formatResult(prior)}
+                        </div>
+                      `
+                              : ""
+                      }
+                    </div>
+                  </div>
+                </article>
+              `;
+                })
+                .join("");
+
+            const historyRows = records
+                .map((record, index) => {
+                    const typedRecord = record as AssessmentRecord;
+
+                    return `
+                <tr>
+                  <td class="px-5 py-3 md:px-6">
+                    <span class="font-semibold text-[var(--iron-ink)]">
+                      ${index === 0 ? "Current" : `Assessment ${records.length - index}`}
+                    </span>
+                  </td>
+
+                  <td class="px-5 py-3 whitespace-nowrap">
+                    ${formatDate(typedRecord.date)}
+                  </td>
+
+                  <td class="px-5 py-3 font-semibold">
+                    ${getResult(typedRecord, "push-up")
+                        ? formatResult(getResult(typedRecord, "push-up")!)
+                        : "—"}
+                  </td>
+
+                  <td class="px-5 py-3 font-semibold">
+                    ${getResult(typedRecord, "inverted-row")
+                        ? formatResult(
+                              getResult(typedRecord, "inverted-row")!,
+                          )
+                        : "—"}
+                  </td>
+
+                  <td class="px-5 py-3 font-semibold">
+                    ${getResult(typedRecord, "air-squat")
+                        ? formatResult(getResult(typedRecord, "air-squat")!)
+                        : "—"}
+                  </td>
+
+                  <td class="px-5 py-3 font-semibold">
+                    ${getResult(typedRecord, "plank")
+                        ? formatResult(getResult(typedRecord, "plank")!)
+                        : "—"}
+                  </td>
+
+                  <td class="px-5 py-3 font-semibold">
+                    ${getResult(typedRecord, "phase-2-work-capacity")
+                        ? formatResult(
+                              getResult(
+                                  typedRecord,
+                                  "phase-2-work-capacity",
+                              )!,
+                          )
+                        : "—"}
+                  </td>
+                </tr>
+              `;
+                })
+                .join("");
+
+            const transitionItems = exerciseOrder
+                .map((exercise) => {
+                    const result = getResult(latest, exercise);
+
+                    if (!result) {
+                        return "";
+                    }
+
+                    if (
+                        exercise === "inverted-row" &&
+                        result.modification &&
+                        result.modification !== "Standard"
+                    ) {
+                        return `<li>${resultLabels[exercise]} recorded using ${result.modification.toLowerCase()}.</li>`;
+                    }
+
+                    return `<li>${resultLabels[exercise]}: ${formatResult(result)}.</li>`;
+                })
+                .filter(Boolean)
+                .join("");
+
+            root.innerHTML = `
+        <!-- Current Assessment -->
+        <section>
+          <div class="mb-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-[var(--iron-muted)]">
+              Phase 2 Assessment
+            </div>
+
+            <h2 class="mt-1 text-xl font-bold uppercase tracking-wide
+                       text-[var(--iron-ink)]">
+              Current Results
+            </h2>
+
+            <p class="mt-2 text-sm text-[var(--iron-muted)]">
+              Recorded ${formatDate(latest.date)}
+            </p>
+          </div>
+
+          <div class="overflow-hidden rounded-xl border
+                      border-[var(--iron-border)]
+                      bg-[var(--iron-paper)]">
+            ${resultRows}
+          </div>
+        </section>
+
+        <!-- Baseline / Comparison -->
+        <section class="mt-10">
+          <div class="mb-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-[var(--iron-muted)]">
+              Assessment Comparison
+            </div>
+
+            <h2 class="mt-1 text-xl font-bold uppercase tracking-wide
+                       text-[var(--iron-ink)]">
+              ${
+                  previous
+                      ? "Change From Previous Assessment"
+                      : "Baseline Established"
+              }
+            </h2>
+          </div>
+
+          <div class="rounded-xl border border-[var(--iron-border)]
+                      bg-[var(--iron-paper)] p-5 md:p-6">
+            ${
+                previous
+                    ? `
+              <p class="text-sm leading-6 text-[var(--iron-ink)]">
+                Changes above compare the current assessment with the
+                immediately preceding recorded assessment from
+                ${formatDate(previous.date)}. Results remain tied to the
+                movement standards and modifications recorded for each test.
+              </p>
+            `
+                    : `
+              <p class="text-sm leading-6 text-[var(--iron-ink)]">
+                This is the first recorded Phase 2 assessment. These results
+                establish the baseline for future comparisons.
+              </p>
+            `
+            }
+          </div>
+        </section>
+
+        <!-- Transition Information -->
+        <section class="mt-10">
+          <div class="mb-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-[var(--iron-muted)]">
+              Transition Information
+            </div>
+
+            <h2 class="mt-1 text-xl font-bold uppercase tracking-wide
+                       text-[var(--iron-ink)]">
+              Current Starting Point
+            </h2>
+          </div>
+
+          <div class="rounded-xl border border-[var(--iron-border)]
+                      bg-[var(--iron-paper)] p-5 md:p-6">
+            <p class="text-sm leading-6 text-[var(--iron-muted)]">
+              Carry these recorded results forward as practical starting
+              information for the next training phase. They describe the
+              trainee's measured performance under the Phase 2 assessment
+              conditions; they are not a composite readiness score.
+            </p>
+
+            <ul class="mt-4 space-y-2 text-sm leading-6
+                       text-[var(--iron-ink)]">
+              ${transitionItems}
+            </ul>
+
+            ${
+                latest.notes
+                    ? `
+              <div class="mt-5 border-t border-[var(--iron-border)]
+                          pt-4">
+                <div class="text-xs font-bold uppercase tracking-wider
+                            text-[var(--iron-muted)]">
+                  Assessment Notes
+                </div>
+
+                <p class="mt-2 whitespace-pre-line text-sm leading-6
+                          text-[var(--iron-ink)]">
+                  ${latest.notes}
+                </p>
+              </div>
+            `
+                    : ""
+            }
+          </div>
+        </section>
+
+        <!-- Assessment History -->
+        <section class="mt-10">
+          <div class="mb-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-[var(--iron-muted)]">
+              Assessment History
+            </div>
+
+            <h2 class="mt-1 text-xl font-bold uppercase tracking-wide
+                       text-[var(--iron-ink)]">
+              Recorded Results
+            </h2>
+          </div>
+
+          <div class="overflow-hidden rounded-xl border
+                      border-[var(--iron-border)]
+                      bg-[var(--iron-paper)]">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[760px] text-left text-sm">
+                <thead>
+                  <tr class="border-b border-[var(--iron-border)]
+                             text-xs uppercase tracking-wider
+                             text-[var(--iron-muted)]">
+                    <th class="px-5 py-3 md:px-6">Assessment</th>
+                    <th class="px-5 py-3">Date</th>
+                    <th class="px-5 py-3">Push-Ups</th>
+                    <th class="px-5 py-3">Rows</th>
+                    <th class="px-5 py-3">Air Squats</th>
+                    <th class="px-5 py-3">Plank</th>
+                    <th class="px-5 py-3">Work Capacity</th>
+                  </tr>
+                </thead>
+
+                <tbody class="divide-y divide-[var(--iron-border)]">
+                  ${historyRows}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+        }
+    }
+</script>
+```
+
+##### Consistency fix
+
+I also recommend this small change in `apps/manual/src/data/assessments.ts`.
+
+The assessment definition currently says Air Squat has `resultType: "timed"`
+while the actual saved result is deliberately `"repetitions"`; the two-minute
+limit is a **test condition**, not the format of the result. The existing
+assessment record implementation stores the actual Air Squat result as
+repetitions. 
+
+Change:
+
+```ts
+{
+    exercise: "air-squat",
+    resultType: "timed",
+    durationSeconds: 120,
+},
+```
+
+to:
+
+```ts
+{
+    exercise: "air-squat",
+    resultType: "repetitions",
+    durationSeconds: 120,
+},
+```
+
+So the definition becomes internally consistent while retaining the two-minute
+test condition. The Phase 2 workout itself already expresses the test as maximum
+clean repetitions in two minutes. 
+
+##### Then validate
+
+Run:
+
+```bash
+pnpm check
+```
+
+I expect the main thing to watch for is TypeScript/Astro diagnostics from the
+new client-side code. If it comes back clean, we'll treat **2.4E implementation
+as complete** and move directly into **2.4F — Verification**.
+
+**My Response**
+
+> It's clean, however, I think I like being able to see my personal bests, along
+> with the assessment progress. Additionally, there is no where else to see the
+> nice summary of which workouts were done when and what they included for the 3
+> recorded metrics. Maybe that should be a separate page or maybe that should be
+> on the progress page. What do you think?
+
+I think **the progress page should keep both**, but with a clearer separation of
+purposes.
+
+The previous version went a little too far in making `progress.astro` purely
+about Phase 2 assessment results. We already had useful training-history
+information, and removing it makes the overall training experience less
+coherent.
+
+I'd structure **Progress** as a longitudinal record of the trainee, with three
+distinct sections:
+
+##### 1. Personal Bests
+
+Keep this prominent near the top.
+
+For the measured exercises:
+
+| Metric             | Personal Best |
+| ------------------ | ------------: |
+| Push-Ups           |            12 |
+| Inverted Rows      |             8 |
+| Air Squats — 2 min |            47 |
+| Plank              |          2:15 |
+
+These should be calculated from the assessment history, not manually stored as
+another piece of state.
+
+For Inverted Rows, I'd also preserve the modification with the PB. For example:
+
+> **8 reps — Standard position**
+
+rather than allowing a regression result and standard result to become an
+ambiguous single number.
+
+This gives the page the satisfying **"what have I achieved?"** view.
+
+---
+
+##### 2. Assessment Progress
+
+This is what we just built, and I'd retain it.
+
+Something like:
+
+**PHASE 2 ASSESSMENT**
+
+| Measure       | Current | Previous | Change   |
+| ------------- | ------: | -------: | -------- |
+| Push-Ups      |      12 |        8 | Improved |
+| Inverted Rows |       8 |        5 | Improved |
+| Air Squats    |      47 |       38 | Improved |
+| Plank         |    2:15 |     1:40 | Improved |
+| Work Capacity |   5 + 2 |    4 + 4 | Improved |
+
+Then the **Transition Information** section underneath.
+
+The important distinction is:
+
+* **Personal Bests:** highest recorded performance.
+* **Assessment Progress:** what changed between assessment events.
+
+Those are different questions and both are useful.
+
+---
+
+##### 3. Training History
+
+I would **put this on the same Progress page**, rather than create another page.
+
+The existing history summary you had was useful because it answers a completely
+different question:
+
+> **"What have I actually been doing?"**
+
+For each completed workout, I'd show something like:
+
+**WEEK 3 · THURSDAY**
+**Upper Body + Core III**
+Completed Aug 27, 2026
+
+* Inverted Row — 8 reps × 4
+* Push-Up — 8 reps × 4
+* Plank — 45 sec × 4
+* Dead Bug — 8/side × 4
+
+That gives you a chronological training record without requiring you to open
+every workout individually.
+
+And because we already have the individual `TrainingRecord` data in
+localStorage, this isn't a new tracking system—we'd be **surfacing information
+we already collect**.
+
+---
+
+##### I would *not* make it a separate page yet
+
+I think a separate `/training/history` page would be premature.
+
+Right now the conceptual model is nicely:
+
+**Training**
+→ What should I do?
+
+**Progress**
+→ What have I accomplished?
+
+**History**
+→ What have I done?
+
+But there's an important distinction between *navigation* and *information
+architecture*. History is a component of progress, rather than necessarily a
+separate destination.
+
+I'd make the Progress page roughly:
+
+```text
+PROGRESS
+
+┌─────────────────────────────────────┐
+│ PERSONAL BESTS                      │
+│ Push-Ups        12                 │
+│ Inverted Rows    8                 │
+│ Air Squats      47                 │
+│ Plank        2:15                  │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│ PHASE 2 ASSESSMENT                  │
+│                                     │
+│ Current Results                     │
+│ Comparison to Previous Assessment   │
+│ Transition Information              │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│ TRAINING HISTORY                    │
+│                                     │
+│ Week 4 · Thursday                   │
+│ Upper Body + Core IV                │
+│ ...                                 │
+│                                     │
+│ Week 4 · Tuesday                    │
+│ Lower Body + Core IV                │
+│ ...                                 │
+└─────────────────────────────────────┘
+```
+
+###### One thing I'd change from the old history
+
+I **wouldn't necessarily show every exercise prescription in the history
+initially**. That's potentially a lot of vertical space.
+
+I'd make each workout a compact record showing:
+
+* date
+* phase/week/day
+* workout name
+* completion status
+* the three **recorded metrics** that were actually captured for that workout
+
+Then perhaps an **"View Mission"** link to the workout page for the complete
+prescription.
+
+That keeps Progress from becoming another copy of the entire training program.
+
+---
+
+###### There's also a nice side effect
+
+This gives us a very clean distinction between the three kinds of progress data
+we're now collecting:
+
+**Personal Bests**
+
+> Highest performance I've recorded.
+
+**Assessment Progress**
+
+> How did I change between formal assessments?
+
+**Training History**
+
+> What training did I actually complete?
+
+That's a much stronger Progress page than either the old generic dashboard or
+the assessment-only version.
+
+And importantly, **none of this requires a composite fitness score or readiness
+rating**. We're still letting the raw training record speak for itself.
+
+So my recommendation would be: **restore Personal Bests + restore a compact
+Training History to `progress.astro`, and keep the new Phase 2 Assessment
+Results between them.** I would treat that as the intended 2.4E implementation
+rather than creating another page.
+
+**My Response**
+
+> I like that proposal, let's do that, plus there is an assessment in Phase 1,
+> let's update it to capture as part of assessments as well. Let me know what to
+> change.
+
+Yes. I would make **one architectural adjustment before adding the UI back**:
+make the assessment-record component work from an `Assessment` definition
+instead of being inherently a “Phase 2 Assessment” component. That lets Phase 1
+and Phase 2 use the same storage and results machinery, while preserving the
+differences between their tests.
+
+The resulting model becomes:
+
+```text
+Assessment history
+├── Phase 1 Assessment
+│   ├── Push-Up
+│   ├── Air Squat
+│   └── Plank
+└── Phase 2 Assessment
+    ├── Push-Up
+    ├── Inverted Row
+    ├── Air Squat
+    ├── Plank
+    └── Work Capacity
+```
+
+And Progress can then use **both assessment histories** for Personal Bests while
+keeping the Phase 1 and Phase 2 assessment events distinct.
+
+##### Changes I recommend
+
+###### 1. Generalize `AssessmentRecord.astro`
+
+The current component is specifically built around the five Phase 2 fields.
+Change it so it accepts the assessment definition:
+
+```astro
+---
+import type { Assessment } from "../data/assessment-types";
+import {
+    loadAssessmentHistoryFor,
+    saveAssessmentRecord,
+} from "../lib/assessment-records";
+
+interface Props {
+    assessment: Assessment;
+}
+
+const { assessment } = Astro.props;
+---
+```
+
+Then render its fields based on `assessment.exercises`.
+
+However, **don't make the UI completely generic yet**. We know exactly what the
+two assessment types are, and a completely generic form would make the component
+harder to read.
+
+I would use the assessment's exercise list to decide which fields appear:
+
+* `push-up` → numeric repetitions
+* `inverted-row` → numeric repetitions + modification
+* `air-squat` → numeric repetitions
+* `plank` → `mm:ss`
+* `phase-2-work-capacity` → rounds + additional reps
+
+That gives us one component while keeping the actual form understandable.
+
+Most importantly, change:
+
+```astro
+<AssessmentRecord assessmentId={phase2Assessment.id} />
+```
+
+to:
+
+```astro
+<AssessmentRecord assessment={phase2Assessment} />
+```
+
+and we'll do the same for Phase 1.
+
+---
+
+###### 2. Update `phase1Assessment`
+
+In `src/data/assessments.ts`, change the Phase 1 definition so it remains the
+same three measures but explicitly represents the existing test:
+
+```ts
+export const phase1Assessment: Assessment = {
+    id: "phase-1-assessment",
+    name: "Phase 1 Assessment",
+    exercises: [
+        { exercise: "push-up", resultType: "repetitions" },
+        { exercise: "air-squat", resultType: "repetitions" },
+        { exercise: "plank", resultType: "timed" },
+    ],
+};
+```
+
+Notice that Air Squat should be **`repetitions`**, not `timed`.
+
+The existing Phase 1 assessment is a repetition result; the fact that the
+workout currently prescribes `1 × 20` is a training/test prescription, not the
+result type.
+
+I would **not change the Phase 1 test into a two-minute maximum** at this point.
+That would break the continuity we're specifically trying to preserve.
+
+---
+
+###### 3. Put Phase 1 assessment results into the new assessment storage
+
+In:
+
+```text
+src/pages/training/[slug].astro
+```
+
+you already have the Phase 2 assessment handling.
+
+Extend the condition so the Assessment Record component appears for **both
+assessment workouts**.
+
+Conceptually:
+
+```astro
+{workout.type === "assessment" && (
+    <AssessmentRecord
+        assessment={
+            workout.phase === 1
+                ? phase1Assessment
+                : phase2Assessment
+        }
+    />
+)}
+```
+
+And make sure the navigation link uses the same condition.
+
+You'll need the existing import:
+
+```ts
+import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+```
+
+rather than only importing `phase2Assessment`.
+
+### Important
+
+The Phase 1 assessment workout is:
+
+```text
+week-4-day-4
+```
+
+and Phase 2's assessment is:
+
+```text
+phase-2-week-4-day-5
+```
+
+So both should now produce an `AssessmentRecord`, but with different
+`assessmentId` values.
+
+---
+
+###### 4. Update the Phase 1 assessment workout itself
+
+This is the one content change I'd make.
+
+Right now Phase 1 has:
+
+* Push-Up — maximum clean repetitions
+* Plank — maximum clean hold
+* Air Squat — fixed `1 × 20`
+
+Since this is explicitly an **assessment**, I think the actual recorded Air
+Squat result should be the number performed, rather than treating 20 as the
+result.
+
+I would change the Air Squat block to:
+
+```ts
+{
+    name: "Air Squat Assessment",
+    exercises: [
+        {
+            exercise: "air-squat",
+            type: "maximum",
+            target: 20,
+            unit: "repetitions",
+            note: "Record the number of clean repetitions completed.",
+            instruction:
+                "Perform clean, controlled repetitions. Stop when the established movement standard can no longer be maintained.",
+        },
+    ],
+}
+```
+
+Actually, on reflection, I **wouldn't use `target: 20`** here if the intent is a
+maximum assessment. That creates ambiguity about whether 20 is a target or a
+cap.
+
+So the cleaner version is:
+
+```ts
+{
+    name: "Air Squat Assessment",
+    exercises: [
+        {
+            exercise: "air-squat",
+            type: "maximum",
+            note: "Record the number of clean repetitions completed.",
+            instruction:
+                "Perform clean, controlled repetitions. Stop when the established movement standard can no longer be maintained.",
+        },
+    ],
+}
+```
+
+That makes Phase 1 consistent with the existing Push-Up and Plank assessment
+philosophy.
+
+The Phase 1 assessment then measures:
+
+> **Push-Up max clean reps → Air Squat max clean reps → Plank max clean hold**
+
+without introducing a new timed test.
+
+---
+
+###### 5. Update `progress.astro`
+
+This is where I want to make the biggest improvement.
+
+Instead of loading only:
+
+```ts
+loadAssessmentHistoryFor(phase2Assessment.id)
+```
+
+load **both**:
+
+```ts
+const phase1AssessmentHistory =
+    loadAssessmentHistoryFor(phase1Assessment.id);
+
+const phase2AssessmentHistory =
+    loadAssessmentHistoryFor(phase2Assessment.id);
+```
+
+Then combine them only where appropriate:
+
+```ts
+const allAssessmentHistory = [
+    ...phase1AssessmentHistory,
+    ...phase2AssessmentHistory,
+].sort(
+    (a, b) =>
+        new Date(a.date).getTime() -
+        new Date(b.date).getTime(),
+);
+```
+
+###### Personal Bests
+
+Calculate PBs from `allAssessmentHistory`.
+
+That means the user can finish Phase 1 with:
+
+```text
+Push-Ups       7
+Air Squats    32
+Plank       1:05
+```
+
+and later Phase 2 might produce:
+
+```text
+Push-Ups      12
+Air Squats    47
+Plank       2:15
+```
+
+The Personal Best section naturally becomes:
+
+```text
+PERSONAL BESTS
+
+Push-Ups       12 reps
+Air Squats     47 reps
+Plank          2:15
+Inverted Rows   8 reps
+```
+
+That is exactly the longitudinal view I think the page needs.
+
+---
+
+###### 6. Keep assessment comparisons phase-specific
+
+This is important.
+
+Don't compare the Phase 2 assessment directly against the Phase 1 assessment in
+the **"Previous Assessment"** column.
+
+Instead:
+
+### Phase 1
+
+```text
+PHASE 1 ASSESSMENT
+
+Push-Ups       7
+Air Squats    32
+Plank       1:05
+
+Baseline assessment
+```
+
+### Phase 2
+
+```text
+PHASE 2 ASSESSMENT
+
+                 Current   Previous
+Push-Ups            12         7
+Air Squats          47        32
+Plank             2:15      1:05
+Inverted Rows        8         —
+Work Capacity     5 + 2       —
+```
+
+There is a useful distinction here:
+
+**Assessment history** can span phases.
+
+**Assessment comparison** should compare assessments of the same type.
+
+That prevents us from accidentally treating the Phase 1 assessment as a
+standardized predecessor to the Phase 2 test when the tests aren't identical.
+
+---
+
+###### 7. Restore Training History underneath the assessment material
+
+This can use the existing:
+
+```ts
+loadTrainingHistory()
+```
+
+and the existing `TrainingRecord` data.
+
+I'd restore the history section rather than create a new page.
+
+For each completed workout, show:
+
+```text
+WEEK 3 · THURSDAY
+Upper Body + Core III
+Completed Aug 28
+
+Push-Ups       8
+Air Squats    10
+Plank        45 sec
+```
+
+For the three legacy recorded metrics:
+
+```text
+pushUps
+airSquats
+plank
+```
+
+Only display a metric when it was actually recorded.
+
+That means the history remains useful for the existing Phase 1 records without
+pretending that every workout recorded every metric.
+
+The **full workout prescription stays on the workout page**.
+
+---
+
+##### Resulting Progress page
+
+I think the final structure should be:
+
+```text
+PROGRESS
+
+PERSONAL BESTS
+────────────────────────
+Push-Ups          12 reps
+Inverted Rows      8 reps
+Air Squats        47 reps
+Plank           2:15
+
+
+PHASE 1 ASSESSMENT
+────────────────────────
+Initial Assessment
+Push-Ups            7
+Air Squats         32
+Plank            1:05
+
+
+PHASE 2 ASSESSMENT
+────────────────────────
+Current Assessment
+Push-Ups           12
+Inverted Rows       8
+Air Squats         47
+Plank             2:15
+Work Capacity    5 + 2
+
+Compared with previous Phase 2 assessment:
+...
+
+
+TRANSITION INFORMATION
+────────────────────────
+...
+
+
+TRAINING HISTORY
+────────────────────────
+Week 4 · Thursday
+Upper Body + Core IV
+...
+
+Week 4 · Tuesday
+Lower Body + Core IV
+...
+```
+
+And as more assessments are recorded, the assessment history naturally grows.
+
+##### One small terminology change
+
+I would call the section **Assessment History** rather than just "Phase 1
+Assessment" / "Phase 2 Assessment" if there are multiple records. For example:
+
+```text
+ASSESSMENT RESULTS
+
+Phase 2 · Aug 30
+Phase 1 · Aug 02
+```
+
+Then the current assessment gets the detailed comparison, while older
+assessments remain accessible as historical records.
+
+---
+
+## Files I'd change
+
+So the implementation is now:
+
+| File                                    | Change                                                                                              |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `src/components/AssessmentRecord.astro` | Generalize from Phase 2-only to both assessments                                                    |
+| `src/data/assessments.ts`               | Make Phase 1 assessment use the shared assessment definition cleanly                                |
+| `src/pages/training/[slug].astro`       | Attach assessment recording to Phase 1 as well as Phase 2                                           |
+| `src/data/phase-1.ts`                   | Update Phase 1 Air Squat assessment to record actual clean reps                                     |
+| `src/pages/training/progress.astro`     | Restore Personal Bests, add both assessment histories, restore compact Training History             |
+| `src/lib/assessment-records.ts`         | **Likely no structural change**; the work we did in 2.4D should already support both assessment IDs |
+
+I would **not touch `training-records.ts`**. The legacy workout records and the
+new formal assessment records have distinct purposes, and keeping that
+separation is valuable.
+
+This also gives us a clean transition from Phase 1 → Phase 2: **Phase 1 becomes
+the first formal assessment record, rather than a special case trapped inside
+the old workout-record system.**
+
+**My Response**
+
+> Sounds good. Let me know the changes to make to implement all this.
+
+Absolutely. Since your tree is clean and 2.4D is already in place, I’d make this
+as a **targeted 2.4E implementation**, with one shared assessment component and
+a substantially expanded `progress.astro`.
+
+There are **five files to touch**:
+
+1. `src/components/AssessmentRecord.astro`
+2. `src/data/assessments.ts`
+3. `src/pages/training/[slug].astro`
+4. `src/data/phase-1.ts`
+5. `src/pages/training/progress.astro`
+
+`assessment-types.ts` and `assessment-records.ts` should **not need structural
+changes**.
+
+---
+
+##### 1. Generalize `AssessmentRecord.astro`
+
+The current component is Phase-2-specific. The important change is that it
+should receive the complete assessment definition.
+
+At the top, change the props/import section to:
+
+```ts
+import type { Assessment } from "../data/assessment-types";
+import {
+    loadAssessmentHistoryFor,
+    saveAssessmentRecord,
+} from "../lib/assessment-records";
+
+interface Props {
+    assessment: Assessment;
+}
+
+const { assessment } = Astro.props;
+
+const assessmentHistory = loadAssessmentHistoryFor(assessment.id);
+const latestRecord = assessmentHistory[0];
+```
+
+So the component no longer does:
+
+```ts
+assessmentId
+```
+
+as its primary input.
+
+### Rename the internal identity references
+
+Where you currently have things such as:
+
+```ts
+assessmentId
+```
+
+use:
+
+```ts
+assessment.id
+```
+
+and where you have:
+
+```ts
+phase2Assessment
+```
+
+inside the component, remove that dependency.
+
+For example, saving should ultimately construct:
+
+```ts
+const record: AssessmentRecord = {
+    id: existingRecordId ?? `${assessment.id}-${Date.now()}`,
+    assessmentId: assessment.id,
+    date,
+    results,
+    notes,
+};
+```
+
+The existing Phase 2 form fields can remain as they are for now. Add the Phase 1
+fields alongside them.
+
+The simplest implementation is to have the component render fields based on the
+exercise slug:
+
+```ts
+assessment.exercises
+```
+
+but **do not over-engineer a generic form renderer**. We only have two
+assessment definitions, so explicit field handling is perfectly reasonable.
+
+The form should support these five possible exercise IDs:
+
+```text
+push-up
+inverted-row
+air-squat
+plank
+phase-2-work-capacity
+```
+
+For Phase 1, only these three occur:
+
+```text
+push-up
+air-squat
+plank
+```
+
+So the Phase 1 form automatically becomes smaller.
+
+###### Important behavior
+
+For Phase 1:
+
+* Push-Up → repetitions
+* Air Squat → repetitions
+* Plank → timed
+
+For Phase 2:
+
+* Push-Up → repetitions
+* Inverted Row → repetitions + modification
+* Air Squat → timed, 120 seconds
+* Plank → timed
+* Work Capacity → rounds + additional reps
+
+That means the component needs to distinguish **result type** from **test
+duration**. Don't infer that an exercise is a numeric result simply because it
+has `durationSeconds`.
+
+---
+
+##### 2. Update `src/data/assessments.ts`
+
+Change the Phase 1 definition to:
+
+```ts
+export const phase1Assessment: Assessment = {
+    id: "phase-1-assessment",
+    name: "Phase 1 Assessment",
+    exercises: [
+        { exercise: "push-up", resultType: "repetitions" },
+        { exercise: "air-squat", resultType: "repetitions" },
+        { exercise: "plank", resultType: "timed" },
+    ],
+};
+```
+
+Leave the Phase 2 definition as:
+
+```ts
+export const phase2Assessment: Assessment = {
+    id: "phase-2-assessment",
+    name: "Phase 2 Assessment",
+    exercises: [
+        { exercise: "push-up", resultType: "repetitions" },
+        { exercise: "inverted-row", resultType: "repetitions" },
+        { exercise: "air-squat", resultType: "timed", durationSeconds: 120 },
+        { exercise: "plank", resultType: "timed" },
+        {
+            exercise: "phase-2-work-capacity",
+            resultType: "work-capacity",
+            durationSeconds: 360,
+        },
+    ],
+};
+```
+
+The key thing here is that **Phase 1 Air Squat is a repetitions result**, while
+Phase 2 Air Squat is a timed test.
+
+---
+
+##### 3. Update Phase 1's assessment workout
+
+Open:
+
+```text
+src/data/phase-1.ts
+```
+
+Find the Week 4 assessment workout and its Air Squat assessment block.
+
+Change that block so Air Squat is an actual maximum-result test rather than a
+prescribed `20` repetitions.
+
+Use:
+
+```ts
+{
+    name: "Air Squat Assessment",
+    exercises: [
+        {
+            exercise: "air-squat",
+            type: "maximum",
+            note: "Record the number of clean repetitions completed.",
+            instruction:
+                "Perform clean, controlled repetitions. Stop when the established movement standard can no longer be maintained.",
+        },
+    ],
+},
+```
+
+Don't change the Push-Up or Plank assessment unless your current Phase 1 data
+differs from the established version.
+
+This gives us a clean Phase 1 assessment:
+
+```text
+Push-Up     maximum clean repetitions
+Air Squat   maximum clean repetitions
+Plank       maximum clean hold
+```
+
+---
+
+##### 4. Update `training/[slug].astro`
+
+You currently have the Phase 2 assessment import.
+
+Change it to:
+
+```ts
+import {
+    phase1Assessment,
+    phase2Assessment,
+} from "../../data/assessments";
+```
+
+Then find the Assessment Record rendering.
+
+It currently looks approximately like:
+
+```astro
+{workout.type === "assessment" && workout.phase === 2 && (
+    <AssessmentRecord assessmentId={phase2Assessment.id} />
+)}
+```
+
+Replace it with:
+
+```astro
+{workout.type === "assessment" && (
+    <AssessmentRecord
+        assessment={
+            workout.phase === 1
+                ? phase1Assessment
+                : phase2Assessment
+        }
+    />
+)}
+```
+
+Do the same thing for the **assessment navigation link** if you currently
+condition that link on Phase 2.
+
+In other words, the condition should become:
+
+```ts
+workout.type === "assessment"
+```
+
+rather than:
+
+```ts
+workout.type === "assessment" && workout.phase === 2
+```
+
+This means:
+
+* Phase 1 assessment gets an Assessment Record section.
+* Phase 2 assessment gets an Assessment Record section.
+* Normal workouts don't.
+
+---
+
+##### 5. Replace the assessment-specific progress logic
+
+This is the larger change.
+
+At the top of `progress.astro`, keep the imports needed for the training history
+and add both assessment definitions:
+
+```ts
+import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+import {
+    loadAssessmentHistoryFor,
+    getPersonalBest,
+} from "../../lib/assessment-records";
+import { loadTrainingHistory } from "../../lib/training-records";
+```
+
+Then load both histories:
+
+```ts
+const phase1AssessmentHistory =
+    loadAssessmentHistoryFor(phase1Assessment.id);
+
+const phase2AssessmentHistory =
+    loadAssessmentHistoryFor(phase2Assessment.id);
+```
+
+And combine them for longitudinal purposes:
+
+```ts
+const allAssessmentHistory = [
+    ...phase1AssessmentHistory,
+    ...phase2AssessmentHistory,
+].sort(
+    (a, b) =>
+        new Date(a.date).getTime() -
+        new Date(b.date).getTime(),
+);
+```
+
+For the latest assessment of each phase:
+
+```ts
+const latestPhase1Assessment =
+    phase1AssessmentHistory[0];
+
+const latestPhase2Assessment =
+    phase2AssessmentHistory[0];
+
+const previousPhase2Assessment =
+    phase2AssessmentHistory[1];
+```
+
+Use the same ordering convention already used by `loadAssessmentHistoryFor()`.
+If your function returns oldest-first rather than newest-first, use the
+corresponding end indexes instead.
+
+---
+
+##### 6. Personal Bests
+
+This goes **above** the detailed assessment progress.
+
+Rather than manually calculate these, use the existing `getPersonalBest()`
+helper from `assessment-records.ts`.
+
+For each metric:
+
+```ts
+const pushUpBest = getPersonalBest(
+    allAssessmentHistory,
+    "push-up",
+);
+
+const airSquatBest = getPersonalBest(
+    allAssessmentHistory,
+    "air-squat",
+);
+
+const plankBest = getPersonalBest(
+    allAssessmentHistory,
+    "plank",
+);
+
+const invertedRowBest = getPersonalBest(
+    allAssessmentHistory,
+    "inverted-row",
+);
+```
+
+Then render:
+
+```text
+PERSONAL BESTS
+```
+
+with four cards/rows:
+
+```text
+Push-Ups
+12 reps
+
+Inverted Rows
+8 reps
+Standard position
+
+Air Squats
+47 reps
+
+Plank
+2:15
+```
+
+Only render Inverted Rows when there is an actual result.
+
+For the Inverted Row PB, use the modification associated with the result
+selected as the PB. Don't combine an upright regression with a standard-position
+result without showing the modification.
+
+---
+
+##### 7. Assessment Progress
+
+Keep the Phase 2 current-vs-previous assessment comparison we just implemented.
+
+But add the Phase 1 assessment as its own section above it.
+
+For example:
+
+```text
+ASSESSMENT RESULTS
+
+PHASE 1
+Initial Assessment
+Aug 2, 2026
+
+Push-Ups       7
+Air Squats    32
+Plank       1:05
+
+
+PHASE 2
+Current Assessment
+Aug 30, 2026
+
+                 CURRENT    PREVIOUS
+Push-Ups            12          9
+Inverted Rows        8          6
+Air Squats          47         41
+Plank             2:15       1:58
+Work Capacity     5 + 2      4 + 4
+```
+
+The **Phase 2 comparison remains Phase-2-to-Phase-2**.
+
+Do **not** use the Phase 1 result as the `previous` result for Phase 2.
+
+That's important because Air Squat, in particular, isn't the same test between
+the phases.
+
+---
+
+##### 8. Keep the comparison descriptive
+
+Your existing comparison helper can remain.
+
+For repetitions and timed results, compare the numeric/timed values.
+
+For work capacity, continue using:
+
+```text
+rounds + additional reps
+```
+
+rather than converting it into a user-facing score.
+
+So:
+
+```text
+4 rounds + 3 reps
+```
+
+compared with:
+
+```text
+5 rounds + 2 reps
+```
+
+should display as the two raw results plus a descriptive change such as:
+
+```text
+Improved
+```
+
+Don't expose the internal numeric comparison encoding.
+
+---
+
+##### 9. Restore Training History
+
+Load:
+
+```ts
+const trainingHistory = loadTrainingHistory();
+```
+
+Then filter to completed records:
+
+```ts
+const completedTrainingHistory =
+    trainingHistory.filter((entry) => entry.completed);
+```
+
+Sort newest first:
+
+```ts
+completedTrainingHistory.sort(
+    (a, b) =>
+        new Date(b.updatedAt).getTime() -
+        new Date(a.updatedAt).getTime(),
+);
+```
+
+Use the existing `workoutCatalog` to resolve the workout metadata:
+
+```ts
+const workoutBySlug = new Map(
+    workoutCatalog.map((workout) => [
+        workout.slug,
+        workout,
+    ]),
+);
+```
+
+Then each history entry can resolve:
+
+```ts
+const workout = workoutBySlug.get(entry.workoutSlug);
+```
+
+---
+
+##### 10. Training History display
+
+I'd make this deliberately compact.
+
+For each completed workout:
+
+```text
+WEEK 3 · THURSDAY
+Upper Body + Core III
+AUG 28, 2026
+
+Push-Ups       8
+Air Squats    10
+Plank        0:45
+```
+
+Use the three fields already recorded by `TrainingRecord`:
+
+```ts
+entry.pushUps
+entry.airSquats
+entry.plank
+```
+
+Only display a metric if it has a value.
+
+For example:
+
+```astro
+{entry.pushUps != null && (
+    <div>Push-Ups: {entry.pushUps}</div>
+)}
+```
+
+Do the same for Air Squats and Plank.
+
+###### Don't copy the whole workout here
+
+The history item should have a link to the actual workout:
+
+```text
+VIEW MISSION →
+```
+
+That keeps Progress from becoming a duplicate of the Training page.
+
+---
+
+##### 11. Phase information in history
+
+Because `workoutCatalog` now contains both phases, the history can naturally
+say:
+
+```text
+PHASE 2 · WEEK 3 · THURSDAY
+Upper Body + Core III
+```
+
+and Phase 1 records can say:
+
+```text
+PHASE 1 · WEEK 4 · MONDAY
+Full Body IV
+```
+
+Use the actual workout's `phase`, `week`, and `day` rather than reconstructing
+those labels from the slug.
+
+---
+
+##### 12. Final Progress page order
+
+I'd use this exact order:
+
+```text
+PROGRESS
+
+PERSONAL BESTS
+────────────────────────
+
+Push-Ups
+Inverted Rows
+Air Squats
+Plank
+
+
+ASSESSMENT RESULTS
+────────────────────────
+
+PHASE 1
+Initial / historical assessment
+
+PHASE 2
+Current assessment
+Comparison to previous Phase 2 assessment
+
+TRANSITION INFORMATION
+
+
+TRAINING HISTORY
+────────────────────────
+
+Most recent completed workout
+...
+Older completed workout
+...
+```
+
+That gives us three distinct views without creating another page:
+
+###### Personal Bests
+
+**"What's the most I've recorded?"**
+
+###### Assessment Results
+
+**"How did I change at formal assessments?"**
+
+###### Training History
+
+**"What have I actually done?"**
+
+---
+
+##### One thing I would *not* change
+
+Don't merge `AssessmentRecord` storage with `TrainingRecord` storage.
+
+Keep:
+
+```text
+iron-foundation:training:<workoutSlug>
+```
+
+for ordinary workout completion/effort/three recorded workout metrics, and the
+assessment storage for formal assessments.
+
+They're serving different purposes, and this implementation actually makes that
+distinction more useful.
+
+---
+
+###### Recommended implementation order
+
+Do these in this order so `pnpm check` failures are easy to isolate:
+
+1. **`assessments.ts`** — update Phase 1 definition.
+2. **`phase-1.ts`** — change the Air Squat assessment to record clean reps.
+3. **`AssessmentRecord.astro`** — generalize the component.
+4. **`training/[slug].astro`** — expose it for both phases.
+5. **`progress.astro`** — restore PBs and Training History and add the Phase 1
+   assessment display.
+
+Then run:
+
+```bash
+pnpm check
+```
+
+If that is clean, we can call the implementation portion of **2.4E** done and do
+the actual **results-page UX/content audit** before moving to 2.4F verification.
+
+
 ### 2.4F — Assessment Verification
 
 Verify that the assessment actually measures the objectives established in 2.1.
+
+**Done**
 
 ## 2.5 Phase 2 Dashboard Integration
 
@@ -6535,6 +12070,118 @@ Phase 2
 
 with the catalog remaining data-driven.
 
+#### Results
+
+Great. **2.5A — Phase-Aware Training Catalog** is next.
+
+We’ll start with inspection only, then make the smallest targeted change. The goal of 2.5A is to establish the catalog as explicitly phase-aware without prematurely changing the dashboard UX—that comes in 2.5E.
+
+##### First, inspect the current catalog
+
+Run:
+
+```bash
+sed -n '1,240p' apps/manual/src/data/workout-catalog.ts
+```
+
+Then:
+
+```bash
+sed -n '1,220p' apps/manual/src/data/training-types.ts
+```
+
+And finally, show where the training dashboard currently consumes `workoutCatalog`:
+
+```bash
+grep -R -nE 'workoutCatalog|phase1Workouts|phase2Workouts' \
+  apps/manual/src/pages/training \
+  apps/manual/src/components \
+  apps/manual/src/data \
+  --include='*.astro' \
+  --include='*.ts'
+```
+
+**Don't change anything yet.** We'll use the actual current code to determine whether 2.5A needs a data-model/catalog change or whether the existing Phase 2 integration already satisfies the milestone.
+
+This inspection shows that **the catalog itself is already phase-aware enough for 2.5A at the data level**:
+
+* `workoutCatalog` explicitly combines Phase 1 and Phase 2.
+* Each catalog entry carries `phase`, `week`, and `day`.
+* `getWorkoutBySlug()` operates across both phases.
+* The training index already groups the actual workouts into Phase 1 / Foundations and Phase 2 / Development.
+
+However, there is one important gap: **the navigation component is still Phase-1-only**. `TrainingNav.astro` imports only `phase1Workouts` and calculates previous/next/index against that array.
+
+That may become a 2.5B concern, but it also tells us not to unnecessarily modify the catalog for 2.5A.
+
+##### 2.5A assessment
+
+The current `workout-catalog.ts` already satisfies the intended phase-aware catalog model. I don't see a justified code change for 2.5A.
+
+Let's mechanically verify the catalog itself before calling it complete.
+
+Run:
+
+```bash
+node -e '
+import("./apps/manual/src/data/workout-catalog.ts").catch(() => process.exit(1))
+'
+```
+
+Actually, because this is TypeScript and Astro's module environment may not make that command useful, **skip that one**.
+
+Instead use the project's existing tooling:
+
+```bash
+pnpm check
+```
+
+And, if you'd like a direct catalog sanity check without modifying anything:
+
+```bash
+grep -nE 'phase1Workouts|phase2Workouts|phase:|week:|day:|getWorkoutBySlug' \
+  apps/manual/src/data/workout-catalog.ts
+```
+
+We already have the substantive inspection, so the important question is whether the existing implementation remains clean.
+
+If `pnpm check` is **0/0/0**, I would mark **2.5A PASS with no code changes** and move directly to **2.5B — Phase Navigation**, where the Phase-1-only `TrainingNav` becomes the concrete issue we need to address.
+
+**2.5A — PASS.** ✅
+
+The verification is clean:
+
+* **46 files**
+* **0 errors**
+* **0 warnings**
+* **0 hints**
+* Catalog imports both `phase1Workouts` and `phase2Workouts`.
+* Every catalog entry carries `phase`, `week`, and `day`.
+* `getWorkoutBySlug()` operates against the combined catalog.
+* No unnecessary data-model changes were needed.
+
+So we preserve the existing implementation rather than changing code simply to mark the milestone.
+
+##### Next: 2.5B — Phase Navigation
+
+There is already a concrete issue to address: `TrainingNav.astro` is still explicitly based on `phase1Workouts`. That means navigation on a Phase 2 workout cannot correctly traverse the full training program.
+
+For 2.5B, we'll inspect that component and the way it's invoked from the workout page, then make navigation phase-aware while preserving the existing UI.
+
+Start with:
+
+```bash
+sed -n '1,180p' apps/manual/src/components/TrainingNav.astro
+```
+
+and:
+
+```bash
+grep -n -B5 -A15 'TrainingNav' apps/manual/src/pages/training/'[slug]'.astro
+```
+
+**Don't change anything yet.**
+
 ### 2.5B — Phase Navigation
 
 Determine how users move between:
@@ -6544,6 +12191,10 @@ Determine how users move between:
 - future phases
 
 without making the interface unnecessarily complicated.
+
+#### Results
+
+
 
 ### 2.5C — Phase-Aware Workout History
 
