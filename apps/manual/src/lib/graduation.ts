@@ -72,7 +72,7 @@ export function getGraduationSummary(
                         exercise: result.exercise,
                         resultType: result.resultType,
                         value: result.value,
-                        modfication: result.modification,
+                        modification: result.modification,
                         rounds: result.rounds,
                         additionalReps: result.additionalReps,
                     },

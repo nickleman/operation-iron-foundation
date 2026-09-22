@@ -109,1868 +109,516 @@ VOLUME III — OPERATIONAL READINESS
 
 **I would make 2.1 our immediate next milestone**. Before writing any Phase 2 code, we should define what Phase 2 is actually supposed to accomplish.
 
-## 2.1 Phase 2 Training Design
+## 2.1 — Phase 2 Training Design
 
 **Purpose:** Define the actual Phase 2 program before touching the application.
 
-### 2.1A — Phase 1 Outcome Review
+[See Milestones-2.1](./Milestones-2/Milestones-2.1/Milestones-2.1.md)
 
-Review the completed Phase 1 program and determine:
+## 2.2 — Phase 2 Workout Data
 
-- What Phase 1 was intended to establish
-- What capabilities Phase 1 develops
-- What should be expected entering Phase 2
-- What progression makes sense from the Phase 1 baseline
-- Where Phase 2 should become more demanding
-- What Phase 2 should not assume yet
+Once 2.1 is locked, actually encode the program.
 
-This becomes the bridge between the two phases.
+### 2.2A — Phase 2 Data Model Review
 
-I'd record the conclusions of this milestone as:
+Compare the Phase 2 design against the existing workout types.
 
-**Phase 1 successfully establishes**
-1. Basic bodyweight movement competency
-1. Basic upper- and lower-body muscular endurance
-1. Basic trunk endurance and stability
-1. Basic conditioning/work-capacity exposure
-1. A sustainable recurring training structure
-1. A baseline performance record through assessment
+Determine whether the existing:
 
-**Phase 1 deliberately does not establish**
-1. Advanced strength
-1. High-level conditioning
-1. Advanced movement complexity
-1. High-volume training tolerance
-1. Equipment-based training competency
-1. Specialized athletic capabilities
+* `Workout`
+* `WorkoutBlock`
+* `ExercisePrescription`
+* `WarmupItem`
+* `RecoveryItem`
+* `SupplementalSession`
 
-Those become potential areas for Phase 2 rather than assumptions about what
-Phase 1 already accomplished.
+are sufficient.
 
-**The design constraint this gives us**
+**Do not modify the model simply because we can.**
 
-I think this is the most useful sentence to carry forward into 2.1B:
+Only add/change it if the Phase 2 design requires something Phase 1 didn't.
 
-> **Phase 2 should build on a trainee who has learned the foundational
-> bodyweight movements and established basic muscular endurance, trunk control,
-> conditioning exposure, and training consistency, while not assuming advanced
-> strength, conditioning, or movement proficiency.**
+### 2.2B — Phase 2 Workout Catalog
 
-That gives us a genuine **Phase 1 → Phase 2 handoff**.
+Add the Phase 2 workout definitions.
 
-### 2.1B — Phase 2 Training Objectives
+Keep Phase 1 untouched.
 
-Define the objectives of Phase 2.
+### 2.2C — Phase 2 Workout Pages
 
-For example, this is where we'd decide whether Phase 2 emphasizes things such
-as:
+Make the existing dynamic workout infrastructure render Phase 2 correctly.
 
-- increased strength
-- increased work capacity
-- longer sustained efforts
-- greater movement complexity
-- improved conditioning
-- higher repetition capacity
-- reduced rest
-- more demanding combinations
+This should ideally require very little new infrastructure.
 
-Those are examples, not predetermined requirements.
+### 2.2D — Phase 2 Workout Content Audit
 
-#### Result
+Audit every Phase 2 session for:
 
-2.1B is where we decide what Phase 2 is for. I would keep this at the
-capability/objective level for now—no weeks, exercises, rep schemes, or
-dashboard logic yet.
+* prescriptions
+* units
+* rest periods
+* exercise references
+* progression
+* duration
+* recovery
+* supplemental work
+* instructions
 
-Based on the Phase 1 handoff we just established, I think Phase 2 should
-represent a meaningful step forward without jumping from beginner foundation
-straight into advanced training.
+### 2.2E — Phase 2 Workout Verification
 
-##### 2.1B — Phase 2 Training Objectives
+Verify the complete Phase 2 dataset against the design specification.
 
-**The central purpose**
+At the end of 2.2:
 
-I propose:
+> **Phase 2 workouts should be real, executable training sessions—not merely
+> data entries.**
 
-> **Phase 2 develops the foundational trainee into a more capable, resilient,
-> and work-capable trainee by increasing strength-endurance, conditioning
-> capacity, movement complexity, and tolerance for sustained training while
-> maintaining sound movement quality.**
+---
 
-That gives Phase 2 a clear identity:
+# 2.3 — Phase 2 Exercise Requirements
 
-```
-PHASE 1                         PHASE 2
-────────                        ────────
-Learn movements        →        Develop capacity
-Build foundation       →        Increase workload
-Basic endurance        →        Greater endurance
-Simple patterns        →        More complex patterns
-Training exposure      →        Training tolerance
-Basic conditioning     →        Greater work capacity
+I would make this one particularly important because of the diagram decision we
+just deferred.
+
+### 2.3A — Exercise Gap Analysis
+
+Compare every Phase 2 prescription against the existing encyclopedia.
+
+Classify each movement:
+
+```text
+Existing exercise — sufficient
+Existing exercise — needs revision
+Existing exercise — needs additional instruction
+New exercise required
 ```
 
-**Objective 1 — Increase Strength-Endurance**
+### 2.3B — Existing Exercise Reassessment
 
-Phase 1 introduces basic muscular endurance.
+Determine whether Phase 2 changes what existing exercises need to explain.
 
-Phase 2 should make the trainee capable of doing **more quality work** before
-fatigue compromises technique.
+For example, an exercise that was adequate for beginner-level execution may
+need:
 
-This includes progression in:
+* additional progression information
+* harder variations
+* technique distinctions
+* new coaching cues
+* different common mistakes
 
-- upper-body pushing
-- lower-body endurance
-- hip/glute endurance
-- trunk endurance
-- repeated sets
-- sustained muscular work
+But we shouldn't rewrite exercises merely because Phase 2 exists.
 
-The emphasis is **strength-endurance**, rather than maximal strength.
+### 2.3C — New Exercise Specification
 
-**Desired outcome**
+For each genuinely new exercise, define:
 
-A Phase 2 trainee should be able to tolerate substantially more productive
-bodyweight work than the Phase 1 trainee without simply turning every session
-into a maximum-effort test.
+* name
+* purpose
+* difficulty
+* equipment
+* setup
+* execution
+* mistakes
+* coaching points
+* regressions
+* progressions
+* relationship to Phase 2
 
-**Objective 2 — Increase Work Capacity**
+### 2.3D — Exercise Illustration Specification
 
-This should become one of the defining characteristics of Phase 2.
+**This is where I'd deliberately pick up the diagram work we deferred from
+1.27.**
 
-The trainee should progressively become capable of:
+Rather than optimizing the current diagrams, determine what an effective web
+exercise illustration should communicate.
 
-> **Doing more work within the same general training window.**
+For example:
 
-That can eventually be accomplished through several mechanisms:
-
-- additional repetitions
-- additional sets
-- longer work intervals
-- shorter appropriate rests
-- more demanding exercise combinations
-- greater total training density
-
-We don't decide the exact mechanism yet. That's 2.1D.
-
-**Desired outcome**
-
-The trainee becomes more comfortable working continuously and recovering between efforts.
-
-**Objective 3 — Develop Conditioning**
-
-Phase 1 introduces conditioning.
-
-Phase 2 should **develop it deliberately**.
-
-The goal isn't necessarily to turn this into a running or endurance-athlete
-program. Rather, the trainee should demonstrate improved ability to:
-
-- sustain moderate-to-hard activity
-- transition between movements
-- recover between efforts
-- maintain technique while fatigued
-- complete conditioning blocks without excessive degradation
-
-**Desired outcome**
-
-The trainee can sustain a meaningful conditioning workload while remaining
-technically competent.
-
-**Objective 4 — Expand Movement Capability**
-
-Phase 1 deliberately uses a small exercise vocabulary.
-
-Phase 2 can begin expanding that vocabulary where doing so serves a training
-purpose.
-
-This might mean introducing:
-
-- more demanding variations
-- additional unilateral work
-- more dynamic movements
-- more complex combinations
-- new movement patterns
-
-But **exercise novelty should not itself be an objective**.
-
-The rule should be:
-
-> Introduce a new movement because it develops a capability Phase 1 could not
-> adequately develop—not simply because the encyclopedia needs more exercises.
-
-That will be particularly important when we reach **2.3 Exercise Requirements**.
-
-**Objective 5 — Improve Trunk Strength and Control**
-
-Phase 1 establishes basic trunk endurance and stability.
-
-Phase 2 should progress toward being able to maintain trunk control through:
-
-- longer efforts
-- more demanding positions
-- movement under fatigue
-- unilateral loading patterns
-- more dynamic exercises
-
-Again, the objective is not "more ab exercises."
-
-It is:
-
-> **Better control of the trunk while the rest of the body is working.**
-
-**Objective 6 — Increase Training Tolerance**
-
-This is distinct from strength and conditioning.
-
-A trainee needs to become capable of handling **repeated training exposure**.
-
-Phase 2 should progressively develop the ability to:
-
-- train hard enough to produce adaptation
-- recover adequately
-- return for the next session
-- handle increasing weekly workload
-- distinguish productive fatigue from technique failure
-
-This is where our recovery structure remains important.
-
-**Phase 2 should not simply become Phase 1 with everything doubled.**
-
-**Objective 7 — Preserve Movement Quality Under Fatigue**
-
-This deserves to be an explicit objective rather than an implied coaching
-principle.
-
-As workload increases, the program should teach:
-
-> **More work without abandoning technique.**
-
-That means prescriptions should eventually distinguish between:
-
-```
-MORE WORK
-   ≠
-MORE REPS AT ANY COST
+```text
+Exercise
+   │
+   ├── Starting position
+   ├── Movement
+   ├── Key body alignment
+   ├── Direction of movement
+   └── Critical coaching cue
 ```
 
-The existing "maximum clean repetitions" concept is particularly useful here.
+The exact specification should come from the exercises themselves.
 
-Phase 2 can progressively challenge capacity while retaining a quality standard.
+### 2.3E — Exercise Illustration Redesign
 
-**The Phase 2 capability model**
+Redesign the illustration system based on 2.3D.
 
-Putting those together:
+Then establish:
 
-```
-                    PHASE 2
-                       │
-        ┌──────────────┼──────────────┐
-        │              │              │
-     Strength-      Work          Conditioning
-     Endurance      Capacity
-        │              │              │
-        └──────────────┼──────────────┘
-                       │
-              Movement Capability
-                       │
-              Trunk Control
-                       │
-              Training Tolerance
-                       │
-                       ▼
-          QUALITY WORK UNDER FATIGUE
-```
+* web-native dimensions
+* appropriate formats
+* compression
+* responsive behavior
+* print behavior
+* accessibility/alt text
 
-That's a much stronger identity than simply saying:
+This is the appropriate point to address the current oversized PDF-derived
+images.
 
-> "Phase 2 is harder."
+### 2.3F — Exercise Encyclopedia Integration
 
-**What Phase 2 is NOT**
+Add/update the encyclopedia and verify that every Phase 2 exercise has the
+appropriate supporting material.
 
-I think this is equally important.
+At the end of 2.3:
 
-Phase 2 should **not** automatically become:
+> **Every Phase 2 movement should have an appropriate instructional home.**
 
-- maximal strength training
-- advanced calisthenics
-- high-volume endurance training
-- an equipment-dependent program
-- an athletic specialization program
-- a collection of increasingly complicated exercises
-- constant maximum-effort testing
+---
 
-Those may eventually belong in later phases.
+# 2.4 — Phase 2 Assessments
 
-The progression we're establishing is:
+### 2.4A — Assessment Objectives
 
-```
-Phase 1
-FOUNDATION
-    ↓
-Phase 2
-DEVELOPMENT
-    ↓
-Phase 3+
-OPERATIONAL READINESS
-```
+Define what Phase 2 is actually measuring.
 
-So Phase 2 should be a **developmental bridge**, not the final form of the program.
+The assessment should answer:
 
-**Proposed Phase 2 objective statement**
+> "Did this phase accomplish what we intended it to accomplish?"
 
-I think this is strong enough to become the authoritative 2.1B statement:
+rather than simply being a harder version of the Phase 1 assessment.
 
-> **Phase 2 develops the foundational trainee's strength-endurance, work
-> capacity, conditioning, movement capability, trunk control, and tolerance for
-> sustained training. Workload and movement demands increase progressively while
-> maintaining movement quality, appropriate recovery, and sustainable training
-> practices.**
-
-And the corresponding success condition:
-
-> **By the end of Phase 2, the trainee should demonstrate greater capacity to
-> perform quality work, sustain conditioning efforts, tolerate progressive
-> training workloads, and maintain movement control under fatigue than was
-> expected at the completion of Phase 1.**
-
-**2.1B status**
-
-I would consider **2.1B complete** with those objectives.
-
-That gives us a clean handoff to **2.1C — Phase 2 Weekly Structure**, where we
-can finally decide **how many weeks, how many training days, recovery placement,
-session duration, and the overall weekly rhythm** should be used to accomplish
-these objectives.
-
-### 2.1C — Phase 2 Weekly Structure
+### 2.4B — Assessment Design
 
 Define:
 
-- number of weeks
-- training days
-- recovery days
-- session duration
-- weekly rhythm
-- supplemental training
-- progression between weeks
+* movements
+* repetitions/durations
+* ordering
+* rest
+* scoring
+* technique standards
+* completion criteria
 
-#### Results
+### 2.4C — Assessment Data Model Review
 
-**1. Phase length**
+Compare the new assessment against the existing assessment infrastructure.
 
-I recommend 4 weeks, matching Phase 1.
+Again:
 
-That gives us:
+> Extend only where the Phase 2 requirements demand it.
 
-- continuity for the trainee
-- a familiar planning horizon
-- enough time for progressive overload
-- a clear assessment point
-- simple comparison between Phase 1 and Phase 2
+### 2.4D — Assessment Implementation
 
-```
-Week 1 → Establish
-Week 2 → Develop
-Week 3 → Challenge
-Week 4 → Consolidate + Assess
-```
+Add the Phase 2 assessment definition and execution workflow.
 
-I would **not** make Phase 2 longer simply because it is Phase 2. If four weeks
-is enough to produce the intended development, keeping the phase compact is
-preferable.
+### 2.4E — Assessment Results
 
-**2. Weekly training frequency**
+Ensure Phase 2 results can be:
 
-I recommend retaining the Phase 1 rhythm:
+* recorded
+* viewed
+* compared
+* retained in history
 
-**5 primary training days + 2 recovery/rest days.**
+### 2.4F — Assessment Verification
 
-That gives us:
+Verify that the assessment actually measures the objectives established in 2.1.
 
-```
-MONDAY       Training
-TUESDAY      Training
-WEDNESDAY    Recovery
-THURSDAY     Training
-FRIDAY       Training
-SATURDAY     Recovery / Optional
-SUNDAY       Rest
+---
+
+# 2.5 — Phase 2 Dashboard Integration
+
+This is where the application finally becomes genuinely multi-phase.
+
+### 2.5A — Phase-Aware Training Catalog
+
+Move from the implicit assumption:
+
+```text
+Phase 1 → workouts
 ```
 
-This is an important continuity point.
+to:
 
-We're increasing **training demand**, not necessarily increasing the number of
-days the trainee must train.
-
-**3. Session duration**
-
-I recommend keeping the primary sessions at approximately 30 minutes.
-
-That maintains the program's fundamental constraint:
-
-> The trainee should be able to complete meaningful training without requiring a
-> large block of time.
-
-Phase 2's progression therefore needs to come from the **content and workload
-within the session**, rather than simply making every workout longer.
-
-That gives us a useful design constraint:
-
-```
+```text
 Phase 1
-30 minutes
+Phase 2
+...
+```
+
+with the catalog remaining data-driven.
+
+### 2.5B — Phase Navigation
+
+Determine how users move between:
+
+* Phase 1
+* Phase 2
+* future phases
+
+without making the interface unnecessarily complicated.
+
+### 2.5C — Phase-Aware Workout History
+
+Ensure history can distinguish:
+
+```text
+Phase 1 / Week 3 / Day 2
+Phase 2 / Week 1 / Day 2
+```
+
+rather than presenting them as an undifferentiated list.
+
+### 2.5D — Phase-Aware Progress
+
+Determine which metrics should be:
+
+* phase-specific
+* cumulative
+* directly comparable
+
+### 2.5E — Phase 2 Dashboard UX
+
+Build the actual Phase 2 dashboard experience.
+
+### 2.5F — Cross-Phase Verification
+
+Verify that adding Phase 2 didn't break:
+
+* Phase 1
+* history
+* progress
+* completion
+* assessments
+* navigation
+
+This should be an explicit regression gate.
+
+---
+
+# 2.6 — Phase 2 Progression
+
+This is slightly different from the training progression in 2.1.
+
+2.1 defines **how Phase 2 itself progresses**.
+
+2.6 defines **how the application understands progression between phases**.
+
+### 2.6A — Phase Completion Definition
+
+Define what constitutes:
+
+> Phase 1 Complete
+
+and:
+
+> Phase 2 Complete
+
+### 2.6B — Readiness Model
+
+Define what makes someone ready to move from Phase 1 → Phase 2.
+
+This is where the current readiness infrastructure should finally acquire a real
+programmatic meaning rather than us inventing thresholds prematurely.
+
+### 2.6C — Phase Transition UX
+
+Determine how the user sees:
+
+```text
+Phase 1
+    ↓
+Completed
+    ↓
+Ready for Phase 2
     ↓
 Phase 2
-30 minutes
-    ↓
-Greater productive work
 ```
 
-This also prevents Phase 2 from quietly becoming incompatible with the lifestyle
-assumptions established in Phase 1.
+### 2.6D — Progression Logic
 
-**4. Weekly rhythm**
+Implement the actual transition logic.
 
-I'd retain the broad weekly rhythm but evolve the training emphasis.
+### 2.6E — Cross-Phase Progression Testing
 
-**Monday — Strength-Endurance / Full Body**
+Test:
 
-Primary emphasis:
+* incomplete Phase 1
+* completed Phase 1
+* assessment completed
+* assessment incomplete
+* Phase 2 unlocked
+* Phase 2 in progress
+* Phase 2 completed
 
-- whole-body strength-endurance
-- foundational movement patterns
-- progressive workload
+### 2.6F — Progression UX Audit
 
-This becomes the primary "development" session of the week.
+Make sure the transition feels like progression through a **training program**,
+rather than navigation through a website.
 
-**Tuesday — Lower Body + Core**
+---
 
-Primary emphasis:
+# 2.7 — Phase 2 Integration & Release
 
-- lower-body strength-endurance
-- unilateral work
-- trunk control
-- controlled fatigue
+I would add one final major milestone that isn't in your initial six.
 
-This builds directly on the Phase 1 Tuesday structure.
+Not another infrastructure milestone—a **Phase 2 integration/release
+milestone**.
 
-**Wednesday — Recovery / Movement**
+### 2.7A — Full Phase 2 Content Audit
 
-Primary emphasis:
+Review:
 
-- recovery
-- mobility
-- light movement
-- restoration
+* workouts
+* exercises
+* illustrations
+* assessments
+* coaching
+* prescriptions
+* progression
 
-This should remain genuinely easier.
+### 2.7B — Phase 1 Regression Audit
 
-We should not turn recovery day into a disguised sixth workout.
+Explicitly verify that Phase 1 still works exactly as it did at v1.0.
 
-**Thursday — Upper Body + Core**
+### 2.7C — Cross-Phase Consistency Audit
 
-Primary emphasis:
+Look for contradictions between:
 
-- pushing strength-endurance
-- upper-body capacity
-- trunk control
-- progressive variations
+* Phase 1
+* Phase 2
+* exercise encyclopedia
+* assessments
+* progression rules
+* terminology
 
-This is where the Phase 1 push-up foundation can become substantially more
-productive.
+### 2.7D — Print/Web Audit
 
-**Friday — Conditioning / Full Body**
+Verify both:
 
-Primary emphasis:
+* web presentation
+* printable manual
 
-- conditioning
-- work capacity
-- movement transitions
-- sustained effort
-- maintaining technique under fatigue
+This is particularly important after the illustration redesign.
 
-Friday becomes the primary expression of the Phase 2 work-capacity objective.
+### 2.7E — Production Verification
 
-**Saturday — Recovery / Optional Activity**
+Run:
 
-Remain flexible:
-
-- walking
-- light movement
-- recovery work
-- optional supplemental session where appropriate
-
-This should remain optional rather than becoming required training volume.
-
-**Sunday — Rest**
-
-Complete rest remains the default.
-
-**5. Weekly progression**
-
-Rather than making each week simply "harder," I'd give each week a purpose.
-
-**Week 1 — Establish**
-
-Introduce the Phase 2 workload.
-
-The trainee learns:
-
-- new movements where necessary
-- new training formats
-- new workload expectations
-- how Phase 2 differs from Phase 1
-
-We should deliberately leave room for adaptation.
-
-**Week 2 — Build**
-
-Increase productive training volume.
-
-Potential mechanisms include:
-
-- additional repetitions
-- additional sets
-- increased work duration
-- modestly reduced rest
-- slightly more demanding movement variations
-
-The exact mechanism belongs in 2.1D.
-
-**Week 3 — Challenge**
-
-This becomes the highest developmental workload week.
-
-The trainee should experience a meaningful increase in demand while still operating within the program's technique and recovery standards.
-
-Importantly:
-
-> **Challenge does not mean maximum effort on every workout.**
-
-**Week 4 — Consolidate + Assess**
-
-Week 4 should not simply be "Week 3 but harder."
-
-I'd structure it around:
-
-```
-Early Week
-↓
-Consolidate the developed capacity
-↓
-Reduce unnecessary fatigue
-↓
-Assessment
-↓
-Phase 2 outcome
+```bash
+pnpm check
+pnpm build
 ```
 
-This gives us room to make the assessment meaningful rather than testing a
-trainee who is carrying maximum accumulated fatigue from the preceding workouts.
+plus the appropriate route/data/storage checks.
 
-**6. Recovery architecture**
+### 2.7F — Phase 2 Release
 
-Recovery becomes more important as training demand increases.
+Create the Phase 2 release baseline/tag.
 
-The weekly structure therefore deliberately contains:
+---
 
-```
-Mon  TRAIN
-Tue  TRAIN
-Wed  RECOVER
-Thu  TRAIN
-Fri  TRAIN
-Sat  RECOVER / OPTIONAL
-Sun  REST
-```
+# The resulting roadmap
 
-This produces two consecutive training blocks separated by recovery.
+I'd therefore make the official Phase 2 structure:
 
-I think this is a good Phase 2 progression from Phase 1 because we're **not
-solving increased workload by eliminating recovery**.
-
-**7. Supplemental training**
-
-I'd retain the Phase 1 concept of optional short supplemental sessions, but make
-an important distinction:
-
-> Supplemental work should support Phase 2 objectives without becoming hidden
-> mandatory training volume.
-
-The default remains:
-
-**optional ~10-minute weekday sessions.**
-
-We can decide in 2.2 whether specific supplemental sessions are appropriate for
-particular days.
-
-**8. Phase 2 weekly structure**
-
-So the proposed authoritative structure is:
-
-| Day | Primary focus | Status |
-| --- | ------------- | ------ |
-| Monday | Full Body / Strength-Endurance | Training |
-| Tuesday | Lower Body + Core | Training |
-| Wednesday | Recovery / Movement | Recovery |
-| Thursday | Upper Body + Core | Training |
-| Friday | Full Body Conditioning / Work Capacity | Training |
-| Saturday | Recovery / Optional Activity | Recovery |
-| Sunday | Rest | Rest |
-
-And:
-
-| Week | Purpose |
-| ---- | ------- |
-| Week 1 | Establish Phase 2 workload |
-| Week 2 | Build capacity |
-| Week 3 | Highest developmental challenge |
-| Week 4 | Consolidate + assess |
-
-**One deliberate difference from Phase 1**
-
-I would make the **training emphasis**, rather than the calendar, the primary
-progression.
-
-Phase 1 essentially says:
-
-> Learn the foundation and establish training capacity.
-
-Phase 2 says:
-
-> Use that foundation to develop greater capacity.
-
-So:
-
-```
-                 PHASE 1
-                    │
-             Basic foundation
-                    │
-                    ▼
-          ┌──────────────────┐
-          │      PHASE 2     │
-          │                  │
-          │ Mon  Development │
-          │ Tue  Development │
-          │ Wed  Recovery    │
-          │ Thu  Development │
-          │ Fri  Conditioning│
-          │ Sat  Recovery    │
-          │ Sun  Rest        │
-          └────────┬─────────┘
-                   │
-                   ▼
-             Phase 2 Assessment
+```text
+2.0 — Phase 2: Development
+│
+├── 2.1 — Phase 2 Training Design
+│   ├── 2.1A Phase 1 Outcome Review
+│   ├── 2.1B Training Objectives
+│   ├── 2.1C Weekly Structure
+│   ├── 2.1D Progression Model
+│   ├── 2.1E Session Architecture
+│   └── 2.1F Content Specification
+│
+├── 2.2 — Phase 2 Workout Data
+│   ├── 2.2A Data Model Review
+│   ├── 2.2B Workout Catalog
+│   ├── 2.2C Workout Pages
+│   ├── 2.2D Content Audit
+│   └── 2.2E Verification
+│
+├── 2.3 — Phase 2 Exercise Requirements
+│   ├── 2.3A Exercise Gap Analysis
+│   ├── 2.3B Existing Exercise Reassessment
+│   ├── 2.3C New Exercise Specification
+│   ├── 2.3D Illustration Specification
+│   ├── 2.3E Illustration Redesign
+│   └── 2.3F Encyclopedia Integration
+│
+├── 2.4 — Phase 2 Assessments
+│   ├── 2.4A Assessment Objectives
+│   ├── 2.4B Assessment Design
+│   ├── 2.4C Data Model Review
+│   ├── 2.4D Implementation
+│   ├── 2.4E Results
+│   └── 2.4F Verification
+│
+├── 2.5 — Phase 2 Dashboard Integration
+│   ├── 2.5A Phase-Aware Catalog
+│   ├── 2.5B Phase Navigation
+│   ├── 2.5C Phase-Aware History
+│   ├── 2.5D Phase-Aware Progress
+│   ├── 2.5E Dashboard UX
+│   └── 2.5F Regression Verification
+│
+├── 2.6 — Phase 2 Progression
+│   ├── 2.6A Phase Completion
+│   ├── 2.6B Readiness Model
+│   ├── 2.6C Transition UX
+│   ├── 2.6D Progression Logic
+│   ├── 2.6E Testing
+│   └── 2.6F UX Audit
+│
+└── 2.7 — Phase 2 Integration & Release
+    ├── 2.7A Content Audit
+    ├── 2.7B Phase 1 Regression
+    ├── 2.7C Cross-Phase Consistency
+    ├── 2.7D Print/Web Audit
+    ├── 2.7E Production Verification
+    └── 2.7F Phase 2 Release
 ```
 
-**2.1C conclusion**
+### One important difference from 1.x
 
-I'd mark **2.1C complete** with:
+I would **not** make every `2.x` milestone automatically generate another batch
+of infrastructure milestones.
 
-> **Phase 2 will consist of four weeks of five approximately 30-minute primary
-> training sessions per week, with Wednesday and Saturday serving as
-> recovery/light-activity days and Sunday as rest. Monday emphasizes full-body
-> strength-endurance, Tuesday lower body and core, Thursday upper body and core,
-> and Friday conditioning/work capacity. The four weeks progress from
-> establishment through development and challenge, followed by consolidation and
-> assessment. Optional short supplemental sessions remain available without
-> becoming mandatory training volume.**
+For example, if 2.2A discovers that the existing `Workout` interface handles
+Phase 2 perfectly, **2.2A ends there**. We don't create a new abstraction just
+because we're entering a new phase.
 
-The next step, **2.1D — Phase 2 Progression Model**, is where we need to get
-much more precise about **how workload actually increases from Week 1 → Week
-4**. That is probably the most important design decision before we start
-creating the individual workouts.
+Likewise, if 2.5 requires one small catalog change, we make that change as part
+of 2.5. We don't turn it into "2.5.1 Architecture Refactor."
 
-### 2.1D — Phase 2 Progression Model
+That gives us a much healthier development rhythm:
 
-Define exactly how the program progresses.
+**Program design → content → implementation → verification**
 
-For example:
+rather than:
 
-```
-Phase 1 capability
-       ↓
-Phase 2 entry requirement
-       ↓
-Week 1
-       ↓
-Week 2
-       ↓
-Week 3
-       ↓
-...
-       ↓
-Phase 2 assessment
+**infrastructure → infrastructure → infrastructure → eventually put content into
+it.**
+
+And I think your Volume structure fits this very well:
+
+```text
+VOLUME I — FOUNDATIONS
+└── Phase 1
+    └── v1.0.0  ← established baseline
+
+VOLUME II — DEVELOPMENT
+└── Phase 2
+    └── v2.0.0  ← future release
+
+VOLUME III — OPERATIONAL READINESS
+└── Phase 3+
 ```
 
-This is also where we decide whether progression is based on:
+**I would make 2.1 our immediate next milestone.** Before writing any Phase 2
+code, we should define what Phase 2 is actually supposed to accomplish.
 
-- repetitions
-- duration
-- sets
-- rest
-- exercise difficulty
-- density
-- combinations
-- or some combination of those.
-
-#### Results
-
-**1. The progression hierarchy**
-
-I recommend using this hierarchy when deciding how to make a workout harder:
-
-```
-1. Improve movement quality
-          ↓
-2. Increase productive volume
-          ↓
-3. Increase work duration / density
-          ↓
-4. Reduce unnecessary rest
-          ↓
-5. Increase movement difficulty
-```
-
-The ordering matters.
-
-We shouldn't immediately give someone a harder exercise when they haven't
-demonstrated competence with the current one.
-
-Likewise, we shouldn't reduce rest simply to make a workout look harder if the
-resulting fatigue destroys technique.
-
-**2. Progression should be multidimensional**
-
-Phase 2 should be capable of progressing along several dimensions:
-
-| Dimension | Example |
-| --------- | ------- |
-| Volume | More quality repetitions/sets |
-| Duration | Longer work intervals/holds |
-| Density | More work in the same time |
-| Rest | Appropriate reduction in recovery |
-| Difficulty | More demanding movement variation |
-| Complexity | More demanding movement combinations |
-| Control | Better execution under fatigue |
-
-But these are **tools**, not seven independent requirements.
-
-A particular exercise may progress primarily through repetitions, while another
-is better progressed through duration or difficulty.
-
-**3. Week-to-week model**
-
-With our four-week structure, I'd use:
-
-**Week 1 — Establish**
-
-Purpose:
-
-> **Learn the Phase 2 workload.**
-
-Characteristics:
-
-- introduce new exercises/formats
-- establish manageable working volumes
-- leave recovery margin
-- reinforce technique
-- avoid unnecessary testing
-
-The trainee should finish Week 1 thinking:
-
-> "This is harder than Phase 1, but I can handle it."
-
-**Week 2 — Build**
-
-Purpose:
-
-> **Increase productive workload.**
-
-Prefer:
-
-- additional quality repetitions
-- additional sets
-- longer holds
-- additional work intervals
-- modest increases in total work
-
-Where appropriate, keep the exercise itself unchanged so the trainee adapts to increased workload.
-
-**Week 3 — Challenge**
-
-Purpose:
-
-> **Expose the trainee to the highest developmental demand.**
-
-This is where we can combine progression mechanisms.
-
-For example:
-
-```
-Week 1
-3 × 8
-
-Week 2
-3 × 10
-
-Week 3
-4 × 10
-```
-
-Or:
-
-```
-Week 1
-30 sec work / 30 sec rest
-
-Week 2
-35 sec work / 25 sec rest
-
-Week 3
-40 sec work / 20 sec rest
-```
-
-Those are examples of the model, not prescriptions yet.
-
-The important rule is that Week 3 should represent **meaningful developmental
-stress**, not arbitrary punishment.
-
-**Week 4 — Consolidate + Assess**
-
-This is where I would deliberately avoid a blanket "increase everything again."
-
-Instead:
-
-```
-Week 3
-Highest developmental workload
-        ↓
-Week 4
-Consolidate
-        ↓
-Reduce unnecessary fatigue
-        ↓
-Assessment
-```
-
-Some sessions can retain meaningful workload, but the overall week should
-position the trainee to perform the assessment effectively.
-
-**4. Progressive overload without automatic failure**
-
-One of the most important Phase 1 principles we should carry forward is the
-distinction between **maximum clean performance** and simply doing as many
-repetitions as physically possible.
-
-Phase 2 should continue to use quality-based limits.
-
-Conceptually:
-
-```
-                     FATIGUE
-                        ↑
-                        │
-       productive      │
-         training      │
-            ┌───────────┤
-            │           │
-            │           │
-────────────┼───────────┼──────────→ Work
-            │           │
-       quality          │
-       threshold        │
-                        │
-                 technique failure
-```
-
-The objective is to move the trainee's capacity upward—not to repeatedly cross
-the technique-failure threshold.
-
-**5. Progression by exercise type**
-
-Different exercises should progress differently.
-
-**Repetition-based movements**
-
-Examples:
-
-- push-ups
-- squats
-- lunges
-
-Possible progression:
-
-```
-repetitions
-    ↓
-sets
-    ↓
-density
-    ↓
-movement difficulty
-```
-
-**Timed movements**
-
-Examples:
-
-- plank
-- side plank
-
-Possible progression:
-
-```
-hold duration
-    ↓
-sets
-    ↓
-position difficulty
-```
-
-We shouldn't assume that adding duration forever is the best progression.
-
-**Conditioning movements**
-
-Examples:
-
-- mountain climbers
-- conditioning circuits
-
-Possible progression:
-
-```
-work duration
-    ↓
-total work
-    ↓
-density
-    ↓
-movement complexity
-```
-
-**Complex movements**
-
-For a more demanding Phase 2 movement, progression may instead be:
-
-```
-technique
-    ↓
-controlled volume
-    ↓
-reduced assistance
-    ↓
-greater difficulty
-```
-
-This becomes particularly relevant when we get to the Phase 2 exercise gap
-analysis.
-
-**6. The "one major progression" rule**
-
-I recommend an explicit design rule:
-
-> **A workout should not simultaneously maximize every progression variable.**
-
-For example, avoid designing:
-
-```
-more reps
-+ more sets
-+ less rest
-+ harder exercises
-+ longer session
-```
-
-all at once.
-
-That makes it impossible to determine what caused the increased demand and makes recovery unnecessarily difficult.
-
-Instead:
-
-```
-Primary progression
-       +
-supporting progression
-       +
-stable elements
-```
-
-For example:
-
-```
-More repetitions
-+
-same rest
-+
-same movement
-```
-
-or:
-
-```
-Same repetitions
-+
-shorter rest
-+
-same movement
-```
-
-or:
-
-```
-Same workload
-+
-harder movement variation
-+
-adequate rest
-```
-
-This should make the program's progression much more intentional.
-
-**7. Recovery is part of progression**
-
-This deserves to be explicit.
-
-Increasing workload isn't successful if the trainee cannot recover from it.
-
-Therefore:
-
-> **Recovery capacity is a constraint on progression, not an obstacle to progression.**
-
-If a proposed increase produces:
-
-- persistent excessive fatigue
-- deteriorating technique
-- inability to complete subsequent sessions
-- excessive soreness
-- declining performance
-
-then the progression is too aggressive.
-
-That means the program can use:
-
-```
-hold
-```
-
-or even:
-
-```
-reduce
-```
-
-as legitimate progression decisions.
-
-A good training program doesn't require every week to be harder than the
-previous week in every metric.
-
-**8. Phase 2 progression model**
-
-Putting this together:
-
-```
-                 WEEK 1
-                Establish
-                    │
-                    ▼
-                 WEEK 2
-                  Build
-                    │
-                    ▼
-                 WEEK 3
-                 Challenge
-                    │
-                    ▼
-                 WEEK 4
-          Consolidate + Assess
-```
-
-With workload governed by:
-
-```
-             Movement Quality
-                    │
-                    ▼
-          ┌──────────────────┐
-          │ Productive Volume│
-          └────────┬─────────┘
-                   │
-          ┌────────▼─────────┐
-          │ Duration /       │
-          │ Density          │
-          └────────┬─────────┘
-                   │
-          ┌────────▼─────────┐
-          │ Appropriate Rest │
-          └────────┬─────────┘
-                   │
-          ┌────────▼─────────┐
-          │ Exercise         │
-          │ Difficulty       │
-          └──────────────────┘
-```
-
-**9. The Phase 2 progression rules**
-
-I'd make these our authoritative rules for 2.1D:
-
-1. *Progress training demand progressively rather than abruptly.*
-2. *Movement quality takes priority over additional workload.*
-3. *Use the progression mechanism appropriate to the exercise.*
-4. *Do not automatically increase every progression variable simultaneously.*
-5. *Week 1 establishes the workload.*
-6. *Week 2 builds productive capacity.*
-7. *Week 3 provides the greatest developmental challenge.*
-8. *Week 4 consolidates development and prepares for assessment.*
-9. *Maximum-effort work is purposeful, not routine.*
-10. *Recovery capacity constrains progression.*
-11. *A workload can be maintained when further progression would compromise quality or recovery.*
-12. *Phase 2 should produce greater capacity, not merely greater fatigue.*
-
-That last rule is probably the most important:
-
-> **The purpose of progression is to make the trainee more capable, not simply
-> to make the workouts harder.**
-
-**2.1D status**
-
-I would consider 2.1D complete with this progression model.
-
-We now have:
-
-```
-2.1A  What Phase 1 established
-      ↓
-2.1B  What Phase 2 should develop
-      ↓
-2.1C  How Phase 2 is structured
-      ↓
-2.1D  How Phase 2 progresses
-      ↓
-2.1E  What a Phase 2 session should look like
-```
-
-Next is **2.1E — Phase 2 Session Architecture**. There we'll decide whether the Phase 1 workout-page structure remains appropriate, what should change for Phase 2, and what the standard Phase 2 session should contain before we start writing actual workout data.
-
-### 2.1E — Phase 2 Session Architecture
-
-Define what a Phase 2 workout actually contains.
-
-For example:
-
-```
-Mission Brief
-Warm-Up
-Main Training
-Conditioning / Finisher
-Recovery
-Supplemental Training
-Coach Tips
-After Action
-```
-
-We shouldn't assume that Phase 1's exact structure is automatically correct for
-Phase 2.
-
-#### Results
-
-2.1E — Phase 2 Session Architecture is where we turn the training objectives and progression model into a consistent structure for an individual workout.
-
-The key question is: What should every Phase 2 session look like, and what is allowed to vary?
-
-**2.1E — Phase 2 Session Architecture**
-
-**1. Preserve the Phase 1 session shell**
-
-I recommend **not creating a new page architecture for Phase 2**.
-
-The existing structure already maps well to the program:
-
-1. **Workout Header**
-1. **Mission Brief**
-1. **Warm-Up**
-1. **Main Training**
-1. **Recovery**
-1. **Supplemental Training — optional**
-1. **Coach Tips**
-1. **After Action / Mission Completion**
-
-Phase 2 should make the training inside that shell more sophisticated rather than making the interface more complicated.
-
-That gives us continuity between Volume I and Volume II.
-
-**2. Phase 2 session time architecture**
-
-The primary session remains approximately **30 minutes**.
-
-A useful planning budget is:
-
-| Section | Target |
-| ------- | ------ |
-| Warm-up | ~5 min |
-| Main training | ~18–20 min |
-| Recovery | ~5 min |
-| Transitions / setup | ~1–2 min |
-| ----- | ------- |
-| **Total** | **~30 min** |
-
-These are **planning targets, not prescriptions**. A particular workout can
-shift the allocation when its training purpose requires it.
-
-For example, a conditioning session may need more active work and less recovery,
-while a movement/recovery session may deliberately spend more time on controlled
-movement.
-
-The important constraint is that Phase 2 does not quietly turn the 30-minute
-program into 40–45 minute workouts.
-
-**3. Mission Brief**
-
-Every primary workout should establish three things:
-
-**Training purpose**
-
-Why this session exists.
-
-**Primary adaptation**
-
-What the trainee is supposed to develop.
-
-**Execution emphasis**
-
-What matters most during today's work.
-
-For example, a workout might emphasize:
-
-> **Purpose**: Develop full-body strength-endurance.
-> **Primary adaptation**: Repeated submaximal muscular work.
-> **Execution emphasis**: Maintain controlled movement as fatigue increases.
-
-This gives the trainee a reason for the work instead of presenting a list of
-exercises.
-
-**4. Warm-Up**
-
-The warm-up remains a **preparation phase**, not additional conditioning.
-
-It should prepare the movements and systems required by the day's training.
-
-Phase 2 warm-ups may become more specific than Phase 1 by incorporating:
-
-- movement-specific preparation
-- progressively larger ranges of motion
-- controlled rehearsal of the day's movements
-- light versions of the primary movements
-- gradual elevation of effort
-
-The warm-up should **not become a hidden workout**.
-
-Its job is to prepare the trainee to perform the main session well.
-
-**5. Main Training**
-
-This is where most of the Phase 2 progression occurs.
-
-The existing `WorkoutBlock` architecture should remain the fundamental building
-block.
-
-A workout can contain one or more blocks, with each block having a clear
-purpose.
-
-**Recommended block roles**
-
-*Primary block*
-
-- Main developmental work
-- Receives the primary progression emphasis
-
-*Secondary block*
-
-- Supporting movement or muscle group
-- Provides additional productive work
-
-*Conditioning block*
-
-- Sustained or interval-based work
-- Used when conditioning/work capacity is the session's objective
-
-*Finisher*
-
-- Optional short concluding effort
-- Should have a specific purpose
-- Should not exist merely to make the workout harder
-
-Not every workout needs every block.
-
-**6. Prescription architecture**
-
-Phase 2 should continue using the existing prescription concepts:
-
-- **Fixed** — specified repetitions/sets
-- **Maximum** — controlled maximum effort
-- **Timed** — specified duration
-- **Optional** — supplemental/nonessential work
-
-But Phase 2 needs a stronger distinction between **quantity** and **effort**.
-
-For example:
-
-> 3 × 8 push-ups
-
-defines quantity.
-
-Whereas:
-
-> 3 × 8 push-ups, stop if movement quality breaks down
-
-defines an execution constraint.
-
-That distinction becomes increasingly important as fatigue and workload increase.
-
-**Phase 2 rule**
-
-**The prescription defines the work; movement quality defines the limit.**
-
-A trainee should not be encouraged to complete prescribed repetitions by turning
-technically sound movement into degraded movement.
-
-**7. Rest and density**
-
-Rest becomes an intentional training variable in Phase 2.
-
-Rather than simply saying "rest as needed" everywhere, workouts can deliberately
-prescribe:
-
-- rest between sets
-- rest between exercises
-- work/rest intervals
-- circuit transitions
-- controlled recovery periods
-
-This gives us another way to increase demand without endlessly increasing
-repetitions.
-
-For example:
-
-**Week 1**
-
-> 3 rounds — 60 sec rest between rounds
-
-**Week 2**
-
-> 3 rounds — 45 sec rest between rounds
-
-**Week 3**
-
-> 4 rounds — 45 sec rest between rounds
-
-That is a meaningful progression without requiring a dramatic increase in
-exercise difficulty.
-
-**8. Movement quality remains an architectural constraint**
-
-Every Phase 2 session should implicitly follow:
-
-**Prepare → Perform → Fatigue → Maintain control → Recover**
-
-The session should not be designed around reaching failure.
-
-That means the architecture should support:
-
-- controlled repetitions
-- appropriate exercise selection
-- manageable transitions
-- deliberate rest
-- stopping or modifying work when technique deteriorates
-
-This directly implements the 2.1D progression rule that **capacity, rather than
-fatigue itself, is the goal**.
-
-**9. Recovery**
-
-Recovery remains part of the actual workout rather than an afterthought.
-
-The recovery section should provide:
-
-- gradual reduction in activity
-- simple mobility or controlled movement
-- breathing/recovery guidance
-- transition out of the training session
-
-Phase 2 recovery does not need to become more complicated simply because
-training becomes harder.
-
-In fact, protecting recovery becomes more important as workload increases.
-
-**10. Supplemental Training**
-
-The optional ~10-minute weekday supplemental session remains separate from the
-primary 30-minute session.
-
-Its architecture should remain deliberately simple.
-
-It should:
-
-- address a useful secondary capacity
-- remain optional
-- avoid compromising the next primary session
-- never be required to "complete" the day's training
-
-The supplemental session therefore **does not count toward the required five
-primary training days**.
-
-This preserves the distinction between the program's training requirement and
-additional work.
-
-**11. Recovery days**
-
-Wednesday and Saturday should use the same general page shell but **do not need
-to behave like normal training sessions**.
-
-Their purpose is:
-
-- movement
-- recovery
-- low-intensity activity
-- mobility
-- maintaining training rhythm without adding substantial fatigue
-
-Saturday may also contain optional walking or similar low-intensity activity.
-
-Sunday remains rest.
-
-This means "five training days" does not mean five hard days.
-
-**12. Assessment sessions**
-
-Week 4 assessment workouts need to fit the same overall architecture while having a different primary purpose.
-
-Normal session:
-
-> **Develop capacity.**
-
-Assessment session:
-
-> **Measure capacity.**
-
-Therefore the assessment should not be buried inside a normal high-fatigue workout.
-
-The session architecture should allow:
-
-**Warm-up → Assessment → Recovery → After Action**
-
-with only supporting work where appropriate.
-
-This will matter when we reach **2.4 Phase 2 Assessments**.
-
-**2.1E Architectural Rules**
-
-I would make these the formal rules coming out of 2.1E:
-
-1. **Phase 2 retains the Phase 1 workout-page structure.**
-2. Primary sessions remain approximately **30 minutes**.
-3. Warm-up prepares the trainee rather than adding substantial training fatigue.
-4. Main Training contains the majority of developmental work.
-5. Workout blocks remain the fundamental unit of prescribed training.
-6. Blocks may serve primary, secondary, conditioning, or finisher roles as appropriate.
-7. Prescriptions define quantity, duration, or effort; movement quality constrains execution.
-8. Rest and training density may be used deliberately as progression variables.
-9. A workout should not maximize every progression variable simultaneously.
-10. Recovery remains an explicit component of every primary session.
-11. Supplemental sessions remain optional and separate from required training volume.
-12. Recovery days intentionally carry lower training demand.
-13. Assessment sessions use the same overall shell but prioritize measurement rather than accumulated fatigue.
-14. **Training complexity should increase only when it serves the Phase 2 training objective**.
-15. The interface should remain familiar while the **training content**, not the page machinery, evolves.
-
-**The important architectural decision**
-
-I think this gives us a clean boundary:
-
-**2.1 = design the training.**
-**2.2 = encode that training into the workout data/pages.**
-
-So we should **not change Astro components yet** unless 2.2 reveals a genuine
-requirement that the existing architecture cannot express.
-
-That keeps Phase 2 focused on the actual training program rather than drifting back into infrastructure work.
-
-**2.1E is complete with this architecture.**
-
-Next is **2.1F — Phase 2 Content Specification**, where we define exactly what information each Phase 2 workout must contain before we start writing the 20 workouts.
-
-### 2.1F — Phase 2 Content Specification
-
-Before implementation, produce the authoritative Phase 2 workout/content
-specification.
-
-This becomes the source of truth for 2.2.
-
-#### Results
-
-**2.1F — Phase 2 Content Specification** is the final design step before we start actually building Phase 2 workouts.
-
-The goal here is to define the **minimum complete information each workout
-needs**, so that when we reach 2.2 we can write the workouts systematically
-rather than making content decisions one page at a time.
-
-**2.1F — Phase 2 Content Specification**
-
-*1. Every primary workout needs a defined identity*
-
-Each workout should specify:
-
-- **Phase**
-- *Week*
-- **Training day**
-- **Workout title**
-- **Training category**
-- **Approximate duration**
-- **Primary training objective**
-- **Mission/purpose**
-
-The category should communicate the dominant purpose of the session, not merely
-list the muscles involved.
-
-For Phase 2, the primary categories remain:
-
-- Full Body / Strength-Endurance
-- Lower Body + Core
-- Recovery / Movement
-- Upper Body + Core
-- Full Body Conditioning / Work Capacity
-
-**2. Mission Brief content**
-
-Every workout should answer three questions:
-
-*Why are we training today?*
-
-The mission should explain the session's purpose in practical terms.
-
-*What capacity are we developing?*
-
-The workout should have an identifiable primary adaptation.
-
-*What should the trainee prioritize?*
-
-This is the execution emphasis.
-
-That means the content should not simply be:
-
-> "Complete three rounds of the following exercises."
-
-It should establish the training intent before the trainee begins.
-
-**3. Warm-Up specification**
-
-Every primary session needs a warm-up appropriate to the day's work.
-
-The content specification should identify:
-
-- movement/activity
-- duration or repetitions where appropriate
-- progression from easy to training-ready
-- relationship to the main session
-
-Warm-ups should be **specific enough to execute without interpretation**, while
-avoiding unnecessary complexity.
-
-Recovery days may use a different preparation structure because the session
-itself is lower intensity.
-
-**4. Main Training specification**
-
-This is the most important content requirement.
-
-Every main-training block must define:
-
-**Exercise**
-
-The exercise must exist in the exercise encyclopedia or be explicitly identified
-as a new Phase 2 exercise.
-
-**Prescription**
-
-One of the established prescription models:
-
-- fixed
-- maximum
-- timed
-- optional
-
-**Quantity**
-
-Where applicable:
-
-- repetitions
-- sets
-- duration
-- rounds
-- work intervals
-
-**Rest**
-
-When rest is an intentional part of the training design, specify it.
-
-**Execution constraint**
-
-Where necessary, identify the quality requirement or stopping/modification rule.
-
-**5. Each workout needs a progression intent**
-
-This is important enough to make it explicit in the content specification.
-
-Every developmental workout should identify:
-
-> What is progressing?
-
-Examples:
-
-- more repetitions
-- additional set
-- longer work interval
-- greater total work
-- shorter rest
-- increased movement difficulty
-- reduced assistance
-- greater movement control
-- increased conditioning density
-
-This does **not** mean the finished workout page needs to display a label saying
-"Progression Variable."
-
-It means the workout designer must know what is supposed to make this workout
-more demanding than its predecessor.
-
-That gives us a way to audit the program later.
-
-**6. Week-to-week content requirements**
-
-The workouts should demonstrate the 2.1D progression model.
-
-**Week 1 — Establish**
-
-Content should:
-
-- introduce the Phase 2 workload
-- establish manageable working volumes
-- introduce new movements when necessary
-- leave meaningful recovery margin
-- emphasize execution
-
-**Week 2 — Build**
-
-Content should demonstrate a measurable increase in productive work.
-
-**Week 3 — Challenge**
-
-Content should represent the highest developmental demand of the phase.
-
-That could mean greater:
-
-- volume
-- duration
-- density
-- movement difficulty
-- conditioning demand
-
-depending on the workout.
-
-**Week 4 — Consolidate + Assess**
-
-Content should avoid blindly increasing workload.
-
-Instead:
-
-- consolidate the developed capacity
-- manage fatigue
-- prepare for assessment
-- conduct the Phase 2 assessment
-- provide appropriate recovery afterward
-
-**7. Recovery content**
-
-Every primary workout needs recovery guidance.
-
-Recovery should specify what the trainee should actually do after the main work
-rather than simply displaying a generic "cool down."
-
-The content may include:
-
-- easy movement
-- walking
-- breathing
-- mobility
-- controlled stretching
-- gradual reduction of activity
-
-The recovery prescription should correspond to the session.
-
-**8. Supplemental content**
-
-Where a supplemental session exists, it should specify:
-
-- objective
-- exercises/activity
-- prescription
-- approximate 10-minute duration
-- optional status
-- relationship to the primary training
-
-The important rule remains:
-
-> **Supplemental work must support the program rather than undermine recovery.**
-
-We should therefore avoid using supplemental sessions as a place to hide
-additional mandatory volume.
-
-**9. Coach Tips**
-
-Coach Tips should reinforce the **one or two most important execution
-considerations** for that workout.
-
-They should not become another exercise instruction manual.
-
-Good topics include:
-
-- pacing
-- breathing
-- movement quality
-- fatigue management
-- transitions
-- when to stop or modify
-- how to approach a maximum effort
-- how to preserve form during conditioning
-
-**10. After Action content**
-
-The existing After Action / Mission Completion system remains useful.
-
-Phase 2 should continue collecting the trainee's completion information.
-
-Where appropriate, the workout should also give the trainee something meaningful
-to reflect on:
-
-- perceived effort
-- performance
-- difficulty
-- recovery
-- notes
-- notable improvements
-
-We don't need to invent new tracking fields yet.
-
-If Phase 2 eventually requires information that the current record cannot
-capture, **that becomes a concrete infrastructure requirement** and can be addressed
-in the appropriate later milestone.
-
-**11. Exercise content requirements**
-
-Before a new exercise is used in Phase 2, it must have a defined content
-specification.
-
-At minimum:
-
-- exercise name
-- movement purpose
-- primary training role
-- appropriate prescription types
-- progression/regression options
-- execution requirements
-- common mistakes
-- coaching considerations
-- illustration requirement
-
-This connects directly to **2.3 Phase 2 Exercise Requirements**.
-
-We should therefore avoid casually introducing new exercises while writing 2.2
-workouts.
-
-If a workout requires something the encyclopedia doesn't currently support, we identify it as an exercise requirement and handle it in 2.3.
-
-**12. Workout-to-workout consistency**
-
-Every Phase 2 workout should be auditable against the same questions:
-
-| Question | Required? |
-| -------- | --------- |
-| Is the training purpose clear? | Yes |
-| Is the primary adaptation clear? | Yes |
-| Is the workout approximately 30 minutes? | Yes |
-| Is the warm-up appropriate? | Yes |
-| Is every exercise prescribed? | Yes |
-| Is rest defined where relevant? | Yes |
-| Is the progression mechanism identifiable? | Yes |
-| Is movement quality protected? | Yes |
-| Is recovery included? | Yes |
-| Is optional work clearly optional? | Yes |
-| Can the workout be executed without guessing? | Yes |
-
-That last one is especially important.
-
-**The trainee should not have to infer how to perform the workout from the author's intent.**
-
-**13. Content specification vs. implementation**
-
-This distinction will keep Phase 2 clean.
-
-**2.1F defines:**
-
-**What information the training program must contain.**
-
-**2.2 defines:**
-
-**The actual Phase 2 workouts and how that content is represented in the existing application.**
-
-**2.3 defines:**
-
-**What new or changed exercises are required to support those workouts.**
-
-**2.4 defines:**
-
-**What Phase 2 performance needs to be assessed and how.**
-
-That separation prevents us from prematurely changing the application simply because we're designing new training.
-
-**2.1F Final Specification**
-
-I would make the following the formal Phase 2 content requirements:
-
-1. Every primary workout has a clear training identity and purpose.
-2. Every workout has a defined primary adaptation.
-3. Every workout contains an appropriate warm-up.
-4. Every main-training exercise has an explicit prescription.
-5. Rest is specified when it is a deliberate training variable.
-6. Every developmental workout has an identifiable progression mechanism.
-7. Week-to-week content must demonstrate the Phase 2 progression model.
-8. Week 4 manages fatigue and incorporates assessment rather than automatically increasing workload.
-9. Every primary session contains recovery guidance.
-10. Supplemental work remains explicitly optional.
-11. Coach Tips reinforce the most important execution considerations.
-12. After Action remains part of the training workflow.
-13. New exercises must be identified as requirements before being casually introduced into workouts.
-14. Workouts must be executable without the trainee having to infer missing instructions.
-15. Content complexity should serve the training objective rather than the application.
-
-**2.1 is now complete**
-
-We have now defined:
-
-- **2.1A** — what Phase 1 established
-- **2.1B** — what Phase 2 is intended to develop
-- **2.1C** — the weekly structure
-- **2.1D** — the progression model
-- **2.1E** — the session architecture
-- **2.1F** — the content specification
-
-So the next major milestone is **2.2 — Phase 2 Workout Data**.
-
-And importantly, **we now have enough training design to start writing actual
-Phase 2 workouts without simultaneously redesigning the application.**
+## [2.1 Phase 2 Training Design](Milestones-2.x/Milestones-2.1.md)
 
 ## 2.2 Phase 2 Workout Data
 
@@ -9649,7 +8297,36 @@ sed -n '1,220p' apps/manual/src/lib/training-records.ts
 satisfied by the catalog metadata or whether history needs a targeted
 phase-aware adjustment.
 
+##### 2.5C assessment
 
+I don't see a justified code change for this milestone either. The architecture
+established in 2.5A already gives History everything it needs.
+
+There's one wording issue worth noting, but it is **not a functional defect**:
+
+> "Review completed sessions, recorded effort, and assessment results."
+
+This page actually renders **training-record history**, while formal assessment
+results now live on the Progress page. Since we deliberately separated those
+data models in 2.4, that description is now slightly misleading.
+
+I'd make that tiny copy correction as part of 2.5C:
+
+```diff
+- Review completed sessions, recorded effort, and assessment results. Use the record to identify trends rather than chase isolated numbers.
++ Review completed sessions and recorded training results. Use the record to identify trends rather than chase isolated numbers.
+```
+
+That's the only change I'd make here.
+
+After changing it:
+
+```bash
+pnpm check
+```
+
+If that remains **0/0/0**, we'll mark **2.5C PASS** and move to **2.5D —
+Phase-Aware Progress**.
 
 ### 2.5D — Phase-Aware Progress
 
@@ -9659,9 +8336,356 @@ Determine which metrics should be:
 - cumulative
 - directly comparable
 
+#### Results
+
+Absolutely. **2.5D — Phase-Aware Progress** is next.
+
+The key distinction from 2.5C is that the **Progress page already contains
+several phase-specific concepts** from 2.4E:
+
+* Phase 1 assessment results
+* Phase 2 assessment results
+* Phase 2-to-Phase 2 comparison
+* Phase 2 transition information
+* longitudinal Personal Bests
+* training history
+
+So rather than assuming it needs a redesign, we'll inspect the current
+implementation and determine whether it actually handles the two phases
+correctly.
+
+##### First: inspect the current Progress page
+
+Run:
+
+```bash id="7m2p4x"
+sed -n '1,420p' apps/manual/src/pages/training/progress.astro
+```
+
+Then:
+
+```bash id="9r4n1c"
+sed -n '420,840p' apps/manual/src/pages/training/progress.astro
+```
+
+We're specifically looking for:
+
+1. **Personal Bests**
+
+   * ordinary `TrainingRecord` data only
+   * not assessment records
+   * Inverted Row appropriately handled
+
+2. **Assessment Results**
+
+   * Phase 1 and Phase 2 clearly separated
+   * Phase 2 comparison only against the previous Phase 2 assessment
+   * no accidental Phase 2 vs Phase 1 comparison
+
+3. **Transition Information**
+
+   * based on the latest Phase 2 assessment
+   * no composite readiness score
+
+4. **Training History**
+
+   * phase information comes from `workoutCatalog`
+   * Phase 1 and Phase 2 records coexist correctly
+
+5. **Empty states**
+
+   * sensible when no assessments exist yet
+
+**Don't change anything yet.** We'll review the actual current page first, then
+decide whether 2.5D is already satisfied or needs a targeted patch.
+
+The current Progress implementation is already substantially phase-aware, but
+the excerpt cuts off during the Phase 2 comparison logic. I don't want to
+declare 2.5D based on an incomplete view.
+
+Please run:
+
+```bash
+sed -n '260,520p' apps/manual/src/pages/training/progress.astro
+```
+
+I want to verify the remainder of three specific things:
+
+* Phase 2 comparison is **Phase 2 → previous Phase 2 only**
+* Transition Information uses the **latest Phase 2 assessment**
+* There is no hidden composite readiness score or cross-phase comparison
+
+The first half already confirms that Personal Bests are being overwritten
+client-side from ordinary `TrainingRecord` history, which is the important
+separation established in 2.4E. 
+
+The second excerpt confirms the **static Training History** portion is
+phase-aware as well: it resolves entries through the combined `workoutBySlug`
+map and displays `PHASE · WEEK · DAY`, so Phase 1 and Phase 2 records can
+coexist correctly. 
+
+However, the uploaded excerpt doesn't include the remainder of the client-side
+Transition Information logic, so I don't want to falsely mark 2.5D complete
+without verifying that part.
+
+Please run this against the actual source file:
+
+```bash
+grep -n -A120 -B10 \
+  'transition-results\|latestPhase2\|transition-push-ups\|transition-work-capacity' \
+  apps/manual/src/pages/training/progress.astro
+```
+
+That should expose the transition rendering logic without needing another giant
+paste.
+
+Once we confirm that, **2.5D should be ready for the final `pnpm check`**.
+
+That confirms the remaining 2.5D logic is structurally correct.
+
+##### What we verified
+
+* **Phase 1 Assessment Results** use only the latest Phase 1 assessment. 
+* **Phase 2 Assessment Results** compare the latest Phase 2 assessment only
+against the previous Phase 2 assessment. All five measures—including Inverted
+Rows and Work Capacity—use that same-phase baseline. 
+* **Transition Information** uses only the latest Phase 2 assessment and carries
+forward all five raw results, including the Inverted Row modification. 
+* **Training History** remains phase-aware through the combined workout catalog
+and displays phase/week/day. 
+
+##### One issue remains: Inverted Rows in Personal Bests
+
+This is the issue I flagged earlier. The Personal Bests section currently
+initializes Inverted Rows from:
+
+```ts
+const phase2InvertedRowBest = getPersonalBest(phase2Assessment.id, "inverted-row");
+const invertedRowBest = phase2InvertedRowBest;
+```
+
+That makes an **assessment result** appear as a Personal Best, but our 2.4E
+definition says Personal Bests are based on **ordinary completed training
+performance**, not assessment results. And `TrainingRecord` doesn't record
+Inverted Row performance.
+
+The correct behavior is therefore:
+
+**Inverted Rows → `—` in Personal Bests**
+
+while the actual assessment result remains fully available under **Assessment
+Results** and **Transition Information**.
+
+##### Targeted fix
+
+In `progress.astro`, remove:
+
+```ts
+const phase2InvertedRowBest = getPersonalBest(phase2Assessment.id, "inverted-row");
+```
+
+and change:
+
+```ts
+const invertedRowBest = phase2InvertedRowBest;
+```
+
+to:
+
+```ts
+const invertedRowBest = null;
+```
+
+That's the smallest change and preserves the rest of the implementation.
+
+Then run:
+
+```bash
+pnpm check
+```
+
+If that comes back **0 errors / 0 warnings / 0 hints**, I would consider **2.5D
+complete** and move us to **2.5E Phase 2 Dashboard UX**.
+
+The explicit type didn't solve it because Astro/TypeScript is narrowing
+`invertedRowBest` to `never` in the template based on the fact that it's
+**always initialized to `null`**. So let's not fight the type system here.
+
+Since the correct Personal Best value is always `—`, the cleanest fix is to
+remove the variable entirely and make that card static.
+
+Find:
+
+```astro id="qj3s6p"
+{invertedRowBest ? invertedRowBest.value : "—"}
+```
+
+and change it to:
+
+```astro id="4kq7mp"
+—
+```
+
+Then remove the now-unused declaration:
+
+```ts id="v5x1cz"
+const invertedRowBest: { value: number | string } | null = null;
+```
+
+This accurately represents the data model: **we don't have an ordinary
+training-record Inverted Row PB**, so there is no value to calculate or
+conditionally render.
+
+Run:
+
+```bash
+pnpm check
+```
+
+again.
+
 ### 2.5E — Phase 2 Dashboard UX
 
 Build the actual Phase 2 dashboard experience.
+
+#### Results
+
+**2.5E — Phase 2 Dashboard UX** is next.
+
+The milestone goal is to make the training dashboard clearly communicate the transition from Phase 1 into Phase 2 without changing the underlying training/data architecture we've already verified.
+
+We'll work incrementally:
+
+1. **Inspect the current training dashboard** (`training/index.astro`)
+2. Identify what already supports Phase 2 and what is still Phase-1-oriented
+3. Make only the necessary UX changes
+4. Run `pnpm check`
+5. You say **clean** → move to 2.5F
+
+Let's start with inspection. Run:
+
+```bash
+sed -n '1,520p' apps/manual/src/pages/training/index.astro
+```
+
+Don't change anything yet.
+
+The dashboard is already **substantially Phase-2 aware**, but the inspection
+exposed a few UX items that belong in 2.5E.
+
+### What I see so far
+
+* The dashboard combines both phases and renders separate **Phase 1 /
+Foundations** and **Phase 2 / Development** sections. 
+* The overall progress calculation correctly uses the combined `workoutCatalog`,
+so the denominator now includes both phases.
+* “Next Mission” also correctly searches the combined catalog, so it can
+naturally cross from Phase 1 into Phase 2.
+* Completion cards are driven by workout slugs, so multiple completed missions
+can be represented.
+* **But this text is now stale:**
+
+  > `Phase 1 training sessions`
+
+  That should describe the combined program, not Phase 1.
+* The Training History quick-action description is also stale:
+
+  > `Review completed sessions, recorded effort, assessment results, and notes.`
+
+  We already changed the Progress page terminology and should keep the dashboard
+  consistent.
+* The dashboard currently treats the entire combined catalog as one continuous
+sequence. That's appropriate for the existing progression model, but 2.5E needs
+us to decide how clearly the UI should communicate **Phase 1 completion → Phase
+2 development** rather than simply presenting 40 sessions as one
+undifferentiated count.
+* The completion/next-mission script is only partially visible in the uploaded
+output, so I don't want to make UX changes before seeing its end.
+
+Please run:
+
+```bash
+sed -n '500,760p' apps/manual/src/pages/training/index.astro
+```
+
+That should give us the remainder of the dashboard script. Then we'll make the
+**smallest targeted 2.5E UX changes**, rather than redesigning the dashboard.
+
+Good. The script confirms the dashboard's progression logic is already sound:
+
+* Completion is keyed by `workoutSlug`.
+* The **first incomplete workout in the combined catalog** is the next mission.
+* Everything after it remains Pending.
+* That naturally carries the trainee from Phase 1 into Phase 2 without
+special-case logic.
+* If every available workout is complete, the dashboard switches to the Phase
+Completion review. 
+
+So I would **not change the progression logic** for 2.5E.
+
+There are just two small UX/content corrections worth making:
+
+##### 1. Fix the stale Phase 1 label
+
+Current:
+
+```astro
+<p class="mt-1 text-sm text-muted">
+    Phase 1 training sessions
+</p>
+```
+
+Change to:
+
+```astro
+<p class="mt-1 text-sm text-muted">
+    Training sessions completed
+</p>
+```
+
+The count is now across the complete catalog, so the current wording is
+incorrect.
+
+##### 2. Fix the stale Training History description
+
+Current:
+
+```astro
+Review completed sessions, recorded effort, assessment
+results, and notes.
+```
+
+Change to:
+
+```astro
+Review completed sessions and recorded training results.
+```
+
+That matches the wording we already established on the Progress/History pages
+and avoids implying that ordinary Training History contains assessment results.
+
+##### I would leave everything else alone
+
+In particular, I **wouldn't add a separate Phase 1/Phase 2 progress counter**
+here. The current dashboard already communicates the phase structure through the
+two program sections, while the overall progress bar represents progress through
+the complete training catalog. The phase-specific assessment/progress detail
+lives on `/training/progress/`, which is the appropriate place for it.
+
+Make those two text-only changes, then run:
+
+```bash
+pnpm check
+```
+
+If that's clean, **2.5E is complete** and we'll move to **2.5F Cross-Phase
+Verification**.
+
+**My Response**
+
+> That's clean, let's start 2.5F.
+
+Great. **2.5E is complete**
 
 ### 2.5F — Cross-Phase Verification
 
@@ -9675,6 +8699,201 @@ Verify that adding Phase 2 didn't break:
 - navigation
 
 This should be an explicit regression gate.
+
+#### Results
+
+##### 2.5F — Cross-Phase Verification
+
+This is the verification pass for the entire Phase-Aware Dashboard Integration.
+We should verify behavior across the **Phase 1 → Phase 2 boundary**, without
+changing architecture unless we find an actual defect.
+
+Let's check these five areas:
+
+1. **Catalog continuity**
+
+   * Phase 1 W4D5 is immediately followed by Phase 2 W1D1.
+   * No duplicate or missing workout entries.
+   * Combined catalog is used consistently.
+
+2. **Navigation**
+
+   * Previous/next mission navigation crosses the phase boundary correctly.
+   * Phase 1 and Phase 2 workouts link to the correct mission pages.
+   * No navigation gets stuck at the end of Phase 1.
+
+3. **Completion state**
+
+   * Completing Phase 1 workouts does not reset or hide Phase 2 completion
+   state.
+   * Completed Phase 2 workouts remain marked complete after navigating/reloading.
+   * The dashboard's "Next Mission" is the first incomplete workout across both
+   phases.
+
+4. **History / Progress**
+
+   * History resolves both phases and displays the correct phase/week/day.
+   * Progress separates Phase 1 and Phase 2 assessment information correctly.
+   * Personal Bests remain ordinary-training data, not assessment data.
+   * Phase 2 assessment comparisons remain Phase-2-only.
+
+5. **Dashboard UX**
+
+   * Overall progress represents the combined program.
+   * Phase 1 and Phase 2 remain visually distinct sections.
+   * No stale Phase-1-only wording remains on the dashboard.
+
+##### First verification step
+
+Let's do a mechanical source check before running the app.
+
+From the repo root, run:
+
+```bash
+grep -RInE \
+  "phase1Workouts|phase2Workouts|workoutCatalog|Phase 1 training sessions|Phase 1 missions" \
+  apps/manual/src/pages/training \
+  apps/manual/src/components/training \
+  apps/manual/src/lib \
+  apps/manual/src/data
+```
+
+Paste the output here.
+
+I'll use that to identify any remaining Phase-1-only references that could break
+the cross-phase behavior, then we'll do the runtime/build verification.
+
+That output looks good overall. The only **actual Phase-1-only UX reference**
+is:
+
+```text
+apps/manual/src/pages/training/complete.astro:112:
+Complete all Phase 1 missions and the final assessment
+```
+
+For 2.5F, that's worth fixing because the completion page is now serving the
+combined training program. The other `phase1Workouts` / `phase2Workouts`
+references are structural and expected—they're being combined or deliberately
+rendered as separate phase sections.
+
+Also, the `components/training` path simply doesn't exist, so that part of the
+grep produced an expected filesystem error; nothing to fix there.
+
+##### One targeted change
+
+Open:
+
+```bash
+sed -n '95,125p' apps/manual/src/pages/training/complete.astro
+```
+
+Paste that output. I want to see the surrounding completion-page wording before
+we change it, rather than blindly replacing the phrase.
+
+This confirms the wording is Phase-1-specific, but before changing it, we should
+verify whether the **completion logic itself** is also still Phase-1-only. The
+text may be merely stale—or the page may actually still consider Phase 1
+completion the terminal condition.
+
+Run:
+
+```bash
+sed -n '1,100p' apps/manual/src/pages/training/complete.astro
+```
+
+Paste that output. Then we'll make the smallest 2.5F correction necessary.
+
+That settles it. `complete.astro` is currently a **Phase 1 graduation
+endpoint**, not the general cross-phase completion page.
+
+`getGraduationSummary()` only supports Phase 1:
+
+```ts
+const assessment =
+    phaseId === "phase-1"
+        ? phase1Assessment
+        : null;
+```
+
+So changing its wording as part of 2.5F would be scope creep. **No change is
+needed here for 2.5F.**
+
+The remaining grep results are also legitimate:
+
+* `[slug].astro` combines Phase 1 + Phase 2 for static paths.
+* `index.astro` intentionally renders the two phases separately.
+* `history.astro` and `progress.astro` use the combined catalog.
+* `workout-catalog.ts` is the cross-phase source.
+* `phase-1.ts` / `phase-2.ts` naturally retain their own arrays.
+
+##### 2.5F next check
+
+Let's verify the **data and navigation boundary mechanically**.
+
+Run:
+
+```bash
+pnpm check
+```
+
+Then, if clean, run:
+
+```bash
+grep -RInE \
+  "phase-1|phase-2|Phase 1|Phase 2|Foundations|Development" \
+  apps/manual/src/pages/training \
+  apps/manual/src/components \
+  apps/manual/src/lib \
+  apps/manual/src/data/progression.ts \
+  apps/manual/src/data/workout-catalog.ts
+```
+
+Paste both outputs. The first confirms the current codebase is type-clean; the
+second lets us do the final cross-phase consistency audit without modifying
+anything unnecessarily.
+
+This grep confirms the remaining Phase-specific references are **intentional for
+2.5F**:
+
+* `progress.astro` explicitly separates Phase 1 and Phase 2 assessment results —
+correct.
+* `index.astro` explicitly presents Foundations and Development as separate
+phase sections — correct.
+* `[slug].astro` combines both workout sets for routing — correct.
+* `workout-catalog.ts` combines both phases — correct.
+* `graduation.ts` and `lib/progression.ts` remain Phase-1-specific — **correct
+for now**. Phase transition/progression logic is explicitly a later milestone,
+**2.6**.
+* `complete.astro` is still the Phase 1 graduation page — also correct for the
+current architecture.
+
+So I don't see a 2.5F defect in this output.
+
+One thing is still missing: you didn't include the `pnpm check` result from the
+previous instruction. Let's finish 2.5F with that validation:
+
+```bash
+pnpm check
+```
+
+If that comes back **0 errors / 0 warnings / 0 hints**, we'll mark **2.5F
+Cross-Phase Verification complete** and move to **2.6A Phase Completion
+Definition**.
+
+##### 2.5F — Cross-Phase Verification: CLEAN
+
+The verification found no cross-phase defects:
+
+* Combined catalog is continuous across Phase 1 → Phase 2.
+* Navigation uses the combined catalog.
+* Dashboard completion/next-mission logic spans both phases.
+* History resolves both phases.
+* Progress keeps Phase 1 and Phase 2 assessment data appropriately separated.
+* Phase-specific references are intentional rather than stale.
+* Phase 1 graduation/progression logic remains untouched, as required before 2.6.
+* pnpm check is clean.
+
+2.5 is now complete.
 
 ## 2.6 Phase 2 Progression
 
@@ -9694,12 +8913,209 @@ and:
 
 > Phase 2 Complete
 
+#### Results
+
+Absolutely. **2.6A is a design milestone**, so we'll define the completion rule
+first and leave implementation for 2.6B–2.6D.
+
+The important constraint is that Phase 2 should use the **existing progression
+architecture**, not introduce a second completion mechanism. Phase 1 completion
+already follows the model:
+
+> **Required training missions complete + required phase assessment complete =
+> phase complete.**
+
+##### 2.6A — Phase 2 Completion Definition
+
+For Phase 2, I recommend defining completion as:
+
+###### Phase 2 is complete when both conditions are satisfied
+
+**1. All required Phase 2 training missions are complete**
+
+That means all **20 Phase 2 workouts** must have a completed training record:
+
+* Week 1: 5/5
+* Week 2: 5/5
+* Week 3: 5/5
+* Week 4: 5/5
+
+This includes the recovery sessions because they are part of the defined Phase 2
+training sequence.
+
+**2. The Phase 2 final assessment has been completed**
+
+The required Phase 2 assessment is the Week 4 Day 5 assessment containing:
+
+1. Push-Up maximum clean reps
+2. Inverted Row maximum clean reps
+3. Air Squat maximum clean reps in 2 minutes
+4. Plank maximum clean hold
+5. 6-minute Phase 2 Work-Capacity Circuit
+
+The assessment record must exist and contain the required results.
+
+###### Therefore
+
+Conceptually:
+
+```text
+Phase 2 Complete
+    =
+    All 20 Phase 2 missions complete
+    AND
+    Phase 2 assessment recorded
+```
+
+###### What does NOT determine completion
+
+The following should **not** be prerequisites:
+
+* A particular Personal Best
+* Improvement by a particular percentage
+* Passing a minimum repetition threshold
+* A composite score
+* A readiness score
+* Completing supplemental sessions
+* Achieving a particular work-capacity result
+* Comparing favorably against Phase 1
+
+That preserves the assessment philosophy established in 2.4: the assessment
+records capability and provides transition information; it does not produce a
+pass/fail fitness score.
+
+###### Important distinction for 2.6B
+
+**Completion and readiness should remain separate concepts.**
+
+2.6A answers:
+
+> **"Did the trainee complete Phase 2?"**
+
+2.6B will answer the different question:
+
+> **"What information should determine whether the trainee is ready to
+> transition onward?"**
+
+That lets us preserve the raw assessment results and avoid turning Phase 2
+completion into an arbitrary fitness threshold.
+
+##### Proposed 2.6A definition
+
+I'd record the milestone specification as:
+
+> **Phase 2 completion requires completion of all required Phase 2 training
+> missions and completion of the Phase 2 final assessment. Completion does not
+> depend on Personal Bests, minimum performance thresholds, composite scores,
+> supplemental sessions, or readiness judgments. The Phase 2 assessment records
+> the trainee's end-of-phase capabilities and provides information for
+> subsequent progression decisions.**
+
+This gives us a clean contract for the remaining 2.6 milestones:
+
+* **2.6A:** What constitutes completion → defined above
+* **2.6B:** What constitutes readiness → next
+* **2.6C:** How completion/transition is presented
+* **2.6D:** How the logic is implemented
+* **2.6E:** Test the complete progression behavior
+* **2.6F:** UX audit
+
+If you agree with that definition, we can mark **2.6A complete** and move
+directly to **2.6B — Readiness Model**.
+
 ### 2.6B — Readiness Model
 
 Define what makes someone ready to move from Phase 1 → Phase 2.
 
 This is where the current readiness infrastructure should finally acquire a real
 programmatic meaning rather than us inventing thresholds prematurely.
+
+#### Results
+
+##### 2.6B — Readiness Model
+
+Now that **completion** is explicitly defined, we need to define what "ready to
+progress" means without accidentally turning readiness into another pass/fail
+score.
+
+I propose we keep readiness **evidence-based and non-composite**, consistent
+with the assessment model we established in 2.4.
+
+###### Readiness evidence
+
+A trainee transitioning out of Phase 2 should have:
+
+1. **Phase completion**
+
+   * All 20 Phase 2 missions completed.
+   * Phase 2 final assessment recorded.
+
+2. **Movement quality**
+
+   * Assessment results represent technically sound repetitions/holds.
+   * Any meaningful modification—particularly the Inverted Row variation—is
+   preserved with the result.
+
+3. **Work-capacity tolerance**
+
+   * The trainee has completed the Phase 2 work-capacity assessment.
+   * The recorded result provides an end-of-phase measure of sustained work
+   capacity.
+
+4. **Training consistency**
+
+   * The trainee completed the prescribed Phase 2 training sequence rather than
+   relying on isolated assessment performance.
+
+5. **Assessment evidence**
+
+   * The five Phase 2 assessment measures are available as raw results:
+
+     * Push-Up
+     * Inverted Row
+     * Air Squat
+     * Plank
+     * Work Capacity
+
+##### What readiness should *not* be
+
+We should explicitly avoid:
+
+* A numerical readiness score
+* A percentage threshold
+* A minimum Push-Up/Inverted Row number
+* A composite assessment score
+* A single "pass/fail" assessment
+* Comparing the trainee against population norms
+* Automatically declaring someone "ready" based solely on improvement
+* Using Personal Bests as a graduation requirement
+
+Instead, the system can report **readiness evidence** and let the subsequent
+progression model use that information.
+
+##### Proposed 2.6B definition
+
+> **Phase 2 readiness is determined from completion of the prescribed Phase 2
+> training sequence and the quality and completeness of the Phase 2 assessment
+> record. Readiness information should preserve the trainee's raw assessment
+> results, movement modifications, work-capacity performance, and
+> training-completion evidence without reducing them to a composite score or
+> arbitrary performance threshold.**
+
+This gives us a useful distinction:
+
+| Concept     | Question                                          |
+| ----------- | ------------------------------------------------- |
+| **Completion**  | Did the trainee complete Phase 2?                 |
+| **Assessment**  | What capabilities did the trainee demonstrate?    |
+| **Readiness**   | What evidence is available to inform progression? |
+| **Progression** | What should the system do with that evidence?     |
+
+The last question is deliberately deferred to **2.6C/2.6D** rather than
+smuggling a progression decision into the readiness definition.
+
+If you agree with this model, **2.6B is complete**, and we'll move to **2.6C —
+Phase Transition UX**.
 
 ### 2.6C — Phase Transition UX
 

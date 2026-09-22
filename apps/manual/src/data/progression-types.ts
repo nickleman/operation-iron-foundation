@@ -1,10 +1,5 @@
-export interface ProgramPhase {
-    id: string;
-    name: string;
-    weeks: number[];
-    assessmentId?: string;
-    nextPhaseId?: string;
-}
+export interface ProgramPhase { id: string; name: string; weeks: number[];
+    assessmentId?: string; nextPhaseId?: string; }
 
 export interface ProgramWeek {
     phaseId: string;
@@ -25,8 +20,7 @@ export interface PhaseAssessment {
 
 export type ReadinessStatus =
     | "not-assessed"
-    | "ready"
-    | "needs-work";
+    | "assessed";
 
 export interface Readiness {
     phaseId: string;

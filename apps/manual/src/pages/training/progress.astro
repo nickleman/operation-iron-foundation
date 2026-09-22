@@ -1,9 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { phase1Assessment, phase2Assessment } from "../../data/assessments";
-import {
-    getPersonalBest,
-} from "../../lib/assessment-records";
+import { getPersonalBest } from "../../lib/assessment-records";
 import { workoutCatalog } from "../../data/workout-catalog";
 import { loadTrainingHistory } from "../../lib/training-records";
 
@@ -14,10 +12,6 @@ const phase1PlankBest = getPersonalBest(phase1Assessment.id, "plank");
 const phase2PushUpBest = getPersonalBest(phase2Assessment.id, "push-up");
 const phase2AirSquatBest = getPersonalBest(phase2Assessment.id, "air-squat");
 const phase2PlankBest = getPersonalBest(phase2Assessment.id, "plank");
-const phase2InvertedRowBest = getPersonalBest(
-    phase2Assessment.id,
-    "inverted-row",
-);
 
 function numericBest(
     first: ReturnType<typeof getPersonalBest>,
@@ -51,8 +45,6 @@ const pushUpBest = numericBest(phase1PushUpBest, phase2PushUpBest);
 const airSquatBest = numericBest(phase1AirSquatBest, phase2AirSquatBest);
 
 const plankBest = timedBest(phase1PlankBest, phase2PlankBest);
-
-const invertedRowBest = phase2InvertedRowBest;
 
 const trainingHistory = loadTrainingHistory();
 
@@ -94,7 +86,6 @@ function formatDayLabel(day: number) {
 
     return labels[day - 1] ?? `Day ${day}`;
 }
-
 ---
 
 <BaseLayout title="Progress" section="TRAINING / PROGRESS">
@@ -129,7 +120,7 @@ function formatDayLabel(day: number) {
                         id="personal-best-inverted-rows"
                         class="mt-2 text-3xl font-bold"
                     >
-                        {invertedRowBest ? invertedRowBest.value : "—"}
+                        —
                     </p>
                 </article>
 

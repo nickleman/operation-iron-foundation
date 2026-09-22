@@ -1,3 +1,6 @@
+import { phase2Workouts } from "./phase-2";
+import { phase2Assessment } from "./assessments";
+
 import type {
     PhaseAssessment,
     ProgramMission,
@@ -19,6 +22,14 @@ export const phase1: ProgramPhase = {
     name: "Foundations",
     weeks: [1, 2, 3, 4],
     assessmentId: "phase-1-assessment",
+    nextPhaseId: "phase-2",
+};
+
+export const phase2: ProgramPhase = {
+    id: "phase-2",
+    name: "Development",
+    weeks: [1, 2, 3, 4],
+    assessmentId: "phase-2-assessment",
 };
 
 export const phase1Weeks: ProgramWeek[] = [
@@ -77,6 +88,13 @@ export const phase1Missions: ProgramMission[] =
         })),
     );
 
+export const phase2Missions: ProgramMission[] =
+    phase2Workouts.map((workout) => ({
+        phaseId: "phase-2",
+        week: workout.week,
+        workoutSlug: workout.slug,
+    }));
+
 export const phase1Assessment: PhaseAssessment = {
     phaseId: "phase-1",
     assessmentId: "phase-1-assessment",
@@ -85,29 +103,53 @@ export const phase1Assessment: PhaseAssessment = {
 export function getPhase(
     phaseId: string,
 ): ProgramPhase | null {
-    return phaseId === phase1.id ? phase1 : null;
+    if (phaseId === phase1.id) {
+        return phase1;
+    }
+
+    if (phaseId === phase2.id) {
+        return phase2;
+    }
+
+    return null;
 }
 
 export function getWeek(
     phaseId: string,
     weekNumber: number,
 ): ProgramWeek | null {
-    if (phaseId !== phase1.id) {
-        return null;
+    if (phaseId === phase1.id) {
+        return (
+            phase1Weeks.find(
+                (week) => week.week === weekNumber,
+            ) ?? null
+        );
     }
 
-    return (
-        phase1Weeks.find(
-            (week) => week.week === weekNumber,
-        ) ?? null
-    );
+    if (phaseId === phase2.id) {
+        const missionSlugs = phase2Missions
+            .filter((mission) => mission.week === weekNumber)
+            .map((mission) => mission.workoutSlug);
+
+        if (missionSlugs.length === 0) {
+            return null;
+        }
+
+        return {
+            phaseId,
+            week: weekNumber,
+            missionSlugs,
+        };
+    }
+
+    return null;
 }
 
 export function getMission(
     workoutSlug: string,
 ): ProgramMission | null {
     return (
-        phase1Missions.find(
+        [...phase1Missions, ...phase2Missions].find(
             (mission) => mission.workoutSlug === workoutSlug,
         ) ?? null
     );
@@ -116,11 +158,18 @@ export function getMission(
 export function getAssessmentForPhase(
     phaseId: string,
 ): PhaseAssessment | null {
-    if (phaseId !== phase1.id) {
-        return null;
+    if (phaseId === phase1.id) {
+        return phase1Assessment;
     }
 
-    return phase1Assessment;
+    if (phaseId === phase2.id) {
+        return {
+            phaseId: phase2.id,
+            assessmentId: phase2Assessment.id,
+        };
+    }
+
+    return null;
 }
 
 export function getNextPhase(
@@ -133,6 +182,14 @@ export function getNextPhase(
     }
 
     return getPhase(phase.nextPhaseId);
+}
+
+export function getMissionsForPhase(
+    phaseId: string,
+): ProgramMission[] {
+    return [...phase1Missions, ...phase2Missions].filter(
+        (mission) => mission.phaseId === phaseId,
+    );
 }
 
 export function getReadiness(
@@ -166,7 +223,7 @@ export function getReadiness(
         phaseId,
         assessmentId: assessment.assessmentId,
         assessmentRecordId: latest.id,
-        status: "needs-work",
+        status: "assessed",
     };
 }
 
@@ -176,18 +233,11 @@ export function getProgressionGuidance(
     const readiness = getReadiness(phaseId);
 
     switch (readiness.status) {
-        case "ready":
+        case "assessed":
             return {
-                status: "ready",
+                status: "assessed",
                 guidance:
                     "Review assessment results and proceed to the next phase.",
-            };
-
-        case "needs-work":
-            return {
-                status: "needs-work",
-                guidance:
-                    "Review assessment results and continue building the foundation before progressing.",
             };
 
         case "not-assessed":
@@ -195,7 +245,7 @@ export function getProgressionGuidance(
             return {
                 status: "not-assessed",
                 guidance:
-                    "Complete the phase assessment before determining readiness for progression.",
+                    "Complete the phase assessment before reviewing progression evidence.",
             };
     }
 }
