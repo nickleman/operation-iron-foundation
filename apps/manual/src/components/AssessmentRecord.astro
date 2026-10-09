@@ -43,7 +43,7 @@ const { assessment } = Astro.props;
     <div class="px-5 py-5 md:px-6">
         <p class="text-sm leading-6 text-(--iron-muted)">
             Record clean performance only. Use the same movement standards
-            practiced throughout Phase 2.
+            practiced throughout the current training phase.
         </p>
 
         <div class="mt-6 grid gap-5 sm:grid-cols-2">
@@ -64,31 +64,36 @@ const { assessment } = Astro.props;
                 />
             </label>
 
-            <label class="block">
-                <span
-                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
-                    >Inverted Rows</span
-                >
-                <input
-                    id="assessment-inverted-rows"
-                    type="number"
-                    min="0"
-                    step="1"
-                    inputmode="numeric"
-                    required
-                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                    placeholder="Clean repetitions"
-                />
-                <select
-                    id="assessment-row-modification"
-                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                >
-                    <option value="Standard">Standard body position</option>
-                    <option value="More Upright Regression"
-                        >More upright regression</option
-                    >
-                </select>
-            </label>
+            {
+                assessment.id === "phase-2-assessment" && (
+                    <label class="block">
+                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                            Inverted Rows
+                        </span>
+                        <input
+                            id="assessment-inverted-rows"
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputmode="numeric"
+                            required
+                            class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                            placeholder="Clean repetitions"
+                        />
+                        <select
+                            id="assessment-row-modification"
+                            class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                        >
+                            <option value="Standard">
+                                Standard body position
+                            </option>
+                            <option value="More Upright Regression">
+                                More upright regression
+                            </option>
+                        </select>
+                    </label>
+                )
+            }
 
             <label class="block">
                 <span
@@ -122,51 +127,53 @@ const { assessment } = Astro.props;
             </label>
         </div>
 
-        <div class="mt-6 border-t border-(--iron-border) pt-5">
-            <div
-                class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
-            >
-                6-Minute Work-Capacity Circuit
-            </div>
-            <p class="mt-1 text-xs leading-5 text-(--iron-muted)">
-                Repeat the prescribed circuit for six minutes. Record completed
-                rounds and any additional repetitions completed after the last
-                full round.
-            </p>
+        {
+            assessment.id === "phase-2-assessment" && (
+                <div class="mt-6 border-t border-(--iron-border) pt-5">
+                    <div class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                        6-Minute Work-Capacity Circuit
+                    </div>
+                    <p class="mt-1 text-xs leading-5 text-(--iron-muted)">
+                        Repeat the prescribed circuit for six minutes. Record
+                        completed rounds and any additional repetitions
+                        completed after the last full round.
+                    </p>
 
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                <label class="block">
-                    <span class="text-xs font-semibold text-(--iron-muted)"
-                        >Completed Rounds</span
-                    >
-                    <input
-                        id="assessment-capacity-rounds"
-                        type="number"
-                        min="0"
-                        step="1"
-                        inputmode="numeric"
-                        required
-                        class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                        placeholder="0"
-                    />
-                </label>
-                <label class="block">
-                    <span class="text-xs font-semibold text-(--iron-muted)"
-                        >Additional Repetitions</span
-                    >
-                    <input
-                        id="assessment-capacity-reps"
-                        type="number"
-                        min="0"
-                        step="1"
-                        inputmode="numeric"
-                        required
-                        class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                        placeholder="0"
-                    />
-                </label>
-            </div>
-        </div>
+                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                        <label class="block">
+                            <span class="text-xs font-semibold text-(--iron-muted)">
+                                Completed Rounds
+                            </span>
+                            <input
+                                id="assessment-capacity-rounds"
+                                type="number"
+                                min="0"
+                                step="1"
+                                inputmode="numeric"
+                                required
+                                class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                                placeholder="0"
+                            />
+                        </label>
+                        <label class="block">
+                            <span class="text-xs font-semibold text-(--iron-muted)">
+                                Additional Repetitions
+                            </span>
+                            <input
+                                id="assessment-capacity-reps"
+                                type="number"
+                                min="0"
+                                step="1"
+                                inputmode="numeric"
+                                required
+                                class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                                placeholder="0"
+                            />
+                        </label>
+                    </div>
+                </div>
+            )
+        }
 
         <label class="mt-6 block">
             <span
@@ -213,6 +220,7 @@ const { assessment } = Astro.props;
 
         if (container) {
             const assessmentId = container.dataset.assessmentId;
+            const isPhase2 = assessmentId === "phase-2-assessment";
             const pushUps = container.querySelector<HTMLInputElement>(
                 "#assessment-push-ups",
             );
@@ -274,7 +282,9 @@ const { assessment } = Astro.props;
                 const row = result("inverted-row");
                 const squat = result("air-squat");
                 const plankResult = result("plank");
-                const capacity = result("phase-2-work-capacity");
+                const capacity = isPhase2
+                    ? result("phase-2-work-capacity")
+                    : null;
 
                 if (pushUps && push) pushUps.value = push.value;
                 if (invertedRows && row) invertedRows.value = row.value;
@@ -302,20 +312,24 @@ const { assessment } = Astro.props;
                 const additionalReps = numberValue(capacityReps);
                 const plankValue = plank?.value.trim() ?? "";
 
+                if (push === null || squats === null || plankValue === "") {
+                    setStatus(
+                        isPhase2
+                            ? "Enter all five assessment results before saving."
+                            : "Enter all three assessment results before saving.",
+                    );
+                    return;
+                }
+
                 if (
-                    push === null ||
-                    row === null ||
-                    squats === null ||
-                    rounds === null ||
-                    additionalReps === null ||
-                    plankValue === ""
+                    isPhase2 &&
+                    (row === null || rounds === null || additionalReps === null)
                 ) {
                     setStatus(
                         "Enter all five assessment results before saving.",
                     );
                     return;
                 }
-
                 if (!recordId) {
                     recordId = `${assessmentId}-${Date.now()}`;
                 }
@@ -330,12 +344,17 @@ const { assessment } = Astro.props;
                             resultType: "repetitions" as const,
                             value: String(push),
                         },
-                        {
-                            exercise: "inverted-row",
-                            resultType: "repetitions" as const,
-                            value: String(row),
-                            modification: rowModification?.value ?? "Standard",
-                        },
+                        ...(isPhase2
+                            ? [
+                                  {
+                                      exercise: "inverted-row",
+                                      resultType: "repetitions" as const,
+                                      value: String(row),
+                                      modification:
+                                          rowModification?.value ?? "Standard",
+                                  },
+                              ]
+                            : []),
                         {
                             exercise: "air-squat",
                             resultType: "repetitions" as const,
@@ -346,13 +365,17 @@ const { assessment } = Astro.props;
                             resultType: "timed" as const,
                             value: plankValue,
                         },
-                        {
-                            exercise: "phase-2-work-capacity",
-                            resultType: "work-capacity" as const,
-                            value: String(rounds),
-                            rounds,
-                            additionalReps,
-                        },
+                        ...(isPhase2
+                            ? [
+                                  {
+                                      exercise: "phase-2-work-capacity",
+                                      resultType: "work-capacity" as const,
+                                      value: String(rounds),
+                                      rounds: rounds ?? 0,
+                                      additionalReps: additionalReps ?? 0,
+                                  },
+                              ]
+                            : []),
                     ],
                     notes: notes?.value.trim() ?? "",
                 };

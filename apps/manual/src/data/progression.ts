@@ -237,7 +237,7 @@ export function getProgressionGuidance(
             return {
                 status: "assessed",
                 guidance:
-                    "Review assessment results and proceed to the next phase.",
+                    "Review the recorded assessment results and training-completion evidence when determining progression",
             };
 
         case "not-assessed":

@@ -239,7 +239,4 @@ html {
     -webkit-print-color-adjust: exact;
   }
 
-  section {
-    break-inside: avoid;
-  }
 }

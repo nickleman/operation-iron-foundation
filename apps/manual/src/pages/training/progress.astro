@@ -1,26 +1,26 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { phase1Assessment, phase2Assessment } from "../../data/assessments";
-import { getPersonalBest } from "../../lib/assessment-records";
 import { workoutCatalog } from "../../data/workout-catalog";
 import { loadTrainingHistory } from "../../lib/training-records";
 
-const phase1PushUpBest = getPersonalBest(phase1Assessment.id, "push-up");
-const phase1AirSquatBest = getPersonalBest(phase1Assessment.id, "air-squat");
-const phase1PlankBest = getPersonalBest(phase1Assessment.id, "plank");
+const trainingHistory = loadTrainingHistory().filter(
+    (entry) => entry.completed,
+);
 
-const phase2PushUpBest = getPersonalBest(phase2Assessment.id, "push-up");
-const phase2AirSquatBest = getPersonalBest(phase2Assessment.id, "air-squat");
-const phase2PlankBest = getPersonalBest(phase2Assessment.id, "plank");
+function numericTrainingBest(field: "pushUps" | "airSquats") {
+    return trainingHistory.reduce<string | null>((best, entry) => {
+        const value = Number(entry[field]);
 
-function numericBest(
-    first: ReturnType<typeof getPersonalBest>,
-    second: ReturnType<typeof getPersonalBest>,
-) {
-    if (!first) return second;
-    if (!second) return first;
+        if (!Number.isFinite(value)) {
+            return best;
+        }
 
-    return Number(first.value) >= Number(second.value) ? first : second;
+        if (!best || value > Number(best)) {
+            return entry[field];
+        }
+
+        return best;
+    }, null);
 }
 
 function durationToSeconds(value: string) {
@@ -28,25 +28,25 @@ function durationToSeconds(value: string) {
     return minutes * 60 + seconds;
 }
 
-function timedBest(
-    first: ReturnType<typeof getPersonalBest>,
-    second: ReturnType<typeof getPersonalBest>,
-) {
-    if (!first) return second;
-    if (!second) return first;
+function timedTrainingBest() {
+    return trainingHistory.reduce<string | null>((best, entry) => {
+        if (!entry.plank || !entry.plank.includes(":")) {
+            return best;
+        }
 
-    return durationToSeconds(first.value) >= durationToSeconds(second.value)
-        ? first
-        : second;
+        if (!best) {
+            return entry.plank;
+        }
+
+        return durationToSeconds(entry.plank) > durationToSeconds(best)
+            ? entry.plank
+            : best;
+    }, null);
 }
 
-const pushUpBest = numericBest(phase1PushUpBest, phase2PushUpBest);
-
-const airSquatBest = numericBest(phase1AirSquatBest, phase2AirSquatBest);
-
-const plankBest = timedBest(phase1PlankBest, phase2PlankBest);
-
-const trainingHistory = loadTrainingHistory();
+const pushUpBest = numericTrainingBest("pushUps");
+const airSquatBest = numericTrainingBest("airSquats");
+const plankBest = timedTrainingBest();
 
 const completedTrainingHistory = trainingHistory
     .filter((entry) => entry.completed)
@@ -110,7 +110,7 @@ function formatDayLabel(day: number) {
                         id="personal-best-push-ups"
                         class="mt-2 text-3xl font-bold"
                     >
-                        {pushUpBest ? pushUpBest.value : "—"}
+                        {pushUpBest ?? "—"}
                     </p>
                 </article>
 
@@ -130,14 +130,14 @@ function formatDayLabel(day: number) {
                         id="personal-best-air-squats"
                         class="mt-2 text-3xl font-bold"
                     >
-                        {airSquatBest ? airSquatBest.value : "—"}
+                        {airSquatBest ?? "—"}
                     </p>
                 </article>
 
                 <article class="border border-iron-border bg-paper p-4">
                     <p class="iron-label">Plank</p>
                     <p id="personal-best-plank" class="mt-2 text-3xl font-bold">
-                        {plankBest ? plankBest.value : "—"}
+                        {plankBest ?? "—"}
                     </p>
                 </article>
             </div>

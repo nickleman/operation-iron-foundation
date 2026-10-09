@@ -157,6 +157,24 @@ const phases = [
                         Review personal bests and assessment trends.
                     </p>
                 </a>
+                <a
+                    href="/training/complete/"
+                    class="border border-khaki-400 bg-white p-5
+           transition hover:bg-khaki-100 md:p-6"
+                >
+                    <p class="field-label text-iron-700">
+                        Phase 1 / Foundations
+                    </p>
+
+                    <h2 class="mt-1 text-2xl uppercase text-iron-900">
+                        Completion
+                    </h2>
+
+                    <p class="mt-2 text-sm leading-6 text-muted">
+                        Review Phase 1 completion status and final assessment
+                        results.
+                    </p>
+                </a>
             </div>
         </section>
 
@@ -313,6 +331,10 @@ const phases = [
     import { loadTrainingHistory } from "../../lib/training-records";
     import { workoutCatalog } from "../../data/workout-catalog";
 
+    import {
+        arePhaseMissionsComplete,
+        isPhaseAssessmentComplete,
+    } from "../../lib/progression";
     const history = loadTrainingHistory();
 
     const completed = history.filter((entry) => entry.completed);
@@ -418,25 +440,55 @@ const phases = [
                     ? "Begin the first training session."
                     : `${completedCount} of ${totalWorkouts} sessions completed.`;
         }
-    } else {
+    } else if (
+        arePhaseMissionsComplete("phase-2") &&
+        !isPhaseAssessmentComplete("phase-2")
+    ) {
         if (nextMission) {
             nextMission.textContent =
-                "All currently available training sessions are complete. Review your results before advancing.";
+                "All Phase 2 training missions are complete. Complete the Phase 2 final assessment.";
         }
 
         if (nextMissionLink) {
-            nextMissionLink.href = "/training/complete/";
+            const phase2AssessmentWorkout = workoutCatalog.find(
+                (workout) =>
+                    workout.phase === 2 &&
+                    workout.week === 4 &&
+                    workout.day === 5,
+            );
 
-            nextMissionLink.textContent = "Review Phase Completion";
+            nextMissionLink.href = phase2AssessmentWorkout
+                ? `/training/${phase2AssessmentWorkout.slug}/`
+                : "/training/progress/";
+            nextMissionLink.textContent = "Complete Final Assessment";
         }
 
         if (missionStatus) {
-            missionStatus.textContent = "Complete";
+            missionStatus.textContent = "Assessment Required";
         }
 
         if (missionStatusDetail) {
             missionStatusDetail.textContent =
-                "All currently available sessions completed.";
+                "All Phase 2 training missions completed. Final assessment remains.";
+        }
+    } else {
+        if (nextMission) {
+            nextMission.textContent =
+                "Phase 2 training and final assessment are complete. Review your recorded results.";
+        }
+
+        if (nextMissionLink) {
+            nextMissionLink.href = "/training/progress/";
+            nextMissionLink.textContent = "Review Progress";
+        }
+
+        if (missionStatus) {
+            missionStatus.textContent = "Phase 2 Complete";
+        }
+
+        if (missionStatusDetail) {
+            missionStatusDetail.textContent =
+                "All Phase 2 missions and the final assessment are complete.";
         }
     }
 </script>
