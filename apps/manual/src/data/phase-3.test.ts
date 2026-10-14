@@ -71,6 +71,15 @@ describe("phase 3 week 2 resolves to the spec's worked example", () => {
     });
 });
 
+describe("phase 3 week 3 resolves to the spec's worked example", () => {
+    it("day 1 matches spec §6.1 week 3", () => {
+        expect(resolvedFor("phase-3-week-3-day-1", "push-up")).toBe(6);
+        expect(resolvedFor("phase-3-week-3-day-1", "air-squat")).toBe(12);
+        expect(resolvedFor("phase-3-week-3-day-1", "inverted-row")).toBe(3);
+        expect(resolvedFor("phase-3-week-3-day-1", "plank")).toBe(30);
+    });
+});
+
 describe("phase 3 week 1 structure", () => {
     it("has five missions, all 30 minutes and phase 3", () => {
         const week1 = phase3Workouts.filter((w) => w.week === 1);
@@ -111,6 +120,23 @@ describe("phase 3 week 2 structure", () => {
         expect(day3.type).toBe("recovery");
         expect(
             day3.blocks.flatMap((b) => b.exercises).some((p) => p.basis),
+        ).toBe(false);
+    });
+});
+
+describe("phase 3 week 3 structure", () => {
+    it("has five missions, all 30 minutes and phase 3, day 5 as the checkpoint", () => {
+        const week3 = phase3Workouts.filter((w) => w.week === 3);
+
+        expect(week3).toHaveLength(5);
+        expect(week3.every((w) => w.duration === 30)).toBe(true);
+        expect(week3.every((w) => w.phase === 3)).toBe(true);
+        expect(week3.map((w) => w.day)).toEqual([1, 2, 3, 4, 5]);
+
+        const day5 = week3.find((w) => w.day === 5)!;
+        expect(day5.type).toBe("assessment");
+        expect(
+            day5.blocks.flatMap((b) => b.exercises).some((p) => p.basis),
         ).toBe(false);
     });
 });

@@ -1141,6 +1141,579 @@ export const phase3Workouts: Workout[] = [
 
         notes:
             "Work-capacity sessions progress 6, 7, 9, and 10 minutes across Phase 3, building toward the 12-minute assessment circuit."
+    },
+
+    /*
+     * ==========================================================================
+     * WEEK 3 — CHECKPOINT
+     *
+     * Volume dips slightly below week two so the mid-phase checkpoint is
+     * measured on fresh legs. Day 5 is a measurement session, not training.
+     * ==========================================================================
+     */
+
+    {
+        slug: "phase-3-week-3-day-1",
+        phase: 3,
+        week: 3,
+        day: 1,
+
+        title: "Strength-Endurance III",
+        mission:
+            "Hold the Phase 3 full-body workload at a level derived from your Phase 2 assessment, easing slightly ahead of this week's checkpoint.",
+
+        type: "training",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 2, unit: "minutes" },
+            { name: "Arm Circles", duration: 30, unit: "seconds" },
+            { name: "Air Squat", reps: 10 },
+            { name: "Standing Hip Hinge", reps: 8 },
+            { name: "Bird Dog", reps: 6, note: "Three per side." }
+        ],
+
+        blocks: [
+            {
+                name: "Full Body Strength-Endurance",
+                rounds: 3,
+                restBetweenRounds: 60,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Stop before technical failure.",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "push-up",
+                            percent: 42,
+                            min: 3
+                        }
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 30,
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "air-squat",
+                            percent: 26,
+                            min: 8
+                        }
+                    },
+                    {
+                        exercise: "hip-hinge",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Maintain a flat back through the full range."
+                    },
+                    {
+                        exercise: "inverted-row",
+                        type: "fixed",
+                        sets: 1,
+                        target: 3,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Use only a stable load-bearing support.",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "inverted-row",
+                            percent: 42,
+                            min: 3
+                        }
+                    },
+                    {
+                        exercise: "plank",
+                        type: "fixed",
+                        sets: 1,
+                        target: 25,
+                        unit: "seconds",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "plank",
+                            percent: 38,
+                            min: 20,
+                            round: 5
+                        }
+                    }
+                ],
+                note:
+                    "These targets are calculated from your recorded Phase 2 assessment, held just below last week's share so Friday's checkpoint is measured on fresh legs."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 3, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 2,
+                unit: "minutes",
+                note: "Allow breathing and effort to settle gradually."
+            }
+        ],
+
+        supplemental: {
+            name: "Hip Hinge Technique",
+            duration: 10,
+            description:
+                "Optional low-fatigue technique practice for the hinge pattern. Accumulate clean repetitions without approaching failure.",
+            exercises: [
+                {
+                    exercise: "hip-hinge",
+                    type: "optional",
+                    sets: 3,
+                    target: 10,
+                    unit: "reps",
+                    rest: 45,
+                    note: "Move the hips, not the waist. Stop if the lower back rounds."
+                }
+            ]
+        },
+
+        coachTips: [
+            "Targets ease slightly this week so Friday's checkpoint reflects fresh capability, not accumulated fatigue.",
+            "The hip hinge pattern should feel familiar; keep bracing and depth consistent.",
+            "Keep transitions deliberate so the circuit does not become an uncontrolled conditioning test."
+        ],
+
+        notes:
+            "This session holds the Phase 3 strength-endurance workload just below week two's level ahead of the mid-phase checkpoint."
+    },
+
+    {
+        slug: "phase-3-week-3-day-2",
+        phase: 3,
+        week: 3,
+        day: 2,
+
+        title: "Lower Body + Durability III",
+        mission:
+            "Hold lower-body capacity and durability work steady, easing slightly ahead of this week's checkpoint.",
+
+        type: "training",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 2, unit: "minutes" },
+            { name: "Air Squat", reps: 10 },
+            { name: "Standing Hip Hinge", reps: 8 },
+            { name: "Glute Bridge", reps: 10 },
+            { name: "Calf Raise", reps: 10 }
+        ],
+
+        blocks: [
+            {
+                name: "Lower Body + Durability",
+                rounds: 3,
+                restBetweenRounds: 60,
+                exercises: [
+                    {
+                        exercise: "hip-hinge",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 30
+                    },
+                    {
+                        exercise: "split-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 6,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Six per leg. Complete one side before changing."
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 30,
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "air-squat",
+                            percent: 26,
+                            min: 8
+                        }
+                    },
+                    {
+                        exercise: "calf-raise",
+                        type: "fixed",
+                        sets: 1,
+                        target: 15,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Control the lowering phase."
+                    },
+                    {
+                        exercise: "wall-sit",
+                        type: "fixed",
+                        sets: 1,
+                        target: 25,
+                        unit: "seconds",
+                        note: "End the hold when position begins to slide."
+                    }
+                ],
+                note:
+                    "Volume holds steady from week two so the hinge, split squat, and wall sit stay sharp ahead of the checkpoint."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 3, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 2,
+                unit: "minutes"
+            }
+        ],
+
+        supplemental: {
+            name: "Lower Leg Durability",
+            duration: 10,
+            description:
+                "Optional low-fatigue work for the ankles and calves. This is the tissue most affected by rising training volume.",
+            exercises: [
+                {
+                    exercise: "calf-raise",
+                    type: "optional",
+                    sets: 3,
+                    target: 15,
+                    unit: "reps",
+                    rest: 45,
+                    note: "Slow and even. Do not bounce."
+                }
+            ]
+        },
+
+        coachTips: [
+            "Split squats continue to expose a stronger and a weaker side. Keep training both to the weaker side's quality.",
+            "The wall sit is measured by position, not by the clock.",
+            "Calf work remains the main defence against volume-related complaints as the phase progresses."
+        ],
+
+        notes:
+            "This session holds the unilateral, lower-leg, and sustained isometric durability work steady ahead of the mid-phase checkpoint."
+    },
+
+    {
+        slug: "phase-3-week-3-day-3",
+        phase: 3,
+        week: 3,
+        day: 3,
+
+        title: "Recovery & Mobility III",
+        mission:
+            "Recover from this week's Phase 3 workload while maintaining easy movement and controlled trunk mobility ahead of Friday's checkpoint.",
+
+        type: "recovery",
+        duration: 30,
+
+        warmup: [
+            { name: "Easy Walking", duration: 5, unit: "minutes" }
+        ],
+
+        blocks: [
+            {
+                name: "Easy Movement",
+                rounds: 2,
+                restBetweenRounds: 30,
+                exercises: [
+                    {
+                        exercise: "bird-dog",
+                        type: "fixed",
+                        sets: 1,
+                        target: 6,
+                        unit: "reps",
+                        note: "Three per side. Move slowly."
+                    },
+                    {
+                        exercise: "dead-bug",
+                        type: "fixed",
+                        sets: 1,
+                        target: 6,
+                        unit: "reps",
+                        note: "Three per side. Stop before fatigue changes control."
+                    },
+                    {
+                        exercise: "hip-hinge",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps",
+                        note: "Easy repetitions for pattern practice, not training effect."
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps"
+                    }
+                ],
+                note:
+                    "Keep this session easy. Recovery is the training objective today."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 10, unit: "minutes" },
+            { name: "Controlled Breathing", duration: 3, unit: "minutes" }
+        ],
+
+        supplemental: {
+            name: "Recovery Walk",
+            duration: 10,
+            description:
+                "Optional easy walking at a conversational pace. Do not turn this into conditioning work.",
+            exercises: []
+        },
+
+        coachTips: [
+            "You should finish this session feeling better, not more fatigued.",
+            "Use the easy hinge repetitions to reinforce the pattern while you are fresh.",
+            "If fatigue is unusually high, walk and recover instead of completing the movement circuit."
+        ]
+    },
+
+    {
+        slug: "phase-3-week-3-day-4",
+        phase: 3,
+        week: 3,
+        day: 4,
+
+        title: "Upper Body + Trunk Durability III",
+        mission:
+            "Hold upper-body pushing and pulling capacity steady alongside direct shoulder and trunk durability work, easing slightly ahead of this week's checkpoint.",
+
+        type: "training",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 2, unit: "minutes" },
+            { name: "Arm Circles", duration: 30, unit: "seconds" },
+            { name: "Incline Push-Up", reps: 6 },
+            { name: "Bird Dog", reps: 6, note: "Three per side." },
+            { name: "Dead Bug", reps: 6, note: "Three per side." }
+        ],
+
+        blocks: [
+            {
+                name: "Upper Body + Trunk Durability",
+                rounds: 3,
+                restBetweenRounds: 60,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Use incline push-ups if technique deteriorates.",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "push-up",
+                            percent: 42,
+                            min: 3
+                        }
+                    },
+                    {
+                        exercise: "inverted-row",
+                        type: "fixed",
+                        sets: 1,
+                        target: 3,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Use only a stable load-bearing support.",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "inverted-row",
+                            percent: 42,
+                            min: 3
+                        }
+                    },
+                    {
+                        exercise: "scapular-pull",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Keep the arms straight throughout."
+                    },
+                    {
+                        exercise: "plank",
+                        type: "fixed",
+                        sets: 1,
+                        target: 25,
+                        unit: "seconds",
+                        rest: 30,
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            exercise: "plank",
+                            percent: 38,
+                            min: 20,
+                            round: 5
+                        }
+                    },
+                    {
+                        exercise: "side-plank",
+                        type: "fixed",
+                        sets: 1,
+                        target: 20,
+                        unit: "seconds",
+                        note: "Twenty seconds per side."
+                    }
+                ],
+                note:
+                    "Pushing and pulling targets are calculated from your Phase 2 assessment, held just below last week's share so Friday's checkpoint is measured on fresh legs."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 3, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 2,
+                unit: "minutes"
+            }
+        ],
+
+        supplemental: {
+            name: "Shoulder Durability",
+            duration: 10,
+            description:
+                "Optional low-fatigue shoulder work. Short range, controlled, and well short of failure.",
+            exercises: [
+                {
+                    exercise: "scapular-pull",
+                    type: "optional",
+                    sets: 3,
+                    target: 8,
+                    unit: "reps",
+                    rest: 45,
+                    note: "Use only a stable load-bearing support. Do not improvise with unstable furniture."
+                }
+            ]
+        },
+
+        coachTips: [
+            "The scapular pull should now feel familiar. If your elbows bend, it has become a row.",
+            "Shoulder durability work is what allows pulling volume to rise safely later in the phase.",
+            "Switch to incline push-ups before technique breaks down, not after."
+        ],
+
+        notes:
+            "This session holds scaled pushing and pulling work steady alongside direct scapular and trunk durability training ahead of the mid-phase checkpoint."
+    },
+
+    {
+        slug: "phase-3-week-3-day-5",
+        phase: 3,
+        week: 3,
+        day: 5,
+
+        title: "Phase 3 Checkpoint",
+        mission:
+            "Measure the capabilities developed so far in Phase 3 and establish fresh performance information to rebase the second half of the phase.",
+
+        type: "assessment",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 3, unit: "minutes" },
+            { name: "Arm Circles", duration: 30, unit: "seconds" },
+            { name: "Air Squat", reps: 8 },
+            { name: "Incline Push-Up", reps: 5 },
+            { name: "Bird Dog", reps: 4, note: "Two per side." }
+        ],
+
+        blocks: [
+            {
+                name: "Push-Up Checkpoint",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "maximum",
+                        instruction: "Maximum clean repetitions",
+                        rest: 120,
+                        note:
+                            "Stop when another technically sound repetition is no longer available."
+                    }
+                ]
+            },
+            {
+                name: "Air Squat Checkpoint",
+                duration: 2,
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "air-squat",
+                        type: "maximum",
+                        rest: 120,
+                        instruction: "Maximum clean repetitions in 2 minutes",
+                        note:
+                            "Use a controlled, repeatable depth. Brief pauses are allowed. Stop if movement quality breaks down."
+                    }
+                ]
+            },
+            {
+                name: "Plank Checkpoint",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "plank",
+                        type: "maximum",
+                        instruction: "Maximum clean hold",
+                        rest: 120,
+                        note:
+                            "End the hold when body alignment can no longer be maintained."
+                    }
+                ]
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 5, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 3,
+                unit: "minutes",
+                note: "Allow effort and breathing to settle gradually."
+            }
+        ],
+
+        coachTips: [
+            "This is a re-calibration measurement, not a work-capacity session — treat it as a measurement, not a competition.",
+            "Recording this checkpoint rebases your weeks 4 through 6 prescriptions on current performance.",
+            "Skipping it is allowed; weeks 4 through 6 will simply continue to base prescriptions on your Phase 2 assessment.",
+            "Use the same movement standards practiced throughout Phase 3."
+        ],
+
+        notes:
+            "The Phase 3 checkpoint measures upper-body pushing, lower-body endurance, and trunk endurance at the midpoint of the phase. Only technically sound performance should be recorded."
     }
 ];
 
