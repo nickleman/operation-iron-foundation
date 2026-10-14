@@ -154,6 +154,7 @@ export const exercises: Exercise[] = [
         progressions: [
             "Tempo Air Squat",
             "Pause Squat",
+            "Goblet Squat",
             "Jump Squat",
             "Pistol Squat"
         ],
@@ -238,6 +239,8 @@ export const exercises: Exercise[] = [
         progressions: [
             "Jumping Lunge",
             "Weighted Walking Lunge",
+            "Suitcase Carry",
+            "Farmer's Carry",
         ],
 
         illustration: {
@@ -887,6 +890,567 @@ export const exercises: Exercise[] = [
             caption:
                 "Inverted row — pull the chest toward a stable support while maintaining whole-body alignment.",
         },
+    },
+
+    {
+        number: "12",
+        slug: "hip-hinge",
+        name: "Hip Hinge",
+        subtitle:
+            "Fundamental bending pattern that loads the hips and hamstrings while keeping the spine neutral.",
+
+        difficulty: "Recruit",
+        equipment: "None",
+        primary: "Hamstrings / Glutes",
+        secondary: "Lower Back / Core",
+
+        mission:
+            "Establish the hinge pattern that underpins all safe lifting and carrying, developing posterior-chain strength without loading the spine.",
+
+        setup: [
+            {
+                description:
+                    "Stand with your feet about hip width apart and a soft bend in your knees.",
+            },
+            {
+                description:
+                    "Set your shoulders down and back, and brace your abdomen.",
+            },
+            {
+                description:
+                    "Rest your hands on the front of your thighs so you can track their path.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Push your hips backward and allow your torso to tip forward as one rigid unit.",
+            },
+            {
+                description:
+                    "Slide your hands down your thighs, keeping your back flat and your neck in line with your spine.",
+            },
+            {
+                description:
+                    "Stop when you feel a firm stretch through the hamstrings, then drive your hips forward to stand tall.",
+            },
+        ],
+
+        commonMistakes: [
+            "Rounding the lower back.",
+            "Turning the movement into a squat by bending the knees too much.",
+            "Reaching toward the floor with the hands instead of moving the hips.",
+            "Overextending the lower back at the top.",
+            "Looking upward and extending the neck.",
+        ],
+
+        coachTips: [
+            "The movement happens at the hips, not the waist.",
+            "A dowel or broomstick along the back confirms a neutral spine if you are unsure.",
+            "Depth matters less than keeping the back flat throughout.",
+        ],
+
+        regressions: [
+            "Hip Hinge to a Chair",
+            "Shortened Range Hip Hinge",
+        ],
+
+        progressions: [
+            "Single-Leg Hip Hinge",
+            "Kettlebell Deadlift",
+            "Kettlebell Swing",
+        ],
+    },
+
+    {
+        number: "13",
+        slug: "split-squat",
+        name: "Split Squat",
+        subtitle:
+            "Stationary single-leg squatting pattern that builds unilateral leg strength and exposes side-to-side differences.",
+
+        difficulty: "Recruit",
+        equipment: "None",
+        primary: "Quadriceps / Glutes",
+        secondary: "Hamstrings / Core",
+
+        mission:
+            "Develop single-leg strength and balance so that lower-body capacity is not limited by the weaker side.",
+
+        setup: [
+            {
+                description:
+                    "Step one foot forward into a long stride, keeping your feet about hip width apart laterally.",
+            },
+            {
+                description:
+                    "Lift the heel of the rear foot so the rear leg rests on the ball of the foot.",
+            },
+            {
+                description:
+                    "Stand tall with your torso upright and your abdomen braced.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Lower straight down by bending both knees until the rear knee approaches the floor.",
+            },
+            {
+                description:
+                    "Keep your torso upright and your front shin close to vertical.",
+            },
+            {
+                description:
+                    "Drive through the front foot to return to the starting position without shifting your stance.",
+            },
+        ],
+
+        commonMistakes: [
+            "Taking too short a stride, which forces the front knee far forward.",
+            "Leaning the torso toward the front leg.",
+            "Allowing the front knee to collapse inward.",
+            "Pushing off the rear foot instead of driving through the front.",
+            "Letting the stance drift between repetitions.",
+        ],
+
+        coachTips: [
+            "Complete all repetitions on one leg before changing sides.",
+            "Hold a wall or doorframe lightly if balance is the limiting factor.",
+            "Expect one side to be stronger; train both sides to the weaker side's quality.",
+        ],
+
+        regressions: [
+            "Supported Split Squat",
+            "Shortened Range Split Squat",
+        ],
+
+        progressions: [
+            "Rear-Foot-Elevated Split Squat",
+            "Goblet Split Squat",
+        ],
+    },
+
+    {
+        number: "14",
+        slug: "calf-raise",
+        name: "Calf Raise",
+        subtitle:
+            "Simple lower-leg movement that builds the ankle and calf durability needed to absorb rising training volume.",
+
+        difficulty: "Recruit",
+        equipment: "None",
+        primary: "Calves",
+        secondary: "Ankles / Feet",
+
+        mission:
+            "Strengthen the lower leg so that the ankles and feet tolerate increased walking, conditioning, and repeated ground contact.",
+
+        setup: [
+            {
+                description:
+                    "Stand tall with your feet about hip width apart and your weight balanced over the middle of each foot.",
+            },
+            {
+                description:
+                    "Rest your fingertips on a wall or doorframe for balance if needed.",
+            },
+            {
+                description:
+                    "Brace your abdomen and keep your legs straight without locking the knees.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Press through the balls of your feet and lift your heels as high as you can control.",
+            },
+            {
+                description:
+                    "Pause briefly at the top without rolling toward the outside of the foot.",
+            },
+            {
+                description:
+                    "Lower your heels under control until they return to the floor.",
+            },
+        ],
+
+        commonMistakes: [
+            "Bouncing through the repetitions.",
+            "Rolling outward onto the little toes.",
+            "Bending the knees to generate height.",
+            "Leaning heavily on the wall for support.",
+            "Cutting the lowering phase short.",
+        ],
+
+        coachTips: [
+            "Control the lowering phase; it produces most of the durability benefit.",
+            "Use a slow, even tempo rather than chasing repetitions.",
+            "Keep the pressure spread across the ball of the foot, not the outer edge.",
+        ],
+
+        regressions: [
+            "Supported Calf Raise",
+            "Shortened Range Calf Raise",
+        ],
+
+        progressions: [
+            "Single-Leg Calf Raise",
+            "Loaded Single-Leg Calf Raise",
+        ],
+    },
+
+    {
+        number: "15",
+        slug: "scapular-pull",
+        name: "Scapular Pull",
+        subtitle:
+            "Short-range pulling movement that trains the shoulder blades directly and builds upper-back durability.",
+
+        difficulty: "Recruit",
+        equipment: "Stable Load-Bearing Surface",
+        primary: "Scapular Retractors / Mid-Back",
+        secondary: "Rear Shoulders / Grip",
+
+        mission:
+            "Strengthen the muscles that control the shoulder blades so the shoulders tolerate repeated pulling work without irritation.",
+
+        setup: [
+            {
+                description:
+                    "Use only a stable, load-bearing support that cannot slide, tip, fold, or collapse under your bodyweight.",
+            },
+            {
+                description:
+                    "Set up beneath the support as you would for an inverted row, with your arms straight and your body in a controlled line.",
+            },
+            {
+                description:
+                    "Let your shoulder blades relax upward so you begin from a fully extended position.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Without bending your elbows, pull your shoulder blades down and together.",
+            },
+            {
+                description:
+                    "Your chest will rise a short distance; this is the full range of the movement.",
+            },
+            {
+                description:
+                    "Hold briefly, then allow the shoulder blades to return to the starting position under control.",
+            },
+        ],
+
+        commonMistakes: [
+            "Bending the elbows and turning the movement into a row.",
+            "Shrugging the shoulders toward the ears.",
+            "Allowing the hips to sag out of line.",
+            "Rushing through the range without a pause.",
+            "Using an unstable or improvised support.",
+        ],
+
+        coachTips: [
+            "Use only a stable load-bearing support. Do not improvise with unstable furniture.",
+            "The range is deliberately short; quality matters far more than distance.",
+            "Keep the arms straight throughout so the shoulder blades do the work.",
+        ],
+
+        regressions: [
+            "Higher Support Scapular Pull",
+            "Standing Scapular Retraction",
+        ],
+
+        progressions: [
+            "Lower Support Scapular Pull",
+            "Dead Hang on a Pull-Up Bar",
+        ],
+    },
+
+    {
+        number: "16",
+        slug: "wall-sit",
+        name: "Wall Sit",
+        subtitle:
+            "Sustained lower-body hold that builds the leg endurance needed to keep working after the legs begin to fatigue.",
+
+        difficulty: "Recruit",
+        equipment: "Flat Wall",
+        primary: "Quadriceps",
+        secondary: "Glutes / Core",
+
+        mission:
+            "Develop sustained lower-body endurance under continuous tension, training the ability to hold a working position rather than produce repetitions.",
+
+        setup: [
+            {
+                description:
+                    "Stand with your back flat against a smooth wall and your feet about hip width apart.",
+            },
+            {
+                description:
+                    "Walk your feet forward roughly two foot-lengths from the wall.",
+            },
+            {
+                description:
+                    "Slide down the wall until your thighs are approximately parallel to the floor.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Hold the position with your knees stacked above your ankles and your shins near vertical.",
+            },
+            {
+                description:
+                    "Keep your back flat against the wall and your weight through your heels.",
+            },
+            {
+                description:
+                    "Breathe steadily throughout, and end the hold when your position begins to slide.",
+            },
+        ],
+
+        commonMistakes: [
+            "Letting the knees travel forward past the toes.",
+            "Resting the hands on the thighs to unload the legs.",
+            "Holding the breath.",
+            "Sitting too high to create a meaningful demand.",
+            "Allowing the knees to drift inward as fatigue builds.",
+        ],
+
+        coachTips: [
+            "End the hold when position breaks down, not when it becomes uncomfortable.",
+            "A higher position is a legitimate regression; depth can increase over time.",
+            "Keep the hands off the legs so the load stays where it belongs.",
+        ],
+
+        regressions: [
+            "Higher Wall Sit",
+            "Shorter Interval Wall Sit",
+        ],
+
+        progressions: [
+            "Single-Leg Wall Sit",
+            "Longer Duration Wall Sit",
+        ],
+    },
+
+    {
+        number: "17",
+        slug: "squat-thrust",
+        name: "Squat Thrust",
+        subtitle:
+            "Whole-body transition movement that drives breathing rate without requiring equipment or jumping impact.",
+
+        difficulty: "Recruit",
+        equipment: "None",
+        primary: "Full Body",
+        secondary: "Shoulders / Core",
+
+        mission:
+            "Raise and sustain working heart rate during conditioning circuits while keeping impact low and movement quality repeatable.",
+
+        setup: [
+            {
+                description:
+                    "Stand tall with your feet about shoulder width apart in a clear space.",
+            },
+            {
+                description:
+                    "Ensure the floor is not slippery and you have room to extend fully.",
+            },
+            {
+                description:
+                    "Brace your abdomen before beginning.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Squat down and place both hands on the floor in front of your feet.",
+            },
+            {
+                description:
+                    "Step or hop your feet backward until your body forms a straight line in a plank position.",
+            },
+            {
+                description:
+                    "Return your feet beneath your hips and stand tall to complete the repetition.",
+            },
+        ],
+
+        commonMistakes: [
+            "Allowing the hips to sag in the extended position.",
+            "Rushing until the movement becomes uncontrolled.",
+            "Landing heavily through the hands or feet.",
+            "Failing to stand fully upright at the top.",
+            "Holding the breath instead of breathing rhythmically.",
+        ],
+
+        coachTips: [
+            "Step the feet rather than hopping if the knees or wrists object.",
+            "Pace the movement so the last repetition looks like the first.",
+            "This is a conditioning movement; preserve position as breathing rate climbs.",
+        ],
+
+        regressions: [
+            "Stepped Squat Thrust",
+            "Elevated Hand Squat Thrust",
+        ],
+
+        progressions: [
+            "Squat Thrust with Push-Up",
+            "Continuous Squat Thrust Intervals",
+        ],
+    },
+
+    {
+        number: "18",
+        slug: "back-extension",
+        name: "Prone Back Extension",
+        subtitle:
+            "Floor-based posterior-chain movement that builds endurance in the muscles supporting the spine.",
+
+        difficulty: "Recruit",
+        equipment: "None",
+        primary: "Lower Back / Glutes",
+        secondary: "Upper Back / Hamstrings",
+
+        mission:
+            "Build endurance in the muscles that hold the spine in position, supporting posture and tolerance of sustained work.",
+
+        setup: [
+            {
+                description:
+                    "Lie face down with your legs straight and your forehead resting toward the floor.",
+            },
+            {
+                description:
+                    "Place your arms alongside your body with your palms facing inward.",
+            },
+            {
+                description:
+                    "Draw your shoulders down away from your ears.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Lift your chest a short distance from the floor by extending through the upper back.",
+            },
+            {
+                description:
+                    "Keep your neck in line with your spine and your gaze toward the floor.",
+            },
+            {
+                description:
+                    "Pause briefly at the top, then lower under control.",
+            },
+        ],
+
+        commonMistakes: [
+            "Lifting too high and compressing the lower back.",
+            "Craning the neck to look forward.",
+            "Using momentum to generate height.",
+            "Holding the breath during the lift.",
+            "Letting the legs lift instead of the chest.",
+        ],
+
+        coachTips: [
+            "A small range performed well is the objective; this is not a maximum-height movement.",
+            "Stop immediately if you feel pinching in the lower back.",
+            "Keep the gaze down so the neck follows the spine.",
+        ],
+
+        regressions: [
+            "Shortened Range Back Extension",
+            "Alternating Arm and Leg Lift",
+        ],
+
+        progressions: [
+            "Arms-Extended Back Extension",
+            "Longer Hold Back Extension",
+        ],
+    },
+
+    {
+        number: "19",
+        slug: "hollow-hold",
+        name: "Hollow Hold",
+        subtitle:
+            "Anterior trunk position that trains the abdomen to resist extension under sustained tension.",
+
+        difficulty: "Recruit",
+        equipment: "None",
+        primary: "Abdominals",
+        secondary: "Hip Flexors / Shoulders",
+
+        mission:
+            "Train the front of the trunk to hold a braced position, complementing the plank with a different and more demanding trunk challenge.",
+
+        setup: [
+            {
+                description:
+                    "Lie on your back with your arms alongside your body and your legs straight.",
+            },
+            {
+                description:
+                    "Press your lower back firmly into the floor and hold it there.",
+            },
+            {
+                description:
+                    "Brace your abdomen as though preparing to absorb a light impact.",
+            },
+        ],
+
+        execution: [
+            {
+                description:
+                    "Lift your shoulders and legs a short distance from the floor while keeping your lower back pressed down.",
+            },
+            {
+                description:
+                    "Hold the position with your legs straight and your gaze toward your thighs.",
+            },
+            {
+                description:
+                    "End the hold the moment your lower back lifts away from the floor.",
+            },
+        ],
+
+        commonMistakes: [
+            "Allowing the lower back to arch away from the floor.",
+            "Lifting the legs too low for the current level of strength.",
+            "Pulling the chin toward the chest.",
+            "Holding the breath throughout.",
+            "Continuing the hold after the back position is lost.",
+        ],
+
+        coachTips: [
+            "Lower back contact with the floor is the standard; raise the legs higher to make it easier.",
+            "Bend the knees to shorten the lever if the position cannot be held.",
+            "Quality of position determines the duration, not the clock.",
+        ],
+
+        regressions: [
+            "Bent-Knee Hollow Hold",
+            "Dead Bug",
+        ],
+
+        progressions: [
+            "Arms-Overhead Hollow Hold",
+            "Hollow Rock",
+        ],
     },
 
 ];
