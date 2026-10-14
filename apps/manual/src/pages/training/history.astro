@@ -43,6 +43,79 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                     Loading training history…
                 </div>
             </div>
+
+            <section
+                class="mt-10 overflow-hidden rounded-xl border
+             border-(--iron-border) bg-(--iron-paper)"
+            >
+                <div
+                    class="border-b border-(--iron-border)
+                 bg-(--iron-olive) px-5 py-5 md:px-6"
+                >
+                    <div
+                        class="text-xs font-bold uppercase tracking-[0.16em]
+                     text-white/70"
+                    >
+                        Record Transfer
+                    </div>
+
+                    <h2
+                        class="mt-1 text-xl font-bold uppercase tracking-wide
+                     text-white"
+                    >
+                        Training Records
+                    </h2>
+                </div>
+
+                <div class="px-5 py-5 md:px-6">
+                    <p class="text-sm leading-6 text-(--iron-muted)">
+                        Export every recorded training session, assessment,
+                        and checklist to a single file. Import a previously
+                        exported file to restore records in this browser.
+                    </p>
+
+                    <div
+                        class="mt-6 flex flex-col gap-4
+                     sm:flex-row sm:items-center sm:justify-between"
+                    >
+                        <button
+                            type="button"
+                            data-export-records
+                            class="rounded-md bg-(--iron-olive) px-4 py-2
+                         text-sm font-bold text-white transition
+                         hover:bg-(--iron-olive-dark)
+                         focus:outline-none focus:ring-2
+                         focus:ring-(--iron-olive) focus:ring-offset-2"
+                        >
+                            Export Records
+                        </button>
+
+                        <label class="block">
+                            <span
+                                class="text-xs font-bold uppercase
+                             tracking-[0.12em] text-(--iron-muted)"
+                            >
+                                Import Records
+                            </span>
+
+                            <input
+                                type="file"
+                                accept="application/json"
+                                data-import-records
+                                class="mt-2 block text-sm
+                             text-(--iron-muted)"
+                            />
+                        </label>
+                    </div>
+
+                    <div
+                        data-transfer-status
+                        class="mt-4 text-xs font-semibold
+                     text-(--iron-muted)"
+                        aria-live="polite"
+                    ></div>
+                </div>
+            </section>
         </div>
     </main>
 </BaseLayout>
@@ -50,6 +123,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 <script>
     import { loadTrainingHistory } from "../../lib/training-records";
     import { workoutCatalog } from "../../data/workout-catalog";
+    import {
+        collectRecords,
+        parseRecordsExport,
+        restoreRecords,
+        serializeRecords,
+    } from "../../lib/records-transfer";
 
     const root = document.querySelector<HTMLElement>("#history-root");
 
@@ -204,5 +283,90 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         </div>
       `;
         }
+    }
+
+    const exportButton = document.querySelector<HTMLButtonElement>(
+        "[data-export-records]",
+    );
+    const importInput = document.querySelector<HTMLInputElement>(
+        "[data-import-records]",
+    );
+    const transferStatus = document.querySelector<HTMLElement>(
+        "[data-transfer-status]",
+    );
+
+    function setTransferStatus(message: string): void {
+        if (transferStatus) {
+            transferStatus.textContent = message;
+        }
+    }
+
+    if (exportButton) {
+        exportButton.addEventListener("click", () => {
+            const entries = collectRecords();
+            const json = serializeRecords(entries);
+            const blob = new Blob([json], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const date = new Date().toISOString().slice(0, 10);
+
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `iron-foundation-records-${date}.json`;
+            link.click();
+
+            URL.revokeObjectURL(url);
+
+            setTransferStatus(
+                `Exported ${Object.keys(entries).length} record${
+                    Object.keys(entries).length === 1 ? "" : "s"
+                }.`,
+            );
+        });
+    }
+
+    if (importInput) {
+        importInput.addEventListener("change", () => {
+            const file = importInput.files?.[0];
+
+            if (!file) {
+                return;
+            }
+
+            if (
+                !window.confirm(
+                    "Restoring will overwrite existing records with the same keys. Continue?",
+                )
+            ) {
+                importInput.value = "";
+                return;
+            }
+
+            file
+                .text()
+                .then((text) => {
+                    const data = parseRecordsExport(text);
+
+                    if (!data) {
+                        setTransferStatus(
+                            "Import failed: the selected file is not a valid records export.",
+                        );
+                        return;
+                    }
+
+                    const restored = restoreRecords(data);
+
+                    setTransferStatus(
+                        `Restored ${restored} record${restored === 1 ? "" : "s"}.`,
+                    );
+                })
+                .catch(() => {
+                    setTransferStatus(
+                        "Import failed: the selected file could not be read.",
+                    );
+                })
+                .finally(() => {
+                    importInput.value = "";
+                });
+        });
     }
 </script>
