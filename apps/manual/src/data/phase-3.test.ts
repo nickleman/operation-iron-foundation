@@ -214,6 +214,26 @@ describe("phase 3 week 4 rebases against the checkpoint", () => {
     });
 });
 
+describe("phase 3 week 5 resolves to the spec's worked example", () => {
+    it("day 1 falls back to the Phase 2 assessment when no checkpoint is recorded", () => {
+        expect(resolvedFor("phase-3-week-5-day-1", "push-up")).toBe(8);
+        expect(resolvedFor("phase-3-week-5-day-1", "air-squat")).toBe(16);
+        expect(resolvedFor("phase-3-week-5-day-1", "inverted-row")).toBe(4);
+        expect(resolvedFor("phase-3-week-5-day-1", "plank")).toBe(40);
+    });
+});
+
+describe("phase 3 week 5 structure", () => {
+    it("has five missions, all 30 minutes and phase 3", () => {
+        const week5 = phase3Workouts.filter((w) => w.week === 5);
+
+        expect(week5).toHaveLength(5);
+        expect(week5.every((w) => w.duration === 30)).toBe(true);
+        expect(week5.every((w) => w.phase === 3)).toBe(true);
+        expect(week5.map((w) => w.day)).toEqual([1, 2, 3, 4, 5]);
+    });
+});
+
 describe("the display regex rewrites only the target number", () => {
     const rewrite = (authored: string, value: number) =>
         authored.replace(/(\d+)(?!.*\d)/, String(value));
