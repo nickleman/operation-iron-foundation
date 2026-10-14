@@ -246,6 +246,32 @@ describe("phase 3 week 6 resolves to the spec's worked example", () => {
     });
 });
 
+describe("phase 3 week 6 day 1 carries the displaced scapular-pull", () => {
+    it("places an authored scapular-pull immediately after inverted-row, with no basis", () => {
+        const exercises = prescriptionsOf("phase-3-week-6-day-1");
+        const invertedRowIndex = exercises.findIndex(
+            (p) => p.exercise === "inverted-row",
+        );
+        const scapularPullIndex = exercises.findIndex(
+            (p) => p.exercise === "scapular-pull",
+        );
+
+        expect(scapularPullIndex).toBe(invertedRowIndex + 1);
+
+        const scapularPull = exercises[scapularPullIndex];
+        expect(scapularPull.target).toBe(6);
+        expect(scapularPull.unit).toBe("reps");
+        expect(scapularPull.basis).toBeUndefined();
+    });
+
+    it("does not add scapular-pull to day 2", () => {
+        const day2Exercises = prescriptionsOf("phase-3-week-6-day-2");
+        expect(
+            day2Exercises.some((p) => p.exercise === "scapular-pull"),
+        ).toBe(false);
+    });
+});
+
 describe("phase 3 week 6 structure", () => {
     it("has five missions, all 30 minutes and phase 3, days 4 and 5 as the two assessments", () => {
         const week6 = phase3Workouts.filter((w) => w.week === 6);

@@ -2978,6 +2978,15 @@ export const phase3Workouts: Workout[] = [
                         }
                     },
                     {
+                        exercise: "scapular-pull",
+                        type: "fixed",
+                        sets: 1,
+                        target: 6,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Keep the arms straight throughout."
+                    },
+                    {
                         exercise: "plank",
                         type: "fixed",
                         sets: 1,
@@ -2995,7 +3004,7 @@ export const phase3Workouts: Workout[] = [
                     }
                 ],
                 note:
-                    "These targets are deliberately reduced ahead of this week's two assessments, resolved from your Phase 3 checkpoint, or your Phase 2 assessment if the checkpoint was not recorded. Two easy rounds are enough; this session is not the training stimulus for the week."
+                    "These targets are deliberately reduced ahead of this week's two assessments, resolved from your Phase 3 checkpoint, or your Phase 2 assessment if the checkpoint was not recorded. The scapular pull keeps direct shoulder durability work in the session since day four is now the strength assessment. Two easy rounds are enough; this session is not the training stimulus for the week."
             }
         ],
 
@@ -3030,11 +3039,12 @@ export const phase3Workouts: Workout[] = [
         coachTips: [
             "This session is deliberately reduced so your strength and capacity assessments later this week are not run on accumulated fatigue.",
             "Your targets still scale from your Phase 3 checkpoint, if you recorded one, rather than your Phase 2 assessment.",
+            "The scapular pull moves here this week; day four is now the strength assessment, not a training day. If your elbows bend, it has become a row.",
             "Two rounds is the full prescription this week. Do not add a third."
         ],
 
         notes:
-            "This session tapers the Phase 3 strength-endurance workload well below training levels ahead of this week's two assessments."
+            "This session tapers the Phase 3 strength-endurance workload well below training levels, and carries the week's shoulder durability work, ahead of this week's two assessments."
     },
 
     {
