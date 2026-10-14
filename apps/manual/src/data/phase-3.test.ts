@@ -62,6 +62,15 @@ describe("phase 3 week 1 resolves to the spec's worked example", () => {
     });
 });
 
+describe("phase 3 week 2 resolves to the spec's worked example", () => {
+    it("day 1 matches spec §6.1 week 2", () => {
+        expect(resolvedFor("phase-3-week-2-day-1", "push-up")).toBe(6);
+        expect(resolvedFor("phase-3-week-2-day-1", "air-squat")).toBe(13);
+        expect(resolvedFor("phase-3-week-2-day-1", "inverted-row")).toBe(4);
+        expect(resolvedFor("phase-3-week-2-day-1", "plank")).toBe(30);
+    });
+});
+
 describe("phase 3 week 1 structure", () => {
     it("has five missions, all 30 minutes and phase 3", () => {
         const week1 = phase3Workouts.filter((w) => w.week === 1);
