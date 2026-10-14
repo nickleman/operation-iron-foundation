@@ -193,7 +193,6 @@ export interface ResolvedPrescription {
   /** Present only when source is "scaled" — used for the display note. */
   reference?: {
     assessmentId: string;
-    assessmentName: string;
     exercise: string;
     value: number;
   };
@@ -227,7 +226,13 @@ The site is statically generated, so the authored `target` renders at build time
 client substitutes the resolved value on load. To prevent a computed value from looking like
 a defect, a scaled prescription displays a field note in the established style:
 
-> **6 reps** · scaled from your Phase 2 push-up max (14)
+> **6 reps** · scaled from your recorded push-up result (14)
+
+The note names the movement and the reference value but not the source assessment. Naming it
+would require the resolver to import the assessment definitions, which inverts the build
+order — the resolver is needed before the Phase 3 assessments are defined. The
+`ResolvedPrescription.reference` carries `assessmentId` regardless, so a later change can
+display the assessment name without touching the resolver's logic.
 
 Authored prescriptions display exactly as they do today, with no note. The substitution
 happens in the existing workout display component; both values occupy the same slot, so

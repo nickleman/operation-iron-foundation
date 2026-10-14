@@ -1,273 +1,189 @@
-# Operation Iron Foundation — Chat Handoff
+# Operation Iron Foundation — Project Handoff
 
-## Project
+# OPERATION IRON FOUNDATION
 
-I am building **Operation Iron Foundation**, a military-style physical training field manual and training program.
+Project continuity brief · October 2026
 
-Repository:
+Phase 1 — Foundations
+
+Volume I · Completed baseline
+
+Phase 2 — Development
+
+Volume II · 40 missions across two phases completed in the application
+
+Milestone 2.7F — Phase 2 Release
+
+Marked complete by the user; release baseline and milestone documentation reorganized.
+
+Next: Phase 3 — Operational Readiness
+
+Design and plan the next training volume; no original roadmap milestones remain.
+
+## 1. Project purpose and vision
+
+Operation Iron Foundation is a military-style physical training field manual delivered as a static website. It is intended to guide a trainee from a modest fitness baseline toward progressively greater physical capability and operational readiness.
+
+The project is not intended to be a generic fitness application. Its identity is a structured training manual with progressive instruction, defined missions, exercise standards, assessment, training records, and measurable progression.
+
+The project is organized into training volumes:
+
+- Volume I — Foundations: Phase 1, establishing consistent training habits, basic movement competency, and foundational capacity.
+- Volume II — Development: Phase 2, building on the foundational program with more demanding training and formal assessment.
+- Volume III — Operational Readiness: Phase 3 and beyond, to be designed as the next stage of development.
+
+The guiding principle is to build the training program deliberately, preserve prior work, and avoid adding infrastructure that does not serve a defined training requirement.
+
+## 2. Technology stack and repository
+
+Repository
 
 `~/Projects/Operation-Iron-Foundation`
 
-The project is a pnpm monorepo. The manual is the Astro app:
+Application
 
-`apps/manual`
+`apps/manual` — Astro, TypeScript, Tailwind CSS
 
-Primary stack:
+Package management
 
-- Astro
-- TypeScript
-- Tailwind CSS
-- pnpm
-- CachyOS/Linux development environment
+pnpm workspace with five workspace projects
 
-The manual has two major areas:
+Persistence
 
-1. **Exercise Encyclopedia**
-2. **Training Program**
+Browser localStorage for training and assessment records
 
-The work is being developed incrementally through numbered milestones.
+The site uses Astro's static output. Dynamic behavior such as workout completion, saved assessments, history, and progress calculations runs in client-side JavaScript.
 
----
+Key application locations:
 
-## IMPORTANT: Milestone Continuity
+| Location                      | Responsibility                                                          |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| `src/pages/training/`         | Training dashboard, workout pages, history, progress, completion        |
+| `src/pages/exercise/`         | Exercise encyclopedia and exercise detail pages                         |
+| `src/components/`             | Shared manual, workout, exercise, navigation, and assessment components |
+| `src/data/phase-1.ts`         | Phase 1 mission content                                                 |
+| `src/data/phase-2.ts`         | Phase 2 mission content                                                 |
+| `src/data/workout-catalog.ts` | Combined workout catalog                                                |
+| `src/data/training-types.ts`  | Shared training data types                                              |
+| `src/data/assessments.ts`     | Phase-specific assessment definitions                                   |
+| `src/data/progression.ts`     | Phase-aware progression configuration                                   |
+| `src/lib/training-records.ts` | Workout record storage and history                                      |
+| `src/lib/progression.ts`      | Progression and completion logic                                        |
+| `src/lib/graduation.ts`       | Phase completion and graduation logic                                   |
+| `src/styles/global.css`       | Global styles and design tokens                                         |
 
-We are currently at **Milestone 1.15**.
+Other files may exist in the repository; inspect the actual code before assuming these paths are exhaustive.
 
-The previous chat contained a long, detailed milestone-by-milestone implementation plan. **Do not renumber milestones, restart the plan, or assume we are back at an earlier milestone.**
+### Development and validation commands
 
-The next milestone to work on is:
+Run from the repository root:
 
-**1.16**
-
-If the exact 1.16 requirements are not available in the current context, **ask me for the 1.16 milestone instructions rather than inventing them.**
-
-Likewise, if I provide an existing file before making a change, treat that file as authoritative. Do not replace large sections merely because your proposed markup looks different.
-
----
-
-## Development Workflow
-
-I generally make the edits locally and then run:
-
-```bash
+```
 pnpm check
+pnpm build
 ```
 
-The relevant command ultimately runs:
+- `pnpm check` runs Astro's type and diagnostic checks.
+- `pnpm build` builds the static website into `apps/manual/dist/`.
 
-```bash
-pnpm --filter manual check
+The project's TypeScript version was set to `6.0.3` because TypeScript 7 produced a compatibility issue with Astro's diagnostic tooling. Check the current installed version before changing it.
+
+## 3. Design system and user experience
+
+The visual direction is a restrained, authentic field manual.
+
+Established design characteristics
+
+- Olive drab, iron, khaki, cream, and muted neutral colors.
+- Strong uppercase headings and military-style field labels.
+- Numbered sections, mission labels, restrained borders, and clear information hierarchy.
+- Practical, readable layouts rather than excessive decoration.
+- Responsive behavior on mobile and desktop.
+- Exercise illustrations that explain correct technique.
+- Consistent shared components across training and exercise pages.
+
+Relevant styling tokens and utilities include:
+
+- `--iron-muted`
+- `--iron-olive`
+- `--iron-border`
+- `--iron-ink`
+- `--iron-paper`
+- `iron-700`, `iron-900`, `khaki-100` through `khaki-400`
+- `paper`, `muted`, and `field-red/blue/gold/green`
+
+The site has an OIF-marked field header and shared navigation. Preserve these visual conventions when adding new phases.
+
+## 4. Training program completed to date
+
+### Phase 1 — Foundations
+
+Phase 1 is a four-week program with 20 missions: five primary training days per week across four weeks.
+
+Its purpose is to establish consistency, foundational calisthenics, trunk stability, movement quality, and recovery habits.
+
+The user's original training constraints were:
+
+- Approximately five strict push-ups at baseline.
+- Thirty minutes available for morning training.
+- A couple of optional ten-minute weekday breaks for supplemental work.
+- A preference for equipment-free core training.
+
+The Phase 1 program was designed around these constraints, with a final assessment at the end of Week 4.
+
+### Phase 2 — Development
+
+Phase 2 extends the program with another four weeks and 20 missions. The combined catalog contains 40 missions across Phases 1 and 2.
+
+Phase 2 includes more demanding bodyweight work, pulling strength, conditioning, and a formal assessment intended to measure the trainee's starting capacity for the next phase.
+
+The exercise encyclopedia includes:
+
+- Push-Up
+- Air Squat
+- Walking Lunge
+- Plank
+- Glute Bridge
+- Mountain Climber
+- Bird Dog
+- Dead Bug
+- Side Plank
+- Incline Push-Up
+- Inverted Row
+
+Inverted rows introduce an equipment dependency: the trainee needs a suitable, stable, load-bearing support. The instructional material emphasizes safety and does not recommend improvising with unstable furniture.
+
+### Assessment definitions
+
+Assessment data is deliberately phase-specific.
+
+| Phase 1 — Foundations | Phase 2 — Development            |
+| --------------------- | -------------------------------- |
+| Push-up repetitions   | Push-up repetitions              |
+| Air-squat repetitions | Inverted-row repetitions         |
+| Plank time            | Air squats over 120 seconds      |
+| —                     | Plank time                       |
+| —                     | Six-minute work-capacity circuit |
+
+There is no composite readiness score. Assessment results should be reported individually and interpreted within their phase.
+
+Phase 1 and Phase 2 assessments must remain distinct. Do not allow Phase 2-only results to appear as Phase 1 assessment metrics.
+
+A historical Phase 1 assessment record was saved before a form correction and contains additional Phase 2 fields. That record is historical and should be preserved; it is not a reason to delete or rewrite user data. The Phase 1 display should filter the record according to the Phase 1 assessment definition.
+
+## 5. Training records and progression
+
+### Workout records
+
+Workout records are stored per workout in browser localStorage.
+
+- Prefix: `iron-foundation:training:`
+- Key format: `iron-foundation:training:<workoutSlug>`
+
+The record structure includes:
+
 ```
-
-which runs:
-
-```bash
-astro check
-```
-
-I report the results back to you.
-
-### Important workflow preference
-
-Work incrementally.
-
-For each milestone:
-
-1. Tell me exactly what we are changing.
-2. Identify the file(s).
-3. Give me precise instructions or complete replacement content when appropriate.
-4. Let me make the changes locally.
-5. I run `pnpm check`.
-6. I report the result.
-7. Only after it is clean should we proceed to the next milestone.
-
-If a file is small enough that replacing it entirely is safer, provide the **complete file**.
-
-If only a small section needs changing, show me exactly where and what to replace.
-
-Do not assume that my existing markup matches newly proposed markup.
-
----
-
-## Current Project Structure
-
-Important files include:
-
-```text
-apps/manual/src/
-├── components/
-│   ├── CoachNotes.astro
-│   ├── CoachTips.astro
-│   ├── CommonMistakes.astro
-│   ├── ExerciseIllustration.astro
-│   ├── ExerciseMeta.astro
-│   ├── ExerciseNav.astro
-│   ├── ExercisePage.astro
-│   ├── FieldHeader.astro
-│   ├── MissionBrief.astro
-│   ├── MissionComplete.astro
-│   ├── SectionHeader.astro
-│   ├── SupplementalSession.astro
-│   ├── TrainingNav.astro
-│   ├── WorkoutBlock.astro
-│   ├── WorkoutChecklist.astro
-│   ├── WorkoutHeader.astro
-│   ├── WorkoutNotes.astro
-│   ├── WorkoutRecovery.astro
-│   ├── WorkoutSection.astro
-│   └── WorkoutWarmup.astro
-│
-├── data/
-│   ├── exercises.*
-│   ├── exercise-types.*
-│   ├── phase-1.*
-│   ├── training-types.*
-│   └── workout-catalog.*
-│
-├── lib/
-│   └── training-records.ts
-│
-├── layouts/
-│   └── BaseLayout.astro
-│
-├── pages/
-│   ├── exercise/
-│   │   ├── [slug].astro
-│   │   └── index.astro
-│   │
-│   └── training/
-│       ├── [slug].astro
-│       ├── history.astro
-│       ├── index.astro
-│       └── progress.astro
-│
-└── styles/
-    └── global.css
-```
-
-The exact filenames/types may have changed, so inspect the repository before assuming details.
-
----
-
-# Design / Visual Language
-
-The manual is intended to look like an authentic military field manual.
-
-General visual language:
-
-- olive-drab / iron colors
-- khaki/paper backgrounds
-- strong uppercase headings
-- field-label typography
-- numbered sections
-- restrained borders
-- printable/manual-like appearance
-- functional rather than flashy UI
-- clear hierarchy
-- strong contrast
-- responsive layout
-
-Existing CSS variables include:
-
-```text
---iron-muted
---iron-olive
---iron-border
---iron-ink
---iron-paper
-```
-
-There are also Tailwind-style semantic colors/classes such as:
-
-```text
-iron-700
-iron-900
-khaki-100
-khaki-200
-khaki-300
-khaki-400
-paper
-muted
-field-red
-field-blue
-field-gold
-field-green
-```
-
-**Do not introduce a competing design system unnecessarily.**
-
----
-
-# Training Program
-
-The training program is Phase 1: **Foundations**.
-
-The goal is to build:
-
-- movement quality
-- basic strength
-- work capacity
-- consistency
-
-The workouts are data-driven from the Phase 1 workout data.
-
-Training pages use:
-
-```text
-/training/
-```
-
-for the program dashboard/list, and:
-
-```text
-/training/<slug>/
-```
-
-for individual workouts.
-
----
-
-# Training Program Dashboard
-
-Current:
-
-`apps/manual/src/pages/training/index.astro`
-
-The page contains:
-
-- Training Program heading
-- Mission Status dashboard
-- Sessions Completed
-- Program Progress
-- Current Status
-- Last Mission
-- Training History quick action
-- Progress quick action
-- Next Mission / Mission Brief
-- Phase 1 workout cards
-
-Workout cards have:
-
-```html
-data-workout-slug
-data-workout-status
-data-workout-badge
-```
-
-The dashboard uses `loadTrainingHistory()` to determine completion state.
-
-We previously fixed an issue where only the first completed workout was being shown. The underlying storage/history implementation is:
-
-`apps/manual/src/lib/training-records.ts`
-
----
-
-# Training Records
-
-Current record model:
-
-```ts
-export interface TrainingRecord {
+interface TrainingRecord {
   completed: boolean;
   effort: string;
   pushUps: string;
@@ -276,449 +192,141 @@ export interface TrainingRecord {
   notes: string;
   updatedAt: string;
 }
-
-export interface TrainingHistoryEntry extends TrainingRecord {
-  workoutSlug: string;
-}
 ```
 
-Storage uses:
+Use the existing type definition in the codebase as the authority if it differs from this summary.
 
-```text
-iron-foundation:training:<workoutSlug>
+The application supports a training dashboard, mission completion status, workout history, and progress views. Personal bests are derived from ordinary workout records where defined; formal assessment records are stored separately.
+
+### Assessment records
+
+Assessment records use a separate prefix:
+
+`iron-foundation:assessment:`
+
+Keep assessment persistence, workout persistence, and phase-specific comparison logic separate unless a clearly defined requirement calls for a change.
+
+### Progression behavior
+
+- The workout catalog is phase-aware.
+- Navigation spans Phase 1 and Phase 2.
+- Phase completion and assessment requirements are evaluated for the appropriate phase.
+- Phase 1 graduation remains supported.
+- Progression logic should be extended only when the next phase's requirements are understood.
+
+Do not refactor working storage or progression architecture merely to make Phase 3 fit an assumed design. Define the Phase 3 program and its assessment requirements first.
+
+## 6. Milestone history and completed engineering work
+
+The original roadmap has been completed through 2.7F. There are no remaining milestones in that roadmap.
+
+The milestone history includes:
+
+- Phase-aware workout catalog and navigation across the full 40-mission program.
+- Separate assessment definitions and phase-aware progression.
+- Training dashboard, history, progress, and completion behavior.
+- Cross-phase consistency review.
+- Responsive web review of training and exercise pages.
+- Production build and generated-route verification.
+- Internal-reference verification, including resolution of a missing Inverted Row illustration.
+- Phase 2 release baseline work and milestone documentation reorganization.
+
+### Phase 2 production verification
+
+The production build completed successfully and generated 58 pages, including:
+
+- 20 Phase 1 workout routes.
+- 20 Phase 2 workout routes.
+- Training dashboard, history, progress, and completion pages.
+- Exercise encyclopedia index and exercise detail pages.
+- Home page and 404 page.
+
+The verification performed at the time also found:
+
+- 57 generated `index.html` files.
+- Zero empty HTML files.
+- Zero empty files in the generated output.
+- One CSS file and 16 JavaScript files.
+- No missing internal `href`/`src` references after the missing illustration was resolved.
+
+The production build emitted a Node experimental warning concerning `localStorage` during static generation. It did not prevent the build from succeeding.
+
+These checks describe the results from the last verification cycle; rerun the commands if current production status needs confirmation.
+
+### Git and release status
+
+The user marked Milestone 2.7F complete after committing the Phase 2 release work.
+
+The intended release commit message was:
+
+```
+Release Phase 2 baseline and reorganize milestone documentation
 ```
 
-`loadTrainingHistory()` scans localStorage for all keys with that prefix and returns them sorted by `updatedAt`.
+The milestone files were reorganized into smaller files, including:
 
-This is intentional.
+- `Milestones/Milestones-2.x.md`
+- `Milestones/Milestones-2/Milestones-2.6/`
+- `Milestones/Milestones-2/Milestones-2.7/`
 
-Do not replace this with a single global training record unless a future milestone explicitly calls for that.
+The former `Milestones/Milestones-2/Milestones-2.7.md` was removed as part of that reorganization.
 
----
+Important: The actual release tag name and final tag verification were not independently confirmed in the conversation. Before relying on a particular tag name, inspect the repository:
 
-# Individual Workout Pages
-
-Individual workout pages use components such as:
-
-- `WorkoutHeader`
-- `WorkoutSection`
-- `WorkoutWarmup`
-- `WorkoutBlock`
-- `WorkoutChecklist`
-- `WorkoutRecovery`
-- `SupplementalSession`
-- `CoachTips`
-- `MissionComplete`
-- `TrainingNav`
-
-The workout page currently contains:
-
-1. Mission Brief
-2. Section navigation
-3. Warm-Up
-4. Main Training
-5. Recovery
-6. Optional Supplemental Training
-7. Coach's Tips
-8. Mission Completion / After Action
-9. Return-to-top link
-10. Training Navigation
-
-The page's main wrapper currently resembles:
-
-```html
-<main id="top">
-    <div class="mx-auto max-w-6xl px-6 md:px-10">
-        <WorkoutHeader workout={workout} />
-    </div>
-
-    <div class="border-y border-khaki-400 bg-khaki-100 mx-auto max-w-6xl space-y-10 px-6 py-8 md:space-y-12 md:px-10 md:py-12">
-        ...
-    </div>
-</main>
+```
+git log -1 --oneline
+git tag --list
+git status --short
 ```
 
-That outer div intentionally contains the rest of the workout content.
+Do not create a duplicate tag or amend the release commit without checking the actual Git state first.
 
-Do not tell me to move its closing tag unless the milestone actually requires structural changes.
+## 7. Critical collaboration rules
 
----
+These preferences matter as much as the technical details.
 
-# Mission Completion
+1. The user's code is authoritative. Inspect the current implementation before proposing modifications. Never assume a prior snippet still matches the repository.
+2. Make the smallest targeted change. Preserve existing components, types, styles, and architecture.
+3. Avoid unnecessary rewrites. If a full file replacement is genuinely needed, explicitly say, “Replace the entire contents of this file.”
+4. Design first, implement second. For Phase 3 and beyond, establish the training objectives, progression, assessment requirements, and equipment assumptions before coding.
+5. Preserve Phase 1 and Phase 2. New work must not silently change their content, assessments, stored records, or completion behavior.
+6. Don't invent milestones. The original roadmap is complete. Future phases need a new plan based on the user's goals, not a continuation of the old numbering by assumption.
+7. Validate after implementation. Run `pnpm check`; run `pnpm build` when changes could affect production output.
+8. Use concrete shell commands and inspect their output. The user runs commands locally and shares results. Do not imply you have executed commands in the local repository.
+9. Do not revisit settled issues without evidence. In particular, the user explicitly corrected repeated claims about the Inverted Row illustration filename. Treat the issue as resolved.
+10. Don't add infrastructure just because it seems useful. Prioritize training content and the manual's function over expanding the software architecture.
 
-Current component:
+### Preferred working rhythm
 
-`apps/manual/src/components/MissionComplete.astro`
+- Inspect the relevant code or authoritative specification.
+- Propose one targeted step.
+- Make or explain the smallest change.
+- Run validation.
+- Resolve any errors or warnings introduced by the change.
+- Wait for the user's confirmation before considering that step complete.
 
-This handles:
+The user has previously used “clean” to indicate that a validation step or milestone has passed. Since the old roadmap has ended, don't continue that workflow by inventing 2.8 or later milestones unless the user explicitly asks for a new milestone structure.
 
-- marking a workout complete
-- training effort
-- assessment/result fields
-- notes
-- saving/loading training records
-- clearing training records
+## 8. Direction for Phase 3 and beyond
 
-The workout page currently invokes it as:
+The established future-volume name is:
 
-```astro
-<section id="mission-complete" class="pt-2">
-    <div class="mb-5 border-l-4 border-iron-700 pl-4">
-        <p class="field-label text-iron-700">After Action</p>
+Volume III — Operational Readiness
 
-        <h2 class="mt-1 text-2xl uppercase text-iron-900">
-            Mission Completion
-        </h2>
+Phase 3 should build on the measured capacity established by Phase 2. However, its exact duration, weekly structure, missions, exercises, equipment assumptions, assessments, and advancement criteria have not been established in the handoff context.
 
-        <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            Record your results and close out the training session.
-        </p>
-    </div>
+The next conversation should begin with program design, not immediate coding.
 
-    <MissionComplete workoutSlug={workout.slug} />
-</section>
-```
+Recommended planning questions:
 
-This replaced an older duplicated "Training Notes / Session Notes" presentation.
+- What operational-readiness qualities should Phase 3 develop?
+- How should its weekly training structure differ from Phase 2?
+- Which capabilities should be trained and measured?
+- What equipment, if any, is acceptable?
+- What constitutes successful completion and readiness to advance?
+- How should the trainee's Phase 2 assessment inform the initial training prescription?
 
----
+Keep the existing software structure unless the approved program requires a change. Use the current assessment, workout-record, and progression systems where appropriate, extending them only to meet specific Phase 3 requirements.
 
-# Training Navigation
+Possible future phases should be defined by the program's actual objectives rather than by assuming every phase must follow the same template.
 
-Current component:
-
-`apps/manual/src/components/TrainingNav.astro`
-
-It provides:
-
-- Previous Mission
-- Training Program / All Missions
-- Next Mission
-
-It determines the current workout's position from:
-
-```ts
-phase1Workouts
-```
-
-The current navigation was last updated around milestone 1.15.
-
-It includes language such as:
-
-- Training Sequence
-- Previous Mission
-- Training Program
-- All Missions
-- Next Mission
-- Continue Training
-- Review all Phase 1 missions
-
-There is currently an unused:
-
-```ts
-const currentCompleted = currentRecord?.completed ?? false;
-```
-
-which produced a TypeScript hint.
-
-At the time, `pnpm check` reported:
-
-```text
-0 errors
-0 warnings
-1 hint
-```
-
-The hint was accepted because the value may be used by a later milestone.
-
-Do not "fix" intentional future-use code unless the milestone requires it.
-
----
-
-# WorkoutChecklist
-
-Current component:
-
-`apps/manual/src/components/WorkoutChecklist.astro`
-
-Current props:
-
-```ts
-interface Props {
-    label: string;
-    detail?: string;
-    prescriptionType?: "fixed" | "maximum" | "timed" | "optional";
-    index?: number;
-}
-```
-
-It uses:
-
-```text
-MAX
-TIMED
-OPTIONAL
-```
-
-badges.
-
-Important existing markup includes:
-
-```html
-class="workout-checklist ..."
-```
-
-**Do not remove the `workout-checklist` class when modifying this component.**
-
-This was previously an issue when proposed replacement markup omitted that class.
-
----
-
-# WorkoutBlock
-
-Current component:
-
-`apps/manual/src/components/WorkoutBlock.astro`
-
-It imports:
-
-```ts
-import type { WorkoutBlock as Block } from "../data/training-types";
-import { getExercise } from "../data/exercises";
-import WorkoutChecklist from "./WorkoutChecklist.astro";
-```
-
-It converts exercise prescriptions into `WorkoutChecklist` components.
-
-Current behavior distinguishes:
-
-- fixed
-- maximum
-- timed
-- optional
-
-prescription types.
-
-Do not duplicate that logic elsewhere unless a milestone specifically calls for it.
-
----
-
-# Exercise Encyclopedia
-
-Exercise pages live under:
-
-```text
-apps/manual/src/pages/exercise/
-```
-
-There are:
-
-```text
-index.astro
-[slug].astro
-```
-
-The encyclopedia provides standardized exercise references.
-
-The exercise index currently displays:
-
-- exercise number
-- difficulty
-- exercise name
-- subtitle
-- primary movement/category
-- equipment
-
-Individual exercise pages use:
-
-`ExercisePage.astro`
-
-and include:
-
-1. Exercise title
-2. Illustration when available
-3. Metadata
-4. Mission Brief
-5. Setup
-6. Standards / Common Mistakes
-7. Execution
-8. Coach's Notes
-9. Regressions
-10. Progressions
-
-Exercise navigation uses:
-
-`ExerciseNav.astro`
-
----
-
-# Existing Exercise Page
-
-Current `apps/manual/src/pages/exercise/[slug].astro` structure:
-
-```astro
-<BaseLayout
-  title={exercise.name}
-  description={exercise.subtitle}
-  section="Exercise Encyclopedia"
-  number={exercise.number}
->
-  <ExercisePage exercise={exercise} />
-
-  <ExerciseNav
-    previous={previous}
-    next={next}
-  />
-</BaseLayout>
-```
-
-The exercise index is:
-
-`apps/manual/src/pages/exercise/index.astro`
-
----
-
-# Field Header
-
-Current:
-
-`apps/manual/src/components/FieldHeader.astro`
-
-It contains:
-
-- Operation Iron Foundation
-- OIF insignia
-- section label
-- document/section number
-
-Current section link is:
-
-```html
-<a href="/exercise/">{section}</a>
-```
-
-Do not assume this is wrong simply because it points to the exercise encyclopedia. Any navigation changes should be deliberate and tied to a milestone.
-
----
-
-# Important Lessons From Previous Work
-
-### 1. Inspect existing code first
-
-I often paste the exact existing file or relevant section.
-
-When I do, work from that version.
-
-Do not respond with generic replacement markup that assumes a different starting point.
-
-### 2. Don't make me replace markup unnecessarily
-
-If a change can be made by changing 5 lines, don't give me a replacement for a 100-line component.
-
-If a complete replacement is genuinely safer, clearly say:
-
-> Replace the entire contents of this file with the following.
-
-### 3. Preserve existing classes
-
-Especially important:
-
-```text
-workout-checklist
-```
-
-and existing design-system classes.
-
-### 4. Verify before proceeding
-
-I want to run:
-
-```bash
-pnpm check
-```
-
-after each milestone.
-
-A clean result is the signal to continue.
-
-### 5. Don't invent missing milestone requirements
-
-The previous chat had a detailed milestone roadmap.
-
-If you don't know what 1.16 specifically requires, ask me rather than making up a new milestone.
-
-### 6. Keep changes scoped
-
-Do not refactor unrelated components while implementing a milestone.
-
-### 7. Watch Astro/TypeScript syntax carefully
-
-This project uses Astro templates, and incorrect JSX-like conditional markup has caused errors before.
-
-If there is any ambiguity, provide a complete known-good component.
-
----
-
-# User's Working Style
-
-I prefer:
-
-- concise but clear instructions
-- exact file paths
-- exact replacement sections
-- complete file contents when appropriate
-- incremental milestones
-- validation with `pnpm check`
-- no unnecessary refactoring
-- no vague "you could do X" instructions when an exact implementation is expected
-
-When I say:
-
-> "next milestone"
-
-I mean continue the established milestone roadmap.
-
-When I say:
-
-> "that's clean"
-
-it means the latest `pnpm check` passed and we can proceed.
-
----
-
-# Current Status
-
-Milestone:
-
-**1.15 complete**
-
-Validation:
-
-```text
-pnpm check
-0 errors
-0 warnings
-1 hint
-```
-
-The remaining hint is the currently unused `currentCompleted` variable in `TrainingNav.astro`, which was intentionally left for future use.
-
-### Next task
-
-**Proceed to Milestone 1.16.**
-
-Before making changes, state what 1.16 is intended to accomplish.
-
-If the exact 1.16 requirements are not known from the available context, **ask me to provide the 1.16 milestone specification. Do not invent it.**
-
----
-
-# How We Should Start This New Chat
-
-I will paste this handoff first.
-
-Then I will say something like:
-
-> "I'm ready to continue with milestone 1.16."
-
-You should acknowledge the handoff, confirm that we are at 1.15 and moving to 1.16, and then proceed only if you have the actual 1.16 requirements.
