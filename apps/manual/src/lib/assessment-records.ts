@@ -192,7 +192,7 @@ function compareWorkCapacity(
     return (current.additionalReps ?? 0) - (best.additionalReps ?? 0);
 }
 
-function parseDuration(value: string): number {
+export function parseDuration(value: string): number {
     const parts = value.split(":").map(Number);
 
     if (parts.length === 2) {

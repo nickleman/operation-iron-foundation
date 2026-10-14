@@ -14,6 +14,32 @@ export type PrescriptionType =
   | "timed"
   | "optional";
 
+export interface PrescriptionBasis {
+  /** Only assessment-derived bases exist today. */
+  source: "assessment";
+
+  /** Assessment supplying the reference value, e.g. "phase-2-assessment". */
+  assessmentId: string;
+
+  /** Assessment exercise whose recorded result is the reference. */
+  exercise: string;
+
+  /** Share of the reference value, as a percentage. */
+  percent: number;
+
+  /** Floor. Also the value used when no assessment record exists. */
+  min: number;
+
+  /** Optional ceiling. */
+  max?: number;
+
+  /** Round the computed value to the nearest multiple. Defaults to 1. */
+  round?: number;
+
+  /** Consulted before `assessmentId`; falls back to it when absent. */
+  preferAssessmentId?: string;
+}
+
 export interface ExercisePrescription {
   exercise: string;
 
@@ -32,6 +58,12 @@ export interface ExercisePrescription {
    * a human-readable instruction.
    */
   instruction?: string;
+
+  /**
+   * When present, `target` is a build-time fallback and the displayed
+   * value is derived from a recorded assessment result.
+   */
+  basis?: PrescriptionBasis;
 }
 
 export interface WorkoutExercise extends ExercisePrescription {}
