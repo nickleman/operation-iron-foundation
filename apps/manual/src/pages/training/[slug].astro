@@ -11,11 +11,23 @@ import WorkoutSection from "../../components/WorkoutSection.astro";
 import WorkoutWarmup from "../../components/WorkoutWarmup.astro";
 import { phase1Workouts } from "../../data/phase-1";
 import { phase2Workouts } from "../../data/phase-2";
-import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+import { phase3Workouts } from "../../data/phase-3";
+import {
+    phase1Assessment,
+    phase2Assessment,
+    phase3AssessmentCapacity,
+    phase3AssessmentStrength,
+    phase3Checkpoint,
+} from "../../data/assessments";
+import type { Assessment } from "../../data/assessment-types";
 import AssessmentRecord from "../../components/AssessmentRecord.astro";
 
 export function getStaticPaths() {
-    return [...phase1Workouts, ...phase2Workouts].map((workout) => ({
+    return [
+        ...phase1Workouts,
+        ...phase2Workouts,
+        ...phase3Workouts,
+    ].map((workout) => ({
         params: {
             slug: workout.slug,
         },
@@ -26,6 +38,23 @@ export function getStaticPaths() {
 }
 
 const { workout } = Astro.props;
+
+/**
+ * Phase 3 has three distinct measurement days, so its assessment is
+ * selected by mission rather than by phase.
+ */
+const phase3AssessmentsBySlug: Record<string, Assessment> = {
+    "phase-3-week-3-day-5": phase3Checkpoint,
+    "phase-3-week-6-day-4": phase3AssessmentStrength,
+    "phase-3-week-6-day-5": phase3AssessmentCapacity,
+};
+
+const assessment: Assessment | undefined =
+    workout.phase === 1
+        ? phase1Assessment
+        : workout.phase === 2
+          ? phase2Assessment
+          : phase3AssessmentsBySlug[workout.slug];
 ---
 
 <BaseLayout
@@ -143,15 +172,9 @@ const { workout } = Astro.props;
 
             <!-- Recovery -->
             {
-                workout.type === "assessment" && (
+                workout.type === "assessment" && assessment && (
                     <section id="assessment-record">
-                        <AssessmentRecord
-                            assessment={
-                                workout.phase === 1
-                                    ? phase1Assessment
-                                    : phase2Assessment
-                            }
-                        />
+                        <AssessmentRecord assessment={assessment} />
                     </section>
                 )
             }

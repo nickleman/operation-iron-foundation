@@ -1,5 +1,10 @@
 import { phase2Workouts } from "./phase-2";
-import { phase2Assessment } from "./assessments";
+import { phase3Workouts } from "./phase-3";
+import {
+    phase2Assessment,
+    phase3AssessmentCapacity,
+    phase3AssessmentStrength,
+} from "./assessments";
 
 import type {
     PhaseAssessment,
@@ -30,6 +35,14 @@ export const phase2: ProgramPhase = {
     name: "Development",
     weeks: [1, 2, 3, 4],
     assessmentId: "phase-2-assessment",
+    nextPhaseId: "phase-3",
+};
+
+export const phase3: ProgramPhase = {
+    id: "phase-3",
+    name: "Operational Readiness",
+    weeks: [1, 2, 3, 4, 5, 6],
+    assessmentId: "phase-3-assessment-strength",
 };
 
 export const phase1Weeks: ProgramWeek[] = [
@@ -95,6 +108,13 @@ export const phase2Missions: ProgramMission[] =
         workoutSlug: workout.slug,
     }));
 
+export const phase3Missions: ProgramMission[] =
+    phase3Workouts.map((workout) => ({
+        phaseId: "phase-3",
+        week: workout.week,
+        workoutSlug: workout.slug,
+    }));
+
 export const phase1Assessment: PhaseAssessment = {
     phaseId: "phase-1",
     assessmentId: "phase-1-assessment",
@@ -109,6 +129,10 @@ export function getPhase(
 
     if (phaseId === phase2.id) {
         return phase2;
+    }
+
+    if (phaseId === phase3.id) {
+        return phase3;
     }
 
     return null;
@@ -142,6 +166,22 @@ export function getWeek(
         };
     }
 
+    if (phaseId === phase3.id) {
+        const missionSlugs = phase3Missions
+            .filter((mission) => mission.week === weekNumber)
+            .map((mission) => mission.workoutSlug);
+
+        if (missionSlugs.length === 0) {
+            return null;
+        }
+
+        return {
+            phaseId,
+            week: weekNumber,
+            missionSlugs,
+        };
+    }
+
     return null;
 }
 
@@ -149,27 +189,50 @@ export function getMission(
     workoutSlug: string,
 ): ProgramMission | null {
     return (
-        [...phase1Missions, ...phase2Missions].find(
-            (mission) => mission.workoutSlug === workoutSlug,
-        ) ?? null
+        [
+            ...phase1Missions,
+            ...phase2Missions,
+            ...phase3Missions,
+        ].find((mission) => mission.workoutSlug === workoutSlug) ?? null
     );
+}
+
+export function getAssessmentsForPhase(
+    phaseId: string,
+): PhaseAssessment[] {
+    if (phaseId === phase1.id) {
+        return [phase1Assessment];
+    }
+
+    if (phaseId === phase2.id) {
+        return [
+            {
+                phaseId: phase2.id,
+                assessmentId: phase2Assessment.id,
+            },
+        ];
+    }
+
+    if (phaseId === phase3.id) {
+        return [
+            {
+                phaseId: phase3.id,
+                assessmentId: phase3AssessmentStrength.id,
+            },
+            {
+                phaseId: phase3.id,
+                assessmentId: phase3AssessmentCapacity.id,
+            },
+        ];
+    }
+
+    return [];
 }
 
 export function getAssessmentForPhase(
     phaseId: string,
 ): PhaseAssessment | null {
-    if (phaseId === phase1.id) {
-        return phase1Assessment;
-    }
-
-    if (phaseId === phase2.id) {
-        return {
-            phaseId: phase2.id,
-            assessmentId: phase2Assessment.id,
-        };
-    }
-
-    return null;
+    return getAssessmentsForPhase(phaseId)[0] ?? null;
 }
 
 export function getNextPhase(
@@ -187,9 +250,11 @@ export function getNextPhase(
 export function getMissionsForPhase(
     phaseId: string,
 ): ProgramMission[] {
-    return [...phase1Missions, ...phase2Missions].filter(
-        (mission) => mission.phaseId === phaseId,
-    );
+    return [
+        ...phase1Missions,
+        ...phase2Missions,
+        ...phase3Missions,
+    ].filter((mission) => mission.phaseId === phaseId);
 }
 
 export function getReadiness(

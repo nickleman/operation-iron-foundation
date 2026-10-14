@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import { phase3Workouts } from "./phase-3";
+import { resolvePrescription } from "../lib/prescription";
+import type { AssessmentRecord } from "./assessment-types";
+import type { ExercisePrescription } from "./training-types";
+
+/**
+ * The worked example from the design spec, §6.1:
+ * push-up 14, inverted-row 8, air squats 45, plank 75s.
+ */
+const phase2Record: AssessmentRecord = {
+    id: "worked-example",
+    assessmentId: "phase-2-assessment",
+    date: "2026-10-13T00:00:00.000Z",
+    results: [
+        { exercise: "push-up", resultType: "repetitions", value: "14" },
+        { exercise: "inverted-row", resultType: "repetitions", value: "8" },
+        { exercise: "air-squat", resultType: "repetitions", value: "45" },
+        { exercise: "plank", resultType: "timed", value: "75" },
+    ],
+};
+
+const loadLatest = (id: string) =>
+    id === "phase-2-assessment" ? phase2Record : null;
+
+function prescriptionsOf(slug: string): ExercisePrescription[] {
+    const workout = phase3Workouts.find((w) => w.slug === slug);
+    expect(workout, `workout ${slug} should exist`).toBeDefined();
+    return workout!.blocks.flatMap((block) => block.exercises);
+}
+
+function resolvedFor(slug: string, exercise: string): number {
+    const prescription = prescriptionsOf(slug).find(
+        (p) => p.exercise === exercise && p.basis !== undefined,
+    );
+    expect(
+        prescription,
+        `${slug} should have a scaled ${exercise}`,
+    ).toBeDefined();
+    return resolvePrescription(prescription!, { loadLatest }).value;
+}
+
+describe("phase 3 week 1 resolves to the spec's worked example", () => {
+    it("day 1 matches spec §6.1 week 1", () => {
+        expect(resolvedFor("phase-3-week-1-day-1", "push-up")).toBe(6);
+        expect(resolvedFor("phase-3-week-1-day-1", "air-squat")).toBe(11);
+        expect(resolvedFor("phase-3-week-1-day-1", "inverted-row")).toBe(3);
+        expect(resolvedFor("phase-3-week-1-day-1", "plank")).toBe(25);
+    });
+
+    it("falls back to authored targets with no record", () => {
+        const noRecord = { loadLatest: () => null };
+
+        const pushUp = prescriptionsOf("phase-3-week-1-day-1").find(
+            (p) => p.exercise === "push-up" && p.basis,
+        )!;
+
+        const result = resolvePrescription(pushUp, noRecord);
+
+        expect(result.source).toBe("authored");
+        expect(result.value).toBe(pushUp.basis!.min);
+    });
+});
+
+describe("phase 3 week 1 structure", () => {
+    it("has five missions, all 30 minutes and phase 3", () => {
+        const week1 = phase3Workouts.filter((w) => w.week === 1);
+
+        expect(week1).toHaveLength(5);
+        expect(week1.every((w) => w.duration === 30)).toBe(true);
+        expect(week1.every((w) => w.phase === 3)).toBe(true);
+        expect(week1.map((w) => w.day)).toEqual([1, 2, 3, 4, 5]);
+    });
+
+    it("makes day 3 a recovery day with no scaled prescriptions", () => {
+        const day3 = phase3Workouts.find(
+            (w) => w.slug === "phase-3-week-1-day-3",
+        )!;
+
+        expect(day3.type).toBe("recovery");
+        expect(
+            day3.blocks.flatMap((b) => b.exercises).some((p) => p.basis),
+        ).toBe(false);
+    });
+});
+
+describe("the display regex rewrites only the target number", () => {
+    const rewrite = (authored: string, value: number) =>
+        authored.replace(/(\d+)(?!.*\d)/, String(value));
+
+    it("rewrites reps without touching the set count", () => {
+        expect(rewrite("1 × 5 reps", 6)).toBe("1 × 6 reps");
+        expect(rewrite("3 × 10 reps", 16)).toBe("3 × 16 reps");
+    });
+
+    it("rewrites multi-digit seconds", () => {
+        expect(rewrite("1 × 25 seconds", 40)).toBe("1 × 40 seconds");
+    });
+});

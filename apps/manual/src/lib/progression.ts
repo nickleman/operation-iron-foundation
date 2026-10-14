@@ -1,4 +1,4 @@
-import { getAssessmentForPhase, getMissionsForPhase } from "../data/progression";
+import { getAssessmentsForPhase, getMissionsForPhase } from "../data/progression";
 import {
     loadAssessmentHistoryFor,
 } from "./assessment-records";
@@ -26,17 +26,17 @@ export function arePhaseMissionsComplete(
 export function isPhaseAssessmentComplete(
     phaseId: string,
 ): boolean {
-    const assessment = getAssessmentForPhase(phaseId);
+    const assessments = getAssessmentsForPhase(phaseId);
 
-    if (!assessment) {
+    if (assessments.length === 0) {
         return false;
     }
 
-    const history = loadAssessmentHistoryFor(
-        assessment.assessmentId,
+    return assessments.every(
+        (assessment) =>
+            loadAssessmentHistoryFor(assessment.assessmentId)
+                .length > 0,
     );
-
-    return history.length > 0;
 }
 
 export function isPhaseComplete(
