@@ -93,6 +93,28 @@ describe("phase 3 week 1 structure", () => {
     });
 });
 
+describe("phase 3 week 2 structure", () => {
+    it("has five missions, all 30 minutes and phase 3", () => {
+        const week2 = phase3Workouts.filter((w) => w.week === 2);
+
+        expect(week2).toHaveLength(5);
+        expect(week2.every((w) => w.duration === 30)).toBe(true);
+        expect(week2.every((w) => w.phase === 3)).toBe(true);
+        expect(week2.map((w) => w.day)).toEqual([1, 2, 3, 4, 5]);
+    });
+
+    it("makes day 3 a recovery day with no scaled prescriptions", () => {
+        const day3 = phase3Workouts.find(
+            (w) => w.slug === "phase-3-week-2-day-3",
+        )!;
+
+        expect(day3.type).toBe("recovery");
+        expect(
+            day3.blocks.flatMap((b) => b.exercises).some((p) => p.basis),
+        ).toBe(false);
+    });
+});
+
 describe("the display regex rewrites only the target number", () => {
     const rewrite = (authored: string, value: number) =>
         authored.replace(/(\d+)(?!.*\d)/, String(value));

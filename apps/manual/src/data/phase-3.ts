@@ -886,13 +886,15 @@ export const phase3Workouts: Workout[] = [
                         type: "fixed",
                         sets: 1,
                         target: 8,
+                        unit: "reps",
                         note: "Easy repetitions for pattern practice, not training effect."
                     },
                     {
                         exercise: "air-squat",
                         type: "fixed",
                         sets: 1,
-                        target: 8
+                        target: 8,
+                        unit: "reps"
                     }
                 ],
                 note:
