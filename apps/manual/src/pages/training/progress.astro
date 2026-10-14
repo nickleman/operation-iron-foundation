@@ -214,6 +214,93 @@ function formatDayLabel(day: number) {
                         </p>
                     </div>
                 </article>
+
+                <article class="border border-iron-border bg-paper">
+                    <div
+                        class="border-b border-iron-border bg-khaki-100 px-4 py-3"
+                    >
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-2"
+                        >
+                            <div>
+                                <p class="iron-label">Phase 3</p>
+                                <h3 class="mt-1 font-bold uppercase">
+                                    Operational Readiness — Checkpoint
+                                </h3>
+                            </div>
+
+                            <p
+                                id="phase-3-checkpoint-date"
+                                class="text-xs uppercase text-muted"
+                            >
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="phase-3-checkpoint-results" class="p-4">
+                        <p class="text-sm text-muted">
+                            No Phase 3 checkpoint has been recorded.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="border border-iron-border bg-paper">
+                    <div
+                        class="border-b border-iron-border bg-khaki-100 px-4 py-3"
+                    >
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-2"
+                        >
+                            <div>
+                                <p class="iron-label">Phase 3</p>
+                                <h3 class="mt-1 font-bold uppercase">
+                                    Operational Readiness — Strength
+                                </h3>
+                            </div>
+
+                            <p
+                                id="phase-3-strength-date"
+                                class="text-xs uppercase text-muted"
+                            >
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="phase-3-strength-results" class="p-4">
+                        <p class="text-sm text-muted">
+                            No Phase 3 strength assessment has been recorded.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="border border-iron-border bg-paper">
+                    <div
+                        class="border-b border-iron-border bg-khaki-100 px-4 py-3"
+                    >
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-2"
+                        >
+                            <div>
+                                <p class="iron-label">Phase 3</p>
+                                <h3 class="mt-1 font-bold uppercase">
+                                    Operational Readiness — Capacity
+                                </h3>
+                            </div>
+
+                            <p
+                                id="phase-3-capacity-date"
+                                class="text-xs uppercase text-muted"
+                            >
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="phase-3-capacity-results" class="p-4">
+                        <p class="text-sm text-muted">
+                            No Phase 3 capacity assessment has been recorded.
+                        </p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -540,7 +627,13 @@ function formatDayLabel(day: number) {
         getAssessmentResult,
         loadAssessmentHistoryFor,
     } from "../../lib/assessment-records";
-    import { phase1Assessment, phase2Assessment } from "../../data/assessments";
+    import {
+        phase1Assessment,
+        phase2Assessment,
+        phase3Checkpoint,
+        phase3AssessmentStrength,
+        phase3AssessmentCapacity,
+    } from "../../data/assessments";
 
     type AssessmentResult = NonNullable<ReturnType<typeof getAssessmentResult>>;
 
@@ -879,6 +972,117 @@ function formatDayLabel(day: number) {
 
         if (date) {
             date.textContent = formatDate(latestPhase2.date);
+        }
+    }
+
+    const phase3CheckpointHistory = loadAssessmentHistoryFor(
+        phase3Checkpoint.id,
+    );
+    const latestPhase3Checkpoint = phase3CheckpointHistory[0];
+
+    const phase3CheckpointResultsContainer = document.querySelector<HTMLElement>(
+        "#phase-3-checkpoint-results",
+    );
+
+    if (phase3CheckpointResultsContainer && latestPhase3Checkpoint) {
+        phase3CheckpointResultsContainer.replaceChildren();
+
+        appendResultCard(
+            phase3CheckpointResultsContainer,
+            "Push-Ups",
+            getAssessmentResult(latestPhase3Checkpoint, "push-up"),
+        );
+
+        appendResultCard(
+            phase3CheckpointResultsContainer,
+            "Air Squats",
+            getAssessmentResult(latestPhase3Checkpoint, "air-squat"),
+        );
+
+        appendResultCard(
+            phase3CheckpointResultsContainer,
+            "Plank",
+            getAssessmentResult(latestPhase3Checkpoint, "plank"),
+        );
+
+        const date = document.querySelector("#phase-3-checkpoint-date");
+
+        if (date) {
+            date.textContent = formatDate(latestPhase3Checkpoint.date);
+        }
+    }
+
+    const phase3StrengthHistory = loadAssessmentHistoryFor(
+        phase3AssessmentStrength.id,
+    );
+    const latestPhase3Strength = phase3StrengthHistory[0];
+
+    const phase3StrengthResultsContainer = document.querySelector<HTMLElement>(
+        "#phase-3-strength-results",
+    );
+
+    if (phase3StrengthResultsContainer && latestPhase3Strength) {
+        phase3StrengthResultsContainer.replaceChildren();
+
+        appendResultCard(
+            phase3StrengthResultsContainer,
+            "Push-Ups",
+            getAssessmentResult(latestPhase3Strength, "push-up"),
+        );
+
+        appendResultCard(
+            phase3StrengthResultsContainer,
+            "Inverted Rows",
+            getAssessmentResult(latestPhase3Strength, "inverted-row"),
+        );
+
+        appendResultCard(
+            phase3StrengthResultsContainer,
+            "Air Squats",
+            getAssessmentResult(latestPhase3Strength, "air-squat"),
+        );
+
+        appendResultCard(
+            phase3StrengthResultsContainer,
+            "Plank",
+            getAssessmentResult(latestPhase3Strength, "plank"),
+        );
+
+        const date = document.querySelector("#phase-3-strength-date");
+
+        if (date) {
+            date.textContent = formatDate(latestPhase3Strength.date);
+        }
+    }
+
+    const phase3CapacityHistory = loadAssessmentHistoryFor(
+        phase3AssessmentCapacity.id,
+    );
+    const latestPhase3Capacity = phase3CapacityHistory[0];
+
+    const phase3CapacityResultsContainer = document.querySelector<HTMLElement>(
+        "#phase-3-capacity-results",
+    );
+
+    if (phase3CapacityResultsContainer && latestPhase3Capacity) {
+        phase3CapacityResultsContainer.replaceChildren();
+
+        appendResultCard(
+            phase3CapacityResultsContainer,
+            "Work Capacity",
+            getAssessmentResult(latestPhase3Capacity, "phase-3-work-capacity"),
+        );
+
+        appendResultCard(
+            phase3CapacityResultsContainer,
+            "Wall Sit",
+            getAssessmentResult(latestPhase3Capacity, "wall-sit"),
+        );
+
+        const date = document.querySelector("#phase-3-capacity-date");
+
+        if (date) {
+            date.textContent = formatDate(latestPhase3Capacity.date);
         }
     }
 </script>
