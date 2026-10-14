@@ -234,6 +234,53 @@ describe("phase 3 week 5 structure", () => {
     });
 });
 
+describe("phase 3 week 6 resolves to the spec's worked example", () => {
+    it("day 1 falls back to the Phase 2 assessment when no checkpoint is recorded", () => {
+        expect(resolvedFor("phase-3-week-6-day-1", "push-up")).toBe(4);
+        expect(resolvedFor("phase-3-week-6-day-1", "air-squat")).toBe(9);
+        expect(resolvedFor("phase-3-week-6-day-1", "plank")).toBe(20);
+    });
+
+    it("clamps inverted-row up to its floor of 3 even though 30% of 8 rounds to 2", () => {
+        expect(resolvedFor("phase-3-week-6-day-1", "inverted-row")).toBe(3);
+    });
+});
+
+describe("phase 3 week 6 structure", () => {
+    it("has five missions, all 30 minutes and phase 3, days 4 and 5 as the two assessments", () => {
+        const week6 = phase3Workouts.filter((w) => w.week === 6);
+
+        expect(week6).toHaveLength(5);
+        expect(week6.every((w) => w.duration === 30)).toBe(true);
+        expect(week6.every((w) => w.phase === 3)).toBe(true);
+        expect(week6.map((w) => w.day)).toEqual([1, 2, 3, 4, 5]);
+
+        const day4 = week6.find((w) => w.day === 4)!;
+        const day5 = week6.find((w) => w.day === 5)!;
+
+        expect(day4.type).toBe("assessment");
+        expect(day5.type).toBe("assessment");
+
+        expect(
+            day4.blocks.flatMap((b) => b.exercises).some((p) => p.basis),
+        ).toBe(false);
+        expect(
+            day5.blocks.flatMap((b) => b.exercises).some((p) => p.basis),
+        ).toBe(false);
+    });
+});
+
+describe("the whole Phase 3 program", () => {
+    it("has exactly 30 missions across six weeks of five missions each", () => {
+        expect(phase3Workouts).toHaveLength(30);
+
+        for (let week = 1; week <= 6; week++) {
+            const missions = phase3Workouts.filter((w) => w.week === week);
+            expect(missions, `week ${week}`).toHaveLength(5);
+        }
+    });
+});
+
 describe("the display regex rewrites only the target number", () => {
     const rewrite = (authored: string, value: number) =>
         authored.replace(/(\d+)(?!.*\d)/, String(value));

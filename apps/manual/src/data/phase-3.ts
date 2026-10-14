@@ -2878,6 +2878,565 @@ export const phase3Workouts: Workout[] = [
 
         notes:
             "Work-capacity sessions progress 6, 7, 9, and 10 minutes across Phase 3, building toward the 12-minute assessment circuit."
+    },
+
+    /*
+     * ==========================================================================
+     * WEEK 6 — TAPER AND ASSESS
+     *
+     * Volume drops well below training levels on days one and two so the
+     * phase's two measurement sessions are not run on accumulated fatigue.
+     * Day 4 is the strength assessment and day 5 is the capacity assessment;
+     * neither carries a basis — they are the measurement itself.
+     * ==========================================================================
+     */
+
+    {
+        slug: "phase-3-week-6-day-1",
+        phase: 3,
+        week: 6,
+        day: 1,
+
+        title: "Strength-Endurance VI",
+        mission:
+            "Taper the Phase 3 full-body workload well below training levels so this week's two assessments measure your actual capability, not accumulated fatigue.",
+
+        type: "training",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 2, unit: "minutes" },
+            { name: "Arm Circles", duration: 30, unit: "seconds" },
+            { name: "Air Squat", reps: 10 },
+            { name: "Standing Hip Hinge", reps: 8 },
+            { name: "Bird Dog", reps: 6, note: "Three per side." }
+        ],
+
+        blocks: [
+            {
+                name: "Full Body Strength-Endurance",
+                rounds: 2,
+                restBetweenRounds: 60,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Stop before technical failure.",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            preferAssessmentId: "phase-3-checkpoint",
+                            exercise: "push-up",
+                            percent: 30,
+                            min: 3
+                        }
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 30,
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            preferAssessmentId: "phase-3-checkpoint",
+                            exercise: "air-squat",
+                            percent: 20,
+                            min: 8
+                        }
+                    },
+                    {
+                        exercise: "hip-hinge",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Maintain a flat back through the full range."
+                    },
+                    {
+                        exercise: "inverted-row",
+                        type: "fixed",
+                        sets: 1,
+                        target: 3,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Use only a stable load-bearing support.",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            preferAssessmentId: "phase-3-checkpoint",
+                            exercise: "inverted-row",
+                            percent: 30,
+                            min: 3
+                        }
+                    },
+                    {
+                        exercise: "plank",
+                        type: "fixed",
+                        sets: 1,
+                        target: 25,
+                        unit: "seconds",
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            preferAssessmentId: "phase-3-checkpoint",
+                            exercise: "plank",
+                            percent: 28,
+                            min: 20,
+                            round: 5
+                        }
+                    }
+                ],
+                note:
+                    "These targets are deliberately reduced ahead of this week's two assessments, resolved from your Phase 3 checkpoint, or your Phase 2 assessment if the checkpoint was not recorded. Two easy rounds are enough; this session is not the training stimulus for the week."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 3, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 2,
+                unit: "minutes",
+                note: "Allow breathing and effort to settle gradually."
+            }
+        ],
+
+        supplemental: {
+            name: "Hip Hinge Technique",
+            duration: 10,
+            description:
+                "Optional low-fatigue technique practice for the hinge pattern. Accumulate clean repetitions without approaching failure.",
+            exercises: [
+                {
+                    exercise: "hip-hinge",
+                    type: "optional",
+                    sets: 3,
+                    target: 8,
+                    unit: "reps",
+                    rest: 45,
+                    note: "Move the hips, not the waist. Stop if the lower back rounds."
+                }
+            ]
+        },
+
+        coachTips: [
+            "This session is deliberately reduced so your strength and capacity assessments later this week are not run on accumulated fatigue.",
+            "Your targets still scale from your Phase 3 checkpoint, if you recorded one, rather than your Phase 2 assessment.",
+            "Two rounds is the full prescription this week. Do not add a third."
+        ],
+
+        notes:
+            "This session tapers the Phase 3 strength-endurance workload well below training levels ahead of this week's two assessments."
+    },
+
+    {
+        slug: "phase-3-week-6-day-2",
+        phase: 3,
+        week: 6,
+        day: 2,
+
+        title: "Lower Body + Durability VI",
+        mission:
+            "Taper lower-body and durability work well below training levels, holding the patterns steady ahead of this week's two assessments.",
+
+        type: "training",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 2, unit: "minutes" },
+            { name: "Air Squat", reps: 10 },
+            { name: "Standing Hip Hinge", reps: 8 },
+            { name: "Glute Bridge", reps: 10 },
+            { name: "Calf Raise", reps: 10 }
+        ],
+
+        blocks: [
+            {
+                name: "Lower Body + Durability",
+                rounds: 2,
+                restBetweenRounds: 60,
+                exercises: [
+                    {
+                        exercise: "hip-hinge",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps",
+                        rest: 30
+                    },
+                    {
+                        exercise: "split-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Five per leg. Complete one side before changing."
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 30,
+                        basis: {
+                            source: "assessment",
+                            assessmentId: "phase-2-assessment",
+                            preferAssessmentId: "phase-3-checkpoint",
+                            exercise: "air-squat",
+                            percent: 20,
+                            min: 8
+                        }
+                    },
+                    {
+                        exercise: "calf-raise",
+                        type: "fixed",
+                        sets: 1,
+                        target: 12,
+                        unit: "reps",
+                        rest: 30,
+                        note: "Control the lowering phase."
+                    },
+                    {
+                        exercise: "wall-sit",
+                        type: "fixed",
+                        sets: 1,
+                        target: 20,
+                        unit: "seconds",
+                        note: "End the hold when position begins to slide."
+                    }
+                ],
+                note:
+                    "Volume tapers well below training levels so the hinge, split squat, and wall sit stay sharp but rested ahead of this week's two assessments."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 3, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 2,
+                unit: "minutes"
+            }
+        ],
+
+        supplemental: {
+            name: "Lower Leg Durability",
+            duration: 10,
+            description:
+                "Optional low-fatigue work for the ankles and calves. This is the tissue most affected by rising training volume.",
+            exercises: [
+                {
+                    exercise: "calf-raise",
+                    type: "optional",
+                    sets: 3,
+                    target: 12,
+                    unit: "reps",
+                    rest: 45,
+                    note: "Slow and even. Do not bounce."
+                }
+            ]
+        },
+
+        coachTips: [
+            "This session is deliberately reduced so your strength and capacity assessments later this week are not run on accumulated fatigue.",
+            "The wall sit is measured by position, not by the clock.",
+            "Two rounds is the full prescription this week. Do not add a third."
+        ],
+
+        notes:
+            "This session tapers the unilateral, lower-leg, and sustained isometric durability work well below training levels ahead of this week's two assessments."
+    },
+
+    {
+        slug: "phase-3-week-6-day-3",
+        phase: 3,
+        week: 6,
+        day: 3,
+
+        title: "Recovery & Mobility VI",
+        mission:
+            "Recover from this week's taper while maintaining easy movement and controlled trunk mobility ahead of this week's two assessments.",
+
+        type: "recovery",
+        duration: 30,
+
+        warmup: [
+            { name: "Easy Walking", duration: 5, unit: "minutes" }
+        ],
+
+        blocks: [
+            {
+                name: "Easy Movement",
+                rounds: 2,
+                restBetweenRounds: 30,
+                exercises: [
+                    {
+                        exercise: "bird-dog",
+                        type: "fixed",
+                        sets: 1,
+                        target: 6,
+                        unit: "reps",
+                        note: "Three per side. Move slowly."
+                    },
+                    {
+                        exercise: "dead-bug",
+                        type: "fixed",
+                        sets: 1,
+                        target: 6,
+                        unit: "reps",
+                        note: "Three per side. Stop before fatigue changes control."
+                    },
+                    {
+                        exercise: "hip-hinge",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps",
+                        note: "Easy repetitions for pattern practice, not training effect."
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 8,
+                        unit: "reps"
+                    }
+                ],
+                note:
+                    "Keep this session easy. Recovery is the training objective today."
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 10, unit: "minutes" },
+            { name: "Controlled Breathing", duration: 3, unit: "minutes" }
+        ],
+
+        supplemental: {
+            name: "Recovery Walk",
+            duration: 10,
+            description:
+                "Optional easy walking at a conversational pace. Do not turn this into conditioning work.",
+            exercises: []
+        },
+
+        coachTips: [
+            "You should finish this session feeling better, not more fatigued.",
+            "Use the easy hinge repetitions to reinforce the pattern while you are fresh.",
+            "If fatigue is unusually high, walk and recover instead of completing the movement circuit."
+        ]
+    },
+
+    {
+        slug: "phase-3-week-6-day-4",
+        phase: 3,
+        week: 6,
+        day: 4,
+
+        title: "Phase 3 Assessment — Strength",
+        mission:
+            "Measure the strength capabilities developed across Phase 3 — upper-body pushing, upper-body pulling, lower-body endurance, and trunk endurance.",
+
+        type: "assessment",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 3, unit: "minutes" },
+            { name: "Arm Circles", duration: 30, unit: "seconds" },
+            { name: "Air Squat", reps: 8 },
+            { name: "Incline Push-Up", reps: 5 },
+            { name: "Bird Dog", reps: 4, note: "Two per side." }
+        ],
+
+        blocks: [
+            {
+                name: "Push-Up Assessment",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "maximum",
+                        instruction: "Maximum clean repetitions",
+                        rest: 120,
+                        note:
+                            "Stop when another technically sound repetition is no longer available."
+                    }
+                ]
+            },
+            {
+                name: "Inverted Row Assessment",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "inverted-row",
+                        type: "maximum",
+                        instruction: "Maximum clean repetitions",
+                        rest: 120,
+                        note:
+                            "Use only a stable load-bearing support. Record the body position used. Stop when pulling control or body alignment breaks down."
+                    }
+                ]
+            },
+            {
+                name: "Air Squat Assessment",
+                duration: 2,
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "air-squat",
+                        type: "maximum",
+                        rest: 120,
+                        instruction: "Maximum clean repetitions in 2 minutes",
+                        note:
+                            "Use a controlled, repeatable depth. Brief pauses are allowed. Stop if movement quality breaks down."
+                    }
+                ]
+            },
+            {
+                name: "Plank Assessment",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "plank",
+                        type: "maximum",
+                        instruction: "Maximum clean hold",
+                        rest: 120,
+                        note:
+                            "End the hold when body alignment can no longer be maintained."
+                    }
+                ]
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 5, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 3,
+                unit: "minutes",
+                note: "Allow effort and breathing to settle gradually."
+            }
+        ],
+
+        coachTips: [
+            "This is the first of two measurement days this week — treat it as a measurement, not a competition.",
+            "Use the same movement standards practiced throughout Phase 3.",
+            "Record results and useful observations; tomorrow's capacity assessment completes this week's measurement."
+        ],
+
+        notes:
+            "This is the first of Phase 3's two closing assessments, measuring upper-body pushing, upper-body pulling, lower-body endurance, and trunk endurance. Only technically sound performance should be recorded."
+    },
+
+    {
+        slug: "phase-3-week-6-day-5",
+        phase: 3,
+        week: 6,
+        day: 5,
+
+        title: "Phase 3 Assessment — Capacity",
+        mission:
+            "Measure the work capacity and lower-body isometric endurance developed across Phase 3, completing this week's two measurement sessions.",
+
+        type: "assessment",
+        duration: 30,
+
+        warmup: [
+            { name: "March in Place", duration: 3, unit: "minutes" },
+            { name: "Arm Circles", duration: 30, unit: "seconds" },
+            { name: "Air Squat", reps: 8 },
+            { name: "Incline Push-Up", reps: 5 },
+            { name: "Bird Dog", reps: 4, note: "Two per side." }
+        ],
+
+        blocks: [
+            {
+                name: "Work-Capacity Assessment",
+                duration: 12,
+                exercises: [
+                    {
+                        exercise: "push-up",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 0
+                    },
+                    {
+                        exercise: "air-squat",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 0
+                    },
+                    {
+                        exercise: "squat-thrust",
+                        type: "fixed",
+                        sets: 1,
+                        target: 5,
+                        unit: "reps",
+                        rest: 0,
+                        note: "Step the feet rather than hopping if needed."
+                    },
+                    {
+                        exercise: "mountain-climber",
+                        type: "fixed",
+                        sets: 1,
+                        target: 10,
+                        unit: "reps",
+                        rest: 0,
+                        note: "Five per side. Maintain controlled hip position."
+                    }
+                ],
+                note:
+                    "For twelve minutes, repeat 5 push-ups, 10 air squats, 5 squat thrusts, and 10 mountain climbers. Pace sustainable quality work rather than sprinting."
+            },
+            {
+                name: "Wall Sit Assessment",
+                rounds: 1,
+                exercises: [
+                    {
+                        exercise: "wall-sit",
+                        type: "maximum",
+                        instruction: "Maximum clean hold",
+                        rest: 120,
+                        note:
+                            "End the hold when position begins to slide."
+                    }
+                ]
+            }
+        ],
+
+        recovery: [
+            { name: "Easy Walking", duration: 5, unit: "minutes" },
+            {
+                name: "Controlled Breathing",
+                duration: 3,
+                unit: "minutes",
+                note: "Allow effort and breathing to settle gradually."
+            }
+        ],
+
+        coachTips: [
+            "This is the second of two measurement days this week — treat it as a measurement, not a competition.",
+            "For the work-capacity circuit, preserve movement quality even as fatigue rises.",
+            "The wall sit is measured by position, not by the clock.",
+            "Record results; together with yesterday's strength assessment, they feed the next phase's prescriptions."
+        ],
+
+        notes:
+            "This is the second of Phase 3's two closing assessments, measuring twelve-minute work capacity and lower-body isometric endurance. Only technically sound performance should be recorded."
     }
 ];
 
