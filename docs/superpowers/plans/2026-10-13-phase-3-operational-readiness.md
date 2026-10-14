@@ -10,6 +10,32 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-13-phase-3-operational-readiness-design.md`
 
+## Status
+
+**Tasks 1–8 are complete** on branch `phase-3-operational-readiness`. At that point:
+`pnpm test` 36 passing, `pnpm check` 0 errors, `pnpm build` 71 pages, 5 Phase 3 routes.
+
+Deviations from the plan as written, already applied — do not redo these:
+
+- **Task 1 produced no commit.** `apps/print` held only empty directories, which git never
+  tracked. The directory is deleted; there was nothing to version.
+- **Task 2 / Task 3 test expectations corrected against real code,** as those tasks
+  instructed. `getAssessmentResult` returns `null`, not `undefined`.
+  `parseDuration("not a number")` returns **`NaN`**, not `0`, and it also parses `mm:ss`
+  and `hh:mm:ss` — so a plank stored as `"1:15"` resolves to 75.
+- **Task 8 absorbed page wiring the plan omitted.** `pages/training/[slug].astro` had
+  `getStaticPaths` hardcoded to phases 1–2, and a binary assessment selector that could not
+  express Phase 3's three measurement days. It now enumerates `phase3Workouts` and selects
+  the assessment via `phase3AssessmentsBySlug`, keyed by mission slug.
+  **Tasks 10 and 13 therefore need no route or assessment wiring — author content only.**
+- **`pages/training/index.astro` now lists Phase 3** in its `phases` array. Without it the
+  phase had routes but no navigation path.
+- **`src/data/phase-3.test.ts` was added beyond the plan.** It feeds the real week 1 data
+  through the resolver and asserts the spec §6.1 worked example (push-up 6, air-squat 11,
+  inverted-row 3, plank 25 s), and pins the display regex. **Each week task should extend
+  it** with that week's expected resolved values.
+- **Task 13A was added** to display Phase 3 results on the progress page.
+
 ## Global Constraints
 
 - **Session length is 30 minutes.** `Workout.duration` is the literal type `30`. Do not widen it. Every Phase 3 mission uses `duration: 30`.
@@ -1582,6 +1608,87 @@ Expected: tests and build pass; **30** Phase 3 routes.
 ```bash
 git add apps/manual/src/data/phase-3.ts
 git commit -m "Add Phase 3 week 6 missions and assessments"
+```
+
+---
+
+### Task 13A: Show Phase 3 assessments on the progress page
+
+Phase 3 results are recorded correctly but never displayed — `progress.astro` has hardcoded
+Phase 1 and Phase 2 panels only. Run this after Task 13, so all three Phase 3 assessment
+definitions exist.
+
+**Files:**
+- Modify: `apps/manual/src/pages/training/progress.astro`
+
+**Interfaces:**
+- Consumes: `phase3Checkpoint`, `phase3AssessmentStrength`, `phase3AssessmentCapacity` from
+  `data/assessments`; `loadAssessmentHistoryFor` and `getAssessmentResult` from
+  `lib/assessment-records`.
+
+- [ ] **Step 1: Read the existing panels**
+
+```bash
+sed -n '155,215p' apps/manual/src/pages/training/progress.astro
+sed -n '720,800p' apps/manual/src/pages/training/progress.astro
+```
+
+The Phase 1 panel is an `<article>` with `#phase-1-assessment-date` and
+`#phase-1-assessment-results`, filled by `appendResultCard`. The Phase 2 panel uses a
+current/previous/change table. Match the existing markup conventions exactly — bordered
+`article`, `iron-label`, `bg-khaki-100` header, uppercase heading.
+
+- [ ] **Step 2: Add three Phase 3 panels**
+
+After the Phase 2 `<article>`, add three more in this order, each following the **Phase 1
+panel's simpler `appendResultCard` shape**:
+
+| Heading | `iron-label` | Date id | Results id | Empty text |
+|---------|--------------|---------|------------|------------|
+| Operational Readiness — Checkpoint | Phase 3 | `phase-3-checkpoint-date` | `phase-3-checkpoint-results` | No Phase 3 checkpoint has been recorded. |
+| Operational Readiness — Strength | Phase 3 | `phase-3-strength-date` | `phase-3-strength-results` | No Phase 3 strength assessment has been recorded. |
+| Operational Readiness — Capacity | Phase 3 | `phase-3-capacity-date` | `phase-3-capacity-results` | No Phase 3 capacity assessment has been recorded. |
+
+- [ ] **Step 3: Extend the client script**
+
+Import the three Phase 3 assessments alongside the existing
+`import { phase1Assessment, phase2Assessment } from "../../data/assessments";`.
+
+For each of the three, mirror the existing Phase 1 block exactly: load history, take `[0]`,
+and if a container and a record both exist, `replaceChildren()` then `appendResultCard` once
+per measure, and set the date element via `formatDate`.
+
+Measures per panel, matching the assessment definitions from Task 7:
+
+- Checkpoint: Push-Ups (`push-up`), Air Squats (`air-squat`), Plank (`plank`)
+- Strength: Push-Ups (`push-up`), Inverted Rows (`inverted-row`), Air Squats (`air-squat`),
+  Plank (`plank`)
+- Capacity: Work Capacity (`phase-3-work-capacity`), Wall Sit (`wall-sit`)
+
+**Do not touch the Phase 1 or Phase 2 blocks.** Do not add a composite score, a cross-phase
+comparison, or any aggregate across phases.
+
+- [ ] **Step 4: Verify**
+
+```bash
+pnpm test && pnpm check && pnpm build
+```
+
+Expected: pass. Then confirm the page still renders the Phase 1 and Phase 2 panels and adds
+three Phase 3 panels showing their empty-state text:
+
+```bash
+grep -c 'assessment-results' apps/manual/dist/training/progress/index.html
+grep -o 'No Phase 3 [a-z ]*has been recorded' apps/manual/dist/training/progress/index.html
+```
+
+Expected: 5 result containers, and the three Phase 3 empty-state strings.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add apps/manual/src/pages/training/progress.astro
+git commit -m "Show Phase 3 assessment results on the progress page"
 ```
 
 ---
