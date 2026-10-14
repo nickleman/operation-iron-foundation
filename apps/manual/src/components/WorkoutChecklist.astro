@@ -1,7 +1,11 @@
 ---
+import type { PrescriptionBasis } from "../data/training-types";
+
 interface Props {
     label: string;
     detail?: string;
+    targetText?: string;
+    basis?: PrescriptionBasis;
     prescriptionType?: "fixed" | "maximum" | "timed" | "optional";
     index?: number;
     slug?: string;
@@ -11,6 +15,8 @@ interface Props {
 const {
     label,
     detail,
+    targetText,
+    basis,
     prescriptionType = "fixed",
     index,
     slug,
@@ -64,7 +70,7 @@ const typeLabel = {
             )
         }
         {
-            (typeLabel || detail) && (
+            (typeLabel || detail || targetText) && (
                 <div class="mt-1 text-sm text-(--iron-muted)">
                     {typeLabel && (
                         <span
@@ -84,6 +90,22 @@ const typeLabel = {
                         >
                             {typeLabel}
                         </span>
+                    )}
+                    {targetText && (
+                        <>
+                            <span
+                                data-prescription-target
+                                data-basis={basis ? JSON.stringify(basis) : undefined}
+                                data-authored={targetText}
+                            >
+                                {targetText}
+                            </span>
+                            <span
+                                class="text-xs italic opacity-0"
+                                data-prescription-note
+                            />
+                            {detail && <span> · </span>}
+                        </>
                     )}
                     {detail}
                 </div>
@@ -123,4 +145,52 @@ const typeLabel = {
             );
         });
     });
+</script>
+<script>
+    import { resolvePrescription } from "../lib/prescription";
+    import type { PrescriptionBasis } from "../data/training-types";
+
+    document
+        .querySelectorAll<HTMLElement>("[data-prescription-target]")
+        .forEach((element) => {
+            const raw = element.dataset.basis;
+            const authored = element.dataset.authored;
+
+            if (!raw || !authored) {
+                return;
+            }
+
+            let basis: PrescriptionBasis;
+
+            try {
+                basis = JSON.parse(raw) as PrescriptionBasis;
+            } catch {
+                return;
+            }
+
+            const resolved = resolvePrescription({
+                exercise: basis.exercise,
+                type: "fixed",
+                basis,
+            });
+
+            if (resolved.source !== "scaled" || !resolved.reference) {
+                return;
+            }
+
+            // authored looks like "3 × 6 reps"; replace only the number.
+            element.textContent = authored.replace(
+                /(\d+)(?!.*\d)/,
+                String(resolved.value),
+            );
+
+            const note = element.parentElement?.querySelector<HTMLElement>(
+                "[data-prescription-note]",
+            );
+
+            if (note) {
+                note.textContent = ` · scaled from your ${resolved.reference.exercise} result (${resolved.reference.value})`;
+                note.classList.remove("opacity-0");
+            }
+        });
 </script>
