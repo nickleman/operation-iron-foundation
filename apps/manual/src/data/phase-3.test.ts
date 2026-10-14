@@ -141,6 +141,79 @@ describe("phase 3 week 3 structure", () => {
     });
 });
 
+describe("phase 3 week 4 resolves to the spec's worked example", () => {
+    it("day 1 falls back to the Phase 2 assessment when no checkpoint is recorded", () => {
+        expect(resolvedFor("phase-3-week-4-day-1", "push-up")).toBe(7);
+        expect(resolvedFor("phase-3-week-4-day-1", "air-squat")).toBe(14);
+        expect(resolvedFor("phase-3-week-4-day-1", "inverted-row")).toBe(4);
+        expect(resolvedFor("phase-3-week-4-day-1", "plank")).toBe(35);
+    });
+});
+
+describe("phase 3 week 4 structure", () => {
+    it("has five missions, all 30 minutes and phase 3", () => {
+        const week4 = phase3Workouts.filter((w) => w.week === 4);
+
+        expect(week4).toHaveLength(5);
+        expect(week4.every((w) => w.duration === 30)).toBe(true);
+        expect(week4.every((w) => w.phase === 3)).toBe(true);
+        expect(week4.map((w) => w.day)).toEqual([1, 2, 3, 4, 5]);
+    });
+});
+
+describe("phase 3 week 4 rebases against the checkpoint", () => {
+    const checkpointRecord: AssessmentRecord = {
+        id: "checkpoint-example",
+        assessmentId: "phase-3-checkpoint",
+        date: "2026-10-13T00:00:00.000Z",
+        results: [
+            { exercise: "push-up", resultType: "repetitions", value: "18" },
+            { exercise: "air-squat", resultType: "repetitions", value: "52" },
+            { exercise: "plank", resultType: "timed", value: "90" },
+        ],
+    };
+
+    const loadLatestWithCheckpoint = (id: string) => {
+        if (id === "phase-3-checkpoint") {
+            return checkpointRecord;
+        }
+        if (id === "phase-2-assessment") {
+            return phase2Record;
+        }
+        return null;
+    };
+
+    it("resolves push-up from the checkpoint (18), not the Phase 2 assessment (14)", () => {
+        const pushUp = prescriptionsOf("phase-3-week-4-day-1").find(
+            (p) => p.exercise === "push-up" && p.basis,
+        )!;
+
+        const result = resolvePrescription(pushUp, {
+            loadLatest: loadLatestWithCheckpoint,
+        });
+
+        // 18 * 50% = 9
+        expect(result.value).toBe(9);
+        expect(result.reference?.value).toBe(18);
+        expect(result.reference?.assessmentId).toBe("phase-3-checkpoint");
+    });
+
+    it("still resolves inverted-row from the Phase 2 assessment, since the checkpoint has no inverted-row result", () => {
+        const invertedRow = prescriptionsOf("phase-3-week-4-day-1").find(
+            (p) => p.exercise === "inverted-row" && p.basis,
+        )!;
+
+        const result = resolvePrescription(invertedRow, {
+            loadLatest: loadLatestWithCheckpoint,
+        });
+
+        // 8 * 50% = 4
+        expect(result.value).toBe(4);
+        expect(result.reference?.value).toBe(8);
+        expect(result.reference?.assessmentId).toBe("phase-2-assessment");
+    });
+});
+
 describe("the display regex rewrites only the target number", () => {
     const rewrite = (authored: string, value: number) =>
         authored.replace(/(\d+)(?!.*\d)/, String(value));
