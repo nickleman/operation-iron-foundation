@@ -179,6 +179,9 @@ const typeLabel = {
             }
 
             // authored looks like "3 × 6 reps"; replace only the number.
+            // Assumes `unit` (and the rest of the authored string) never
+            // contains a digit — this matches the last number in the
+            // string, so a digit in `unit` would be replaced instead.
             element.textContent = authored.replace(
                 /(\d+)(?!.*\d)/,
                 String(resolved.value),

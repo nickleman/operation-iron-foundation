@@ -27,7 +27,12 @@ export interface PrescriptionBasis {
   /** Share of the reference value, as a percentage. */
   percent: number;
 
-  /** Floor. Also the value used when no assessment record exists. */
+  /**
+   * Floor for the scaled value. Note: when no assessment record exists,
+   * WorkoutChecklist.astro returns early (source !== "scaled") and the
+   * authored `target` is displayed instead — `min` is not used as a
+   * fallback in that case.
+   */
   min: number;
 
   /** Optional ceiling. */
