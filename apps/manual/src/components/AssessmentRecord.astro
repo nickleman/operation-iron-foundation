@@ -1,11 +1,13 @@
 ---
 import type { Assessment } from "../data/assessment-types";
+import { planAssessmentFields } from "../lib/assessment-fields";
 
 interface Props {
     assessment: Assessment;
 }
 
 const { assessment } = Astro.props;
+const fields = planAssessmentFields(assessment);
 ---
 
 <section
@@ -13,6 +15,7 @@ const { assessment } = Astro.props;
     aria-labelledby="assessment-record-title"
     data-assessment-record
     data-assessment-id={assessment.id}
+    data-exercises={JSON.stringify(assessment.exercises)}
 >
     <div
         class="border-b border-(--iron-border) bg-(--iron-olive) px-5 py-5 md:px-6"
@@ -47,25 +50,28 @@ const { assessment } = Astro.props;
         </p>
 
         <div class="mt-6 grid gap-5 sm:grid-cols-2">
-            <label class="block">
-                <span
-                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
-                    >Push-Ups</span
-                >
-                <input
-                    id="assessment-push-ups"
-                    type="number"
-                    min="0"
-                    step="1"
-                    inputmode="numeric"
-                    required
-                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                    placeholder="Clean repetitions"
-                />
-            </label>
+            {
+                fields.pushUp && (
+                    <label class="block">
+                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                            Push-Ups
+                        </span>
+                        <input
+                            id="assessment-push-ups"
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputmode="numeric"
+                            required
+                            class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                            placeholder="Clean repetitions"
+                        />
+                    </label>
+                )
+            }
 
             {
-                assessment.id === "phase-2-assessment" && (
+                fields.invertedRow && (
                     <label class="block">
                         <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                             Inverted Rows
@@ -95,48 +101,69 @@ const { assessment } = Astro.props;
                 )
             }
 
-            <label class="block">
-                <span
-                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
-                    >Air Squats — 2 Minutes</span
-                >
-                <input
-                    id="assessment-air-squats"
-                    type="number"
-                    min="0"
-                    step="1"
-                    inputmode="numeric"
-                    required
-                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                    placeholder="Clean repetitions"
-                />
-            </label>
+            {
+                fields.airSquat.present && (
+                    <label class="block">
+                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                            {fields.airSquat.label}
+                        </span>
+                        <input
+                            id="assessment-air-squats"
+                            type="number"
+                            min="0"
+                            step="1"
+                            inputmode="numeric"
+                            required
+                            class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                            placeholder="Clean repetitions"
+                        />
+                    </label>
+                )
+            }
 
-            <label class="block">
-                <span
-                    class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)"
-                    >Plank</span
-                >
-                <input
-                    id="assessment-plank"
-                    type="text"
-                    required
-                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
-                    placeholder="mm:ss"
-                />
-            </label>
+            {
+                fields.plank && (
+                    <label class="block">
+                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                            Plank
+                        </span>
+                        <input
+                            id="assessment-plank"
+                            type="text"
+                            required
+                            class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                            placeholder="mm:ss"
+                        />
+                    </label>
+                )
+            }
+
+            {
+                fields.wallSit && (
+                    <label class="block">
+                        <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                            Wall Sit
+                        </span>
+                        <input
+                            id="assessment-wall-sit"
+                            type="text"
+                            required
+                            class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                            placeholder="mm:ss"
+                        />
+                    </label>
+                )
+            }
         </div>
 
         {
-            assessment.id === "phase-2-assessment" && (
+            fields.workCapacity.present && (
                 <div class="mt-6 border-t border-(--iron-border) pt-5">
                     <div class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
-                        6-Minute Work-Capacity Circuit
+                        {fields.workCapacity.title}
                     </div>
                     <p class="mt-1 text-xs leading-5 text-(--iron-muted)">
-                        Repeat the prescribed circuit for six minutes. Record
-                        completed rounds and any additional repetitions
-                        completed after the last full round.
+                        {fields.workCapacity.description}
                     </p>
 
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
@@ -209,6 +236,12 @@ const { assessment } = Astro.props;
     </div>
 
     <script>
+        import type { Assessment, AssessmentExercise } from "../data/assessment-types";
+        import {
+            buildAssessmentSubmission,
+            extractRawValuesFromRecord,
+            type AssessmentRawValues,
+        } from "../lib/assessment-fields";
         import {
             loadAssessmentHistoryFor,
             saveAssessmentRecord,
@@ -219,8 +252,22 @@ const { assessment } = Astro.props;
         );
 
         if (container) {
-            const assessmentId = container.dataset.assessmentId;
-            const isPhase2 = assessmentId === "phase-2-assessment";
+            const assessmentId = container.dataset.assessmentId ?? "";
+
+            let exercises: AssessmentExercise[] = [];
+            try {
+                exercises = JSON.parse(
+                    container.dataset.exercises ?? "[]",
+                ) as AssessmentExercise[];
+            } catch {
+                exercises = [];
+            }
+            const assessment: Assessment = {
+                id: assessmentId,
+                name: "",
+                exercises,
+            };
+
             const pushUps = container.querySelector<HTMLInputElement>(
                 "#assessment-push-ups",
             );
@@ -235,6 +282,9 @@ const { assessment } = Astro.props;
             );
             const plank =
                 container.querySelector<HTMLInputElement>("#assessment-plank");
+            const wallSit = container.querySelector<HTMLInputElement>(
+                "#assessment-wall-sit",
+            );
             const capacityRounds = container.querySelector<HTMLInputElement>(
                 "#assessment-capacity-rounds",
             );
@@ -261,41 +311,30 @@ const { assessment } = Astro.props;
                 if (status) status.textContent = message;
             }
 
-            function numberValue(
-                input: HTMLInputElement | null,
-            ): number | null {
-                if (!input || input.value.trim() === "") return null;
-                const value = Number(input.value);
-                return Number.isInteger(value) && value >= 0 ? value : null;
-            }
-
             function restore(): void {
                 if (!assessmentId) return;
                 const latest = loadAssessmentHistoryFor(assessmentId)[0];
                 if (!latest) return;
 
                 recordId = latest.id;
-                const result = (exercise: string) =>
-                    latest.results.find((item) => item.exercise === exercise);
+                const values = extractRawValuesFromRecord(
+                    assessment,
+                    latest.results,
+                );
 
-                const push = result("push-up");
-                const row = result("inverted-row");
-                const squat = result("air-squat");
-                const plankResult = result("plank");
-                const capacity = isPhase2
-                    ? result("phase-2-work-capacity")
-                    : null;
-
-                if (pushUps && push) pushUps.value = push.value;
-                if (invertedRows && row) invertedRows.value = row.value;
-                if (rowModification && row?.modification)
-                    rowModification.value = row.modification;
-                if (airSquats && squat) airSquats.value = squat.value;
-                if (plank && plankResult) plank.value = plankResult.value;
-                if (capacityRounds && capacity)
-                    capacityRounds.value = String(capacity.rounds ?? "");
-                if (capacityReps && capacity)
-                    capacityReps.value = String(capacity.additionalReps ?? "");
+                if (pushUps && values.pushUps) pushUps.value = values.pushUps;
+                if (invertedRows && values.invertedRows)
+                    invertedRows.value = values.invertedRows;
+                if (rowModification && values.rowModification)
+                    rowModification.value = values.rowModification;
+                if (airSquats && values.airSquats)
+                    airSquats.value = values.airSquats;
+                if (plank && values.plank) plank.value = values.plank;
+                if (wallSit && values.wallSit) wallSit.value = values.wallSit;
+                if (capacityRounds && values.capacityRounds)
+                    capacityRounds.value = values.capacityRounds;
+                if (capacityReps && values.capacityReps)
+                    capacityReps.value = values.capacityReps;
                 if (notes) notes.value = latest.notes ?? "";
 
                 indicator?.classList.remove("hidden");
@@ -305,78 +344,33 @@ const { assessment } = Astro.props;
             }
 
             saveButton?.addEventListener("click", () => {
-                const push = numberValue(pushUps);
-                const row = numberValue(invertedRows);
-                const squats = numberValue(airSquats);
-                const rounds = numberValue(capacityRounds);
-                const additionalReps = numberValue(capacityReps);
-                const plankValue = plank?.value.trim() ?? "";
+                const raw: AssessmentRawValues = {
+                    pushUps: pushUps?.value ?? "",
+                    invertedRows: invertedRows?.value ?? "",
+                    rowModification: rowModification?.value ?? "",
+                    airSquats: airSquats?.value ?? "",
+                    plank: plank?.value ?? "",
+                    wallSit: wallSit?.value ?? "",
+                    capacityRounds: capacityRounds?.value ?? "",
+                    capacityReps: capacityReps?.value ?? "",
+                };
 
-                if (push === null || squats === null || plankValue === "") {
-                    setStatus(
-                        isPhase2
-                            ? "Enter all five assessment results before saving."
-                            : "Enter all three assessment results before saving.",
-                    );
+                const outcome = buildAssessmentSubmission(assessment, raw);
+
+                if (!outcome.ok) {
+                    setStatus(outcome.error);
                     return;
                 }
 
-                if (
-                    isPhase2 &&
-                    (row === null || rounds === null || additionalReps === null)
-                ) {
-                    setStatus(
-                        "Enter all five assessment results before saving.",
-                    );
-                    return;
-                }
                 if (!recordId) {
                     recordId = `${assessmentId}-${Date.now()}`;
                 }
 
                 const record = {
                     id: recordId,
-                    assessmentId: assessmentId ?? "",
+                    assessmentId,
                     date: new Date().toISOString(),
-                    results: [
-                        {
-                            exercise: "push-up",
-                            resultType: "repetitions" as const,
-                            value: String(push),
-                        },
-                        ...(isPhase2
-                            ? [
-                                  {
-                                      exercise: "inverted-row",
-                                      resultType: "repetitions" as const,
-                                      value: String(row),
-                                      modification:
-                                          rowModification?.value ?? "Standard",
-                                  },
-                              ]
-                            : []),
-                        {
-                            exercise: "air-squat",
-                            resultType: "repetitions" as const,
-                            value: String(squats),
-                        },
-                        {
-                            exercise: "plank",
-                            resultType: "timed" as const,
-                            value: plankValue,
-                        },
-                        ...(isPhase2
-                            ? [
-                                  {
-                                      exercise: "phase-2-work-capacity",
-                                      resultType: "work-capacity" as const,
-                                      value: String(rounds),
-                                      rounds: rounds ?? 0,
-                                      additionalReps: additionalReps ?? 0,
-                                  },
-                              ]
-                            : []),
-                    ],
+                    results: outcome.results,
                     notes: notes?.value.trim() ?? "",
                 };
 
