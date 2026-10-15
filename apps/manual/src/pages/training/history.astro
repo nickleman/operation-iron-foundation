@@ -130,6 +130,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         serializeRecords,
     } from "../../lib/records-transfer";
 
+    function escapeHtml(value: string): string {
+        return value
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
     const root = document.querySelector<HTMLElement>("#history-root");
 
     if (root) {
@@ -178,7 +187,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                 .map((entry) => {
                     const workout = workoutMap.get(entry.workoutSlug);
 
-                    const title = workout?.title ?? entry.workoutSlug;
+                    const slug = escapeHtml(entry.workoutSlug);
+                    const title = escapeHtml(workout?.title ?? entry.workoutSlug);
 
                     const date = new Date(entry.updatedAt).toLocaleDateString();
 
@@ -202,7 +212,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                         <h2 class="mt-1 text-base font-bold
                                    text-[var(--iron-ink)]">
                           <a
-                            href="/training/${entry.workoutSlug}/"
+                            href="/training/${slug}/"
                             class="transition hover:text-[var(--iron-olive)]"
                           >
                           ${title}
@@ -217,7 +227,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                           entry.effort
                               ? `<div class="mt-1 text-sm
                                        text-[var(--iron-muted)]">
-                               Effort: ${entry.effort}
+                               Effort: ${escapeHtml(entry.effort)}
                              </div>`
                               : ""
                       }
@@ -234,7 +244,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                         </div>
                         <div class="mt-1 font-bold
                                     text-[var(--iron-ink)]">
-                          ${entry.pushUps || "—"}
+                          ${escapeHtml(entry.pushUps) || "—"}
                         </div>
                       </div>
 
@@ -246,7 +256,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                         </div>
                         <div class="mt-1 font-bold
                                     text-[var(--iron-ink)]">
-                          ${entry.plank || "—"}
+                          ${escapeHtml(entry.plank) || "—"}
                         </div>
                       </div>
 
@@ -258,7 +268,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                         </div>
                         <div class="mt-1 font-bold
                                     text-[var(--iron-ink)]">
-                          ${entry.airSquats || "—"}
+                          ${escapeHtml(entry.airSquats) || "—"}
                         </div>
                       </div>
 
@@ -271,7 +281,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                                    border-[var(--iron-olive)]
                                    pl-3 text-sm leading-6
                                    text-[var(--iron-muted)]">
-                           ${entry.notes}
+                           ${escapeHtml(entry.notes)}
                          </div>`
                           : ""
                   }
@@ -314,7 +324,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             link.download = `iron-foundation-records-${date}.json`;
             link.click();
 
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 0);
 
             setTransferStatus(
                 `Exported ${Object.keys(entries).length} record${
