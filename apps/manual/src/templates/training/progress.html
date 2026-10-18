@@ -1,0 +1,93 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+    <section class="mx-auto max-w-6xl px-6 pb-10 pt-12 md:px-10 md:pt-16">
+        <p class="field-label text-iron-700">Training Record</p>
+
+        <h1 class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl">
+            Progress
+        </h1>
+
+        <p class="mt-6 max-w-3xl text-xl leading-8 text-muted">
+            Track your improvement and performance over time with
+            detailed progress reports and metrics.
+        </p>
+    </section>
+
+    <!-- Personal Bests -->
+    <section class="mx-auto max-w-6xl px-6 pb-10 md:px-10">
+        <div class="overflow-hidden border border-khaki-400 bg-white">
+            <div
+                class="border-b border-iron-700 bg-iron-900 px-5 py-4
+             text-khaki-100 md:px-6"
+            >
+                <p class="field-label text-khaki-300">Personal Bests</p>
+
+                <h2 class="mt-1 text-2xl uppercase">Performance Records</h2>
+            </div>
+
+            <div
+                class="grid divide-y divide-khaki-300 md:grid-cols-3 md:divide-x md:divide-y-0"
+            >
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">Push-Ups</p>
+
+                    <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
+                        {{ pushUpBest or "Not recorded" }}
+                    </h3>
+
+                    <p class="mt-2 text-muted">
+                        Maximum repetitions performed
+                    </p>
+                </div>
+
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">Air Squats</p>
+
+                    <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
+                        {{ airSquatBest or "Not recorded" }}
+                    </h3>
+
+                    <p class="mt-2 text-muted">
+                        Maximum repetitions performed
+                    </p>
+                </div>
+
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">Plank</p>
+
+                    <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
+                        {{ plankBest or "Not recorded" }}
+                    </h3>
+
+                    <p class="mt-2 text-muted">
+                        Maximum duration (mm:ss)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History -->
+    <section class="mx-auto max-w-6xl px-6 pb-16 md:px-10">
+        <div class="overflow-hidden border border-khaki-400 bg-white">
+            <div
+                class="border-b border-iron-700 bg-iron-900 px-5 py-4
+             text-khaki-100 md:px-6"
+            >
+                <p class="field-label text-khaki-300">Training History</p>
+
+                <h2 class="mt-1 text-2xl uppercase">Recent Sessions</h2>
+            </div>
+
+            <div class="divide-y divide-khaki-300">
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">No training history</p>
+                    <p class="mt-2 text-muted">
+                        Your training history will appear here once you complete workouts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

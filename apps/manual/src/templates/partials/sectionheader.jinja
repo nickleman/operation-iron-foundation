@@ -1,0 +1,20 @@
+<div class="mb-8">
+    <div class="flex items-baseline gap-4">
+        <span class="field-number text-sm text-iron-700">
+            {{ number }}
+        </span>
+
+        <h2 class="text-3xl uppercase text-iron-900 md:text-4xl">
+            {{ title }}
+        </h2>
+    </div>
+
+    {% if subtitle is defined %}
+    <p class="mt-2 max-w-3xl text-lg leading-7 text-muted">
+        {{ subtitle }}
+    </p>
+    {% endif %}
+
+    <div class="mt-4 field-rule">
+    </div>
+</div>
