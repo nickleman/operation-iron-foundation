@@ -32,7 +32,7 @@ templates = Jinja2Templates(directory="app/templates")
 jinja_partials.register_fastapi_extensions(app, templates)
 
 # Mount static files
-app.mount("/static", StaticFiles(directory="apps/manual/src/static"), name="static")
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 
 # Load exercise data
