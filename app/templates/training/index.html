@@ -1,0 +1,129 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+    <section class="mx-auto max-w-6xl px-6 pb-10 pt-12 md:px-10 md:pt-16">
+        <p class="field-label text-iron-700">Operation Iron Foundation</p>
+
+        <h1
+            class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl"
+        >
+            Training Program
+        </h1>
+
+        <p class="mt-6 max-w-3xl text-xl leading-8 text-muted">
+            Structured training sessions designed to build strength,
+            movement quality, work capacity, and consistency.
+        </p>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="mx-auto max-w-6xl px-6 pb-10 md:px-10">
+        <div class="overflow-hidden border border-khaki-400 bg-white">
+            <div
+                class="border-b border-iron-700 bg-iron-900 px-5 py-4
+             text-khaki-100 md:px-6"
+            >
+                <p class="field-label text-khaki-300">Training Command</p>
+
+                <h2 class="mt-1 text-2xl uppercase">Mission Status</h2>
+            </div>
+
+            <div
+                class="grid divide-y divide-khaki-300 md:grid-cols-3 md:divide-x md:divide-y-0"
+            >
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">Phase 1</p>
+
+                    <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
+                        Foundations
+                    </h3>
+
+                    <p class="mt-2 text-muted">
+                        Establish movement quality and build basic strength.
+                    </p>
+
+                    <a
+                        href="/training/phase/1"
+                        class="mt-4 inline-block bg-iron-900 px-4 py-2 font-ui text-sm font-bold uppercase tracking-wider text-white transition hover:bg-iron-700"
+                    >
+                        Begin Phase 1
+                    </a>
+                </div>
+
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">Phase 2</p>
+
+                    <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
+                        Development
+                    </h3>
+
+                    <p class="mt-2 text-muted">
+                        Increase workload and develop muscular endurance.
+                    </p>
+
+                    <a
+                        href="/training/phase/2"
+                        class="mt-4 inline-block bg-iron-900 px-4 py-2 font-ui text-sm font-bold uppercase tracking-wider text-white transition hover:bg-iron-700"
+                    >
+                        Begin Phase 2
+                    </a>
+                </div>
+
+                <div class="px-5 py-4 md:px-6 md:py-6">
+                    <p class="field-label text-khaki-300">Phase 3</p>
+
+                    <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
+                        Operational Readiness
+                    </h3>
+
+                    <p class="mt-2 text-muted">
+                        Test your physical capabilities and build consistency.
+                    </p>
+
+                    <a
+                        href="/training/phase/3"
+                        class="mt-4 inline-block bg-iron-900 px-4 py-2 font-ui text-sm font-bold uppercase tracking-wider text-white transition hover:bg-iron-700"
+                    >
+                        Begin Phase 3
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phase Information -->
+    <section class="mx-auto max-w-6xl px-6 pb-16 md:px-10">
+        <div class="grid gap-6 md:grid-cols-3">
+            <div class="border border-khaki-400 bg-white p-6">
+                <p class="field-label text-iron-700">Phase 1</p>
+                <h2 class="mt-2 text-2xl uppercase text-iron-900">Foundations</h2>
+                <p class="mt-3 leading-7 text-muted">
+                    Focus on movement quality and establishing a basic
+                    strength foundation. This phase builds your ability to
+                    perform the fundamental movements of the program.
+                </p>
+            </div>
+
+            <div class="border border-khaki-400 bg-white p-6">
+                <p class="field-label text-iron-700">Phase 2</p>
+                <h2 class="mt-2 text-2xl uppercase text-iron-900">Development</h2>
+                <p class="mt-3 leading-7 text-muted">
+                    Increase workload and begin to develop muscular
+                    endurance. This phase challenges your current abilities
+                    and pushes you to exceed them.
+                </p>
+            </div>
+
+            <div class="border border-khaki-400 bg-white p-6">
+                <p class="field-label text-iron-700">Phase 3</p>
+                <h2 class="mt-2 text-2xl uppercase text-iron-900">Operational Readiness</h2>
+                <p class="mt-3 leading-7 text-muted">
+                    Test your physical capabilities and build consistency.
+                    This phase focuses on demonstrating your ability to
+                    perform under pressure and maintain quality repetitions
+                    over time.
+                </p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

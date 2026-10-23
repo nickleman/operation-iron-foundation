@@ -1,0 +1,262 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<!--   ================================================================
+       Exercise Title
+       ================================================================ -->
+<section class="mx-auto max-w-6xl px-6 pb-12 pt-12 md:px-10 md:pt-16">
+    <div class="max-w-4xl">
+        <p class="field-label text-iron-700">
+            Exercise {{ exercise.number }}
+        </p>
+
+        <h1 class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl">
+            {{ exercise.name }}
+        </h1>
+
+        <p class="mt-5 max-w-3xl text-xl leading-8 text-muted">
+            {{ exercise.subtitle }}
+        </p>
+    </div>
+</section>
+
+<!--   ================================================================
+       Illustration
+       ================================================================ -->
+
+<!--  { -->
+<!--   exercise.illustration && ( -->
+<!--     <section class="mx-auto max-w-5xl px-6 md:px-10"> -->
+<!--       <ExerciseIllustration -->
+<!--         illustration={exercise.illustration} -->
+<!--       /> -->
+<!--     </section> -->
+<!--   ) -->
+<!-- }  -->
+
+<!--   ================================================================
+       Metadata
+       ================================================================ -->
+
+<section class="mx-auto max-w-6xl px-6 md:px-10">
+    <div class="grid gap-px overflow-hidden border border-khaki-400
+        bg-khaki-400 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="bg-paper px-5 py-4">
+            <p class="field-label text-iron-700">Difficulty</p>
+            <p class="mt-1 font-ui text-sm font-bold uppercase">
+                {{ exercise.difficulty }}
+            </p>
+        </div>
+        <div class="bg-paper px-5 py-4">
+            <p class="field-label text-iron-700">Equipment</p>
+            <p class="mt-1 font-ui text-sm font-bold uppercase">
+                {{ exercise.equipment }}
+            </p>
+        </div>
+        <div class="bg-paper px-5 py-4">
+            <p class="field-label text-iron-700">Primary</p>
+            <p class="mt-1 font-ui text-sm font-bold uppercase">
+                {{ exercise.primary }}
+            </p>
+        </div>
+        <div class="bg-paper px-5 py-4">
+            <p class="field-label text-iron-700">Secondary</p>
+            <p class="mt-1 font-ui text-sm font-bold uppercase">
+                {{ exercise.secondary }}
+            </p>
+        </div>
+    </div>
+</section>
+
+<!--   ================================================================
+       Mission Brief
+       ================================================================ -->
+
+<section class="mx-auto max-w-6xl px-6 md:px-10">
+    {{ render_partial('partials/mission-brief.jinja',
+    title="Mission Brief",
+    content=exercise.mission
+    )
+    }}
+</section>
+
+<!--   ================================================================
+       Instructions
+       ================================================================ -->
+
+<section class="mx-auto grid max-w-6xl gap-12 px-6 pb-16 md:grid-cols-[1.4fr_1fr] md:px-10">
+    <div>
+        {{ render_partial('partials/sectionheader.jinja',
+        number="01",
+        title="Setup",
+        subtitle="Establish the correct starting position.") }}
+
+        <ol class="space-y-6">
+            {% for step in exercise.setup %}
+            <li class="flex gap-4">
+                <span
+                    class="field-number flex h-8 w-8 shrink-0 items-center justify-center bg-iron-900 text-sm text-white">
+                    {{ loop.index }}
+                </span>
+
+                <div class="leading-7">
+                    {{ step }}
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+
+    <div>
+        {{ render_partial('partials/sectionheader.jinja',
+        number="02",
+        title="Standards",
+        subtitle="The repetition only counts if control is maintained.") }}
+
+        <aside class="my-6 border-l-8 border-field-red bg-[#fce9e9] p-6 print:bg-white">
+            <p class="field-label text-field-red">Common Mistakes</p>
+
+            <div class="mt-3">
+                <ul class="space-y-3">
+                    {% for mistake in exercise.common_mistakes %}
+                    <li class="border-l-4 border-field-red pl-4">
+                        {{ mistake }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<!--   ================================================================
+       Execution
+       ================================================================ -->
+
+<section class="bg-khaki-200">
+    <div class="mx-auto max-w-6xl px-6 py-16 md:px-10">
+        {{ render_partial('partials/sectionheader.jinja',
+        number="03",
+        title="Execution",
+        subtitle="Perform every repetition under control.")}}
+
+        <ol class="grid gap-6 md:grid-cols-2">
+            {% for step in exercise.execution %}
+            <li class="flex gap-4 bg-paper p-5">
+                <span
+                    class="field-number flex h-8 w-8 shrink-0 items-center justify-center bg-iron-900 text-sm text-white">
+                    {{ loop.index }}
+                </span>
+
+                <div class="leading-7">
+                    {{ step }}
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>
+
+<!--   ================================================================
+       Coach Notes
+       ================================================================ -->
+
+<section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
+    {{ render_partial('partials/sectionheader.jinja',
+    number="04",
+    title="Coach's Notes") }}
+
+    <aside class="my-6 border-l-8 border-field-green bg-[#eef5ec] p-6 print:bg-white">
+        <p class="field-label text-[#2f5d3a]">Coach's Notes</p>
+
+        <div class="mt-3 leading-7">
+            <ul class="space-y-3">
+                {% for tip in exercise.coaching_tips %}
+                <li class="flex gap-3">
+                    <span class="font-black text-field-green">◆</span>
+                    <span>{{ tip }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+</section>
+
+<!--   ================================================================
+       Progression
+       ================================================================ -->
+
+<section class="border-t border-khaki-400 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 py-12 md:grid-cols-2 md:px-10">
+        <div>
+            <p class="field-label text-iron-700">
+                Regressions
+            </p>
+
+            <ul class="mt-4 space-y-2">
+                {% for item in exercise.regressions %}
+                <li class="border-l-4 border-field-blue bg-khaki-100 px-4 py-3">
+                    {{ item }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div>
+            <p class="field-label text-iron-700">
+                Progressions
+            </p>
+
+            <ul class="mt-4 space-y-2">
+                {% for item in exercise.progressions %}
+                <li class="border-l-4 border-field-gold bg-khaki-100 px-4 py-3">
+                    {{ item }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!--   ================================================================
+       Navigation
+       ================================================================ -->
+
+<nav aria-label="Exercise navigation" class="mx-auto grid max-w-6xl border-t border-khaki-400 md:grid-cols-2">
+    {% if previous %}
+    <a href="/exercise/{{ previous.slug }}/"
+        class="group border-b border-khaki-400 px-6 py-6 transition hover:bg-khaki-100 md:border-b-0 md:border-r md:px-10">
+        <span class="field-label text-muted">
+            Previous Exercise
+        </span>
+
+        <span class="mt-2 block text-sm font-bold uppercase tracking-wider text-iron-600">
+            Exercise {{ previous.number }}
+        </span>
+
+        <span class="mt-1 block text-2xl uppercase text-iron-900">
+            ← {{ previous.name }}
+        </span>
+    </a>
+    {% else %}
+    <div class="hidden md:block"></div>
+    {% endif %}
+
+    {% if next %}
+    <a href="/exercise/{{ next.slug }}/"
+        class="group px-6 py-6 text-left transition hover:bg-khaki-100 md:px-10 md:text-right">
+        <span class="field-label text-muted">
+            Next Exercise
+        </span>
+
+        <span class="mt-2 block text-sm font-bold uppercase tracking-wider text-iron-600">
+            Exercise {{ next.number }}
+        </span>
+
+        <span class="mt-1 block text-2xl uppercase text-iron-900">
+            {{ next.name }} →
+        </span>
+    </a>
+    {% endif %}
+</nav>
+{% endblock %}

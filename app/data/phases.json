@@ -1,0 +1,17 @@
+[
+    {
+        "phase": 1,
+        "title": "Foundations",
+        "description": "Establish movement quality, basic strength, and training consistency before advancing to higher workloads."
+    },
+    {
+        "phase": 2,
+        "title": "Development",
+        "description": "Develop strength-endurance, work capacity, conditioning, movement capability, and tolerance for sustained training."
+    },
+    {
+        "phase": 3,
+        "title": "Operational Readiness",
+        "description": "Develop strength-endurance, work capacity, conditioning, movement capability, and tolerance for sustained training."
+    }
+]

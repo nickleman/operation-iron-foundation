@@ -22,7 +22,7 @@ html {
 
 @import "tailwindcss" source(none);
 
-@source "../templates";
+@source "../../../../app/templates";
 
 @theme {
   /* -----------------------------------------------------------------------

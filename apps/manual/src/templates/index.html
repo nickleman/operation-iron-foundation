@@ -27,21 +27,13 @@
 
 <!-- Mission -->
 <section class="mx-auto max-w-6xl px-6 py-12 md:px-10">
-    <div class="mx-auto max-w-6xl px-6 pb-12 pt-12 md:px-10 md:pt-16">
-        <p class="field-label text-iron-700">
-            Field Manual Reference
-        </p>
+    {{ render_partial('partials/mission-brief.jinja',
+    title="Mission Statement",
+    content="Build strength, endurance, mobility, and discipline through
+    progressive calisthenics—starting at the recruit's current
+    ability and advancing one controlled step at a time.")
+    }}
 
-        <h1 class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl">
-            Mission Statement
-        </h1>
-
-        <p class="mt-6 max-w-3xl text-xl leading-8 text-muted">
-            Build strength, endurance, mobility, and discipline through
-            progressive calisthenics—starting at the recruit's current
-            ability and advancing one controlled step at a time.
-        </p>
-    </div>
 
     <div class="grid gap-6 md:grid-cols-3">
         <article class="border-t-4 border-iron-700 bg-white p-6 shadow-sm">

@@ -1,0 +1,178 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<section class="mx-auto max-w-6xl px-6 pb-10 pt-12 md:px-10 md:pt-16">
+    <p class="field-label text-iron-700">Operation Iron Foundation</p>
+
+    <h1 class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl">
+        Training Program
+    </h1>
+
+    <p class="mt-6 max-w-3xl text-xl leading-8 text-muted">
+        Structured training sessions designed to build strength,
+        movement quality, work capacity, and consistency.
+    </p>
+</section>
+
+<!-- Dashboard -->
+<section class="mx-auto max-w-6xl px-6 pb-10 md:px-10">
+    <div class="overflow-hidden border border-khaki-400 bg-white">
+        <div class="border-b border-iron-700 bg-iron-900 px-5 py-4
+             text-khaki-100 md:px-6">
+            <p class="field-label text-khaki-300">Training Command</p>
+
+            <h2 class="mt-1 text-2xl uppercase">Mission Status</h2>
+        </div>
+
+        <div class="grid divide-y divide-khaki-300 md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div class="p-5 md:p-6">
+                <p class="field-label text-muted">Sessions Completed</p>
+
+                <p id="completed-count" class="mt-2 text-4xl font-black text-iron-900">
+                    —
+                </p>
+
+                <p class="mt-1 text-sm text-muted">
+                    Training sessions completed
+                </p>
+            </div>
+
+            <div class="p-5 md:p-6">
+                <p class="field-label text-muted">Program Progress</p>
+
+                <p id="progress-percent" class="mt-2 text-4xl font-black text-iron-900">
+                    —
+                </p>
+
+                <div class="mt-3 h-2 bg-khaki-200">
+                    <div id="progress-bar" class="h-full bg-iron-700" style="width: 0%">
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 md:p-6">
+                <p class="field-label text-muted">Current Status</p>
+
+                <p id="mission-status" class="mt-2 text-2xl font-black uppercase text-iron-900">
+                    Ready
+                </p>
+
+                <p id="mission-status-detail" class="mt-1 text-sm text-muted">
+                    Begin the first training session.
+                </p>
+
+                <div id="last-mission" class="mt-4 border-t border-khaki-300 pt-3">
+                    <p class="field-label text-muted">Last Mission</p>
+
+                    <p id="last-mission-title" class="mt-1 text-sm font-bold text-iron-900">
+                        None recorded
+                    </p>
+
+                    <p id="last-mission-date" class="mt-1 text-xs text-muted">
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Next Mission -->
+<section id="next-mission-section" class="mx-auto max-w-6xl px-6 pb-10 md:px-10">
+    <div class="border-l-4 border-iron-700 bg-khaki-100 p-5 md:p-6">
+        <p class="field-label text-iron-700">Mission Brief</p>
+
+        <h2 class="mt-1 text-2xl uppercase text-iron-900">
+            Next Mission
+        </h2>
+
+        <p id="next-mission" class="mt-2 text-base leading-7 text-muted">
+            Your first training session is ready.
+        </p>
+
+        <a id="next-mission-link" href="/training/{{phase.weeks[0].workouts[0].slug}}/" class="mt-4 inline-block bg-iron-900 px-5 py-3
+                 text-sm font-bold uppercase tracking-wider
+                 text-white transition hover:bg-iron-700">
+            Begin Training
+        </a>
+    </div>
+</section>
+
+<!-- Training Program -->
+<section class="mx-auto max-w-6xl px-6 pb-16 md:px-10">
+    <div class="mb-5">
+        <p class="field-label text-iron-700">
+            Phase {{phase.phase}}
+        </p>
+
+        <h2 class="mt-1 text-3xl uppercase text-iron-900">
+            {{phase.title}}
+        </h2>
+
+        <p class="mt-2 max-w-2xl text-muted">
+            {{phase.description}}
+        </p>
+    </div>
+
+    <div class="space-y-10">
+        {% for week in phase.weeks %}
+        <section aria-labelledby="phase-{{phase.phase}}-week-{{week.week}}-heading" data-training-week={{week.week}}>
+            <div class="mb-4 flex items-end gap-4">
+                <div class="shrink-0 bg-iron-900 px-3 py-2 text-sm font-black uppercase tracking-wider text-white">
+                    W{{week.week}}
+                </div>
+
+                <div>
+                    <p class="field-label text-iron-700">
+                        Phase {{phase.phase}}
+                    </p>
+
+                    <h3 id="phase-{{phase.phase}}-week-{{week.week}}-heading" class="text-2xl uppercase text-iron-900">
+                        Week {{week.week}}
+                    </h3>
+                </div>
+            </div>
+
+            <div class="grid gap-4">
+                {% for workout in week.workouts %}
+                <a href="/training/{{workout.slug}}" data-workout-slug={{workout.slug}}
+                    class="group border border-khaki-400 bg-white p-6 transition hover:bg-khaki-100">
+                    <div class="flex items-start gap-5">
+                        <div data-workout-badge
+                            class="flex h-fit shrink-0 items-center justify-center bg-iron-900 px-3 py-2 text-sm font-bold text-white">
+                            W{{workout.week}}
+                            <br />D{{workout.day}}
+                        </div>
+
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
+                                <div>
+                                    <p class="field-label text-muted">
+                                        Phase {{workout.phase}}
+                                    </p>
+
+                                    <h4 class="mt-1 text-2xl uppercase text-iron-900">
+                                        {{workout.title}}
+                                    </h4>
+                                </div>
+
+                                <span data-workout-status
+                                    class="shrink-0 border border-khaki-400 px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
+                                    Pending
+                                </span>
+                            </div>
+
+                            <p class="mt-2 text-muted">
+                                {{workout.mission}}
+                            </p>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+
+    </div>
+</section>
+{% endblock %}
