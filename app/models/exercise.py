@@ -17,6 +17,12 @@ class ExerciseIllustration(BaseModel):
     caption: str = Field(
         ..., min_length=1, max_length=200, description="Illustration caption"
     )
+    credit: str | None = Field(
+        None,
+        min_length=1,
+        max_length=200,
+        description="Illustration credit if applicable",
+    )
 
 
 class ExerciseBase(BaseModel):

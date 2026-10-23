@@ -4,10 +4,10 @@
 <!--   ================================================================
        Exercise Title
        ================================================================ -->
-<section class="mx-auto max-w-6xl px-6 pb-12 pt-12 md:px-10 md:pt-16">
+<section class="mx-auto max-w-6xl px-6 pb-10 pt-12 md:px-10 md:pt-16">
     <div class="max-w-4xl">
         <p class="field-label text-iron-700">
-            Exercise {{ exercise.number }}
+            Exercise {{ "%02d" | format(exercise.number) }}
         </p>
 
         <h1 class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl">
@@ -24,15 +24,24 @@
        Illustration
        ================================================================ -->
 
-<!--  { -->
-<!--   exercise.illustration && ( -->
-<!--     <section class="mx-auto max-w-5xl px-6 md:px-10"> -->
-<!--       <ExerciseIllustration -->
-<!--         illustration={exercise.illustration} -->
-<!--       /> -->
-<!--     </section> -->
-<!--   ) -->
-<!-- }  -->
+<section class="mx-auto max-w-5xl px-6 md:px-10">
+    <figure class="exercise-illustration">
+        <div class="overflow-hidden border border-khaki-400 bg-white shadow-sm print:shadow-none">
+            <img src=/static/{{exercise.illustration.src}} alt={{exercise.illustration.alt}} loading="lazy" decoding="async"
+                class="mx-auto block max-h-162.5 w-full object-contain" />
+        </div>
+
+        <figcaption
+            class="mt-3 flex flex-col gap-1 font-ui text-xs leading-5 text-muted sm:flex-row sm:justify-between">
+            <span>{{exercise.illustration.caption}}</span>
+
+            {% if exercise.illustration.credit %}
+            <span class="sm:text-right">
+                {{exercise.illustration.credit}}
+            </span>
+            {% endif %}
+        </figcaption>
+</section>
 
 <!--   ================================================================
        Metadata
