@@ -63,7 +63,7 @@ async def read_root(request: Request):
     """Home page"""
     exercises = await load_exercises()
     return templates.TemplateResponse(
-        "index.html",
+        "index.jinja",
         {
             "request": request,
             "title": "Home",
@@ -79,7 +79,7 @@ async def read_exercise_index(request: Request):
     """Exercise encyclopedia index page"""
     exercises = await load_exercises()
     return templates.TemplateResponse(
-        "exercise/index.html",
+        "exercise/index.jinja",
         {
             "request": request,
             "title": "Exercise Encyclopedia",
@@ -104,7 +104,7 @@ async def read_exercise_detail(request: Request, slug: str):
     if not exercise or index is None:
         # Return 404 if not found
         return templates.TemplateResponse(
-            "404.html",
+            "404.jinja",
             {
                 "request": request,
                 "title": "Page Not Found",
@@ -113,7 +113,7 @@ async def read_exercise_detail(request: Request, slug: str):
         )
 
     return templates.TemplateResponse(
-        "exercise/detail.html",
+        "exercise/detail.jinja",
         {
             "request": request,
             "title": exercise.name,
@@ -130,7 +130,7 @@ async def read_exercise_detail(request: Request, slug: str):
 async def read_training_index(request: Request):
     """Training program index page"""
     return templates.TemplateResponse(
-        "training/index.html",
+        "training/index.jinja",
         {
             "request": request,
             "title": "Training Program",
@@ -163,7 +163,7 @@ async def read_training_progress(request: Request):
     """Training progress page"""
     bests = load_training_bests()
     return templates.TemplateResponse(
-        "training/progress.html",
+        "training/progress.jinja",
         {
             "request": request,
             "title": "Training Progress",
@@ -181,7 +181,7 @@ async def read_training_history(request: Request):
     """Training history page"""
     history = load_training_history()
     return templates.TemplateResponse(
-        "training/history.html",
+        "training/history.jinja",
         {
             "request": request,
             "title": "Training History",
