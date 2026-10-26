@@ -1,0 +1,66 @@
+<section class="border border-khaki-400 bg-white">
+    <div class="border-b border-khaki-400 bg-khaki-100 px-5 py-4 md:px-6">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <h3 class="text-xl uppercase text-iron-900">
+                {{block.name}}
+            </h3>
+
+            {% if block.rounds %}
+            <span class="field-label text-iron-700">
+                {{block.rounds}} ROUNDS
+            </span>
+            {% endif %}
+        </div>
+
+        {%if block.note %}
+        <p class="mt-2 text-sm leading-6 text-muted">{{block.note}}</p>
+        {% endif %}
+    </div>
+    <div class="px-5 md:px-6">
+        {% for prescription in block.exercises %}
+        {% set exercise = exercises[prescription.exercise] %}
+        {% set exercise_name = exercise.name if exercise else prescription.exercise %}
+        {% if prescription.type == "maximum" %}
+        {% set target = prescription.instruction | default("Maximum clean repetitions") %}
+        {% elif prescription.type == "timed" %}
+        {% set target = prescription.instruction | default("Maximum clean hold") %}
+        {% elif prescription.target is defined and prescription.target is not none %}
+        {% set sets = prescription.sets | default(1) %}
+        {% set unit = prescription.unit | default("") %}
+        {% set target = (sets ~ " × " ~ prescription.target ~ " " ~ unit) | trim %}
+        {% else %}
+        {% set target = None %}
+        {% endif %}
+        {% set rest = "Rest " ~ prescription.rest ~ " sec" if prescription.rest else None %}
+        {% set scalable = prescription.basis and
+        prescription.type != "maximum" and
+        prescription.type != "timed" and
+        prescription.target %}
+        {% set target_text = target if scalable %}
+        {% set note = [(None if scalable else target), rest, prescription.note] | select | join(" · ") %}
+        {{ render_partial('partials/workout-checklist.jinja',
+        label=exercise_name,
+        detail=note,
+        target_text = target_text,
+        basis=prescription.basis if scalable,
+        prescription_type=prescription.type,
+        index=index,
+        slug=exercise.slug if exercise,
+        workout_slug=workout.slug
+        )
+        }}
+        {% endfor %}
+    </div>
+
+    {% if block.rest_between_rounds %}
+    <div class="border-t border-khaki-400 bg-khaki-100 px-5 py-3
+                    text-sm md:px-6">
+        <span class="field-label text-muted">
+            Between Rounds
+        </span>
+        <span class="ml-2 font-semibold text-iron-900">
+            {{block.rest_between_rounds}} seconds rest
+        </span>
+    </div>
+    {% endif %}
+</section>

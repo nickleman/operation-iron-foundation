@@ -1,8 +1,13 @@
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel as pydanticBaseModel
+from pydantic import ConfigDict, Field
 
 from app.models.base import PyObjectId
+
+
+class BaseModel(pydanticBaseModel):
+    model_config = ConfigDict(validate_by_name=True, validate_by_alias=True)
 
 
 class DifficultyLevel(StrEnum):

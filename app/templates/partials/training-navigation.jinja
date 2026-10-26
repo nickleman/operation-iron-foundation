@@ -1,0 +1,109 @@
+<nav aria-label="Training session navigation" class="border-y border-khaki-400 bg-white">
+    <div class="border-b border-khaki-300 bg-khaki-100 px-5 py-3 md:px-6">
+        <div class="flex items-center justify-between gap-4">
+            <div>
+                <p class="field-label text-iron-700">Training Sequence</p>
+
+                {% if current_workout %}
+                <div class="mt-2 flex flex-wrap items-center gap-2">
+                    <p class="text-sm font-bold uppercase text-iron-900">
+                        Phase {{current_workout.phase}} · Week
+                        {{current_workout.week}} · Day {{current_workout.day}}
+                    </p>
+
+                    {% set completion_class = "bg-(--iron-olive) text-white" if current_completed else "border
+                    border-(--iron-border) text-(--iron-muted)" %}
+                    <span class="field-label px-1 {{completion_class}}">
+                        {{ "Mission Complete" if current_completed else "In Progress" }}
+                    </span>
+                </div>
+                {% endif %}
+            </div>
+
+            <p class="shrink-0 text-xs font-bold uppercase tracking-wider text-muted">
+                <!-- {position} -->
+            </p>
+        </div>
+    </div>
+
+    <div class="grid md:grid-cols-3">
+        {% if previous_workout %}
+        <a href="/training/{{previous_workout.slug}}" class="group border-b border-khaki-400 p-5
+                 transition hover:bg-khaki-100
+                 md:border-b-0 md:border-r">
+            <p class="field-label text-muted">Previous Mission</p>
+
+            <p class="mt-1 text-lg font-bold uppercase text-iron-900">
+                W{{previous_workout.week}} D{{previous_workout.day}}
+            </p>
+
+            <p class="mt-1 text-sm text-muted transition group-hover:text-iron-900">
+                {{previous_workout.title}}
+            </p>
+        </a>
+        {% elif current_workout.phase > 1 %}
+        <a href="/training/phase/{{current_workout.phase - 1}}/" class="group border-b border-khaki-400 p-5
+                 transition hover:bg-khaki-100
+                 md:border-b-0 md:border-r">
+            <p class="field-label text-muted">Previous Phase</p>
+
+            <p class="mt-1 text-lg font-bold uppercase text-iron-900">
+                GO TO PHASE {{current_workout.phase - 1}}
+            </p>
+
+            <p class="mt-1 text-sm text-muted transition group-hover:text-iron-900">
+                Return to Previous Phase →
+            </p>
+        </a>
+        {% else %}
+        <div class="hidden md:block" aria-hidden="true"> </div>
+        {% endif %}
+
+        <a href="/training/phase/{{current_workout.phase}}" class="p-5 text-center transition hover:bg-khaki-100">
+            <p class="field-label text-iron-700">Training Program</p>
+
+            <p class="mt-1 text-lg font-bold uppercase text-iron-900">
+                All Phase {{current_workout.phase}} Missions
+            </p>
+
+            <p class="mt-1 text-sm text-muted">Review all training missions</p>
+        </a>
+
+        {% if next_workout %}
+        <a href="/training/{{next_workout.slug}}/" class="group border-t border-khaki-400 p-5
+                 text-right transition hover:bg-khaki-100
+                 md:border-l md:border-t-0">
+            <p class="field-label text-iron-700">Next Mission</p>
+
+            <p class="mt-1 text-lg font-bold uppercase text-iron-900">
+                W{{next_workout.week}} D{{next_workout.day}}
+            </p>
+
+            <p class="mt-1 text-sm text-muted transition group-hover:text-iron-900">
+                {{next_workout.title}}
+            </p>
+
+            <p class="mt-3 text-xs font-bold uppercase tracking-wider text-iron-700">
+                {{"Proceed to Next Mission →" if current_completed else "Continue This Mission →" }}
+            </p>
+        </a>
+        {% else %}
+        <a href="/training/phase/{{current_workout.phase + 1}}/" class="group border-t border-khaki-400 p-5
+                 text-right transition hover:bg-khaki-100
+                 md:border-l md:border-t-0">
+            <p class="field-label text-iron-700">Next Phase</p>
+
+            <p class="mt-1 text-lg font-bold uppercase text-iron-900">
+                START PHASE {{current_workout.phase + 1}}
+            </p>
+
+            <p class="mt-1 text-sm text-muted transition group-hover:text-iron-900">
+            </p>
+
+            <p class="mt-3 text-xs font-bold uppercase tracking-wider text-iron-700">
+                {{"Proceed to Next Phase →" if current_completed else "Continue This Mission →" }}
+            </p>
+        </a>
+        {% endif %}
+    </div>
+</nav>

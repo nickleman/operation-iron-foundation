@@ -1,0 +1,16 @@
+<div class="border border-khaki-400 bg-white px-5 md:px-6">
+    {% for item in items %}
+    {% set duration = (item.duration ~ " " ~ (item.unit | default("seconds"))) if item.duration is defined and
+    item.duration is not none else None %}
+    {% set reps = (item.reps ~ " reps") if item.reps is defined and item.reps is not none else None %}
+
+    {% set detail = [duration, reps, item.note] | select | join(" · ") %}
+    {{ render_partial('partials/workout-checklist.jinja',
+    duration=duration,
+    reps=reps,
+    detail=detail,
+    label=item.name,
+    )
+    }}
+    {% endfor %}
+</div>

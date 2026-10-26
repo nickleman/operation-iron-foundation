@@ -1,0 +1,214 @@
+{% extends "layouts/base.jinja" %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl px-6 md:px-10">
+    <header class="border-b-2 border-iron-900">
+        <div class="flex flex-col gap-6 py-8 md:flex-row md:items-end md:justify-between">
+            <div>
+                <p class="field-label text-iron-700">
+                    Phase {{workout.phase}} / Week {{workout.week}} / Day {{workout.day}}
+                </p>
+
+                <h1 class="mt-2 text-5xl uppercase leading-none text-iron-900 md:text-7xl">
+                    {{workout.title}}
+                </h1>
+
+                <p class="mt-4 max-w-3xl text-lg leading-7 text-muted">
+                    {{workout.mission}}
+                </p>
+            </div>
+
+            <div class="shrink-0 border border-iron-900 bg-iron-900 px-6 py-5 text-white">
+                <p class="field-label text-khaki-200">
+                    Primary Session
+                </p>
+
+                <p class="mt-1 text-3xl font-bold">
+                    {{workout.duration}}
+                    <span class="text-lg">MIN</span>
+                </p>
+            </div>
+        </div>
+    </header>
+</div>
+<div class="mx-auto max-w-6xl space-y-10 px-6 py-8 md:space-y-12 md:px-10 md:py-12">
+    <div class="border-y border-khaki-400 bg-khaki-100 px-5 py-3 md:px-6 md:py-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <p class="field-label text-iron-700">Mission Brief</p>
+
+                <p class="mt-1 text-sm font-bold uppercase text-iron-900">
+                    Week {{workout.week}} · Day {{workout.day}}
+                </p>
+            </div>
+
+            <p class="text-xs font-bold uppercase tracking-wider text-muted">
+                Phase {{workout.phase}}
+            </p>
+        </div>
+    </div>
+
+    <nav aria-label="Workout sections" class="flex flex-wrap gap-2 border-b border-khaki-300 pb-4">
+        <a href="#warm-up" class="border border-khaki-400 bg-white px-3 py-1.5
+           text-xs font-bold uppercase tracking-wider
+           text-muted transition hover:bg-khaki-100
+           hover:text-iron-900">
+            Warm-Up
+        </a>
+
+        {% if workout.type == "assessment" %}
+        <a href="#assessment-record"
+            class="border border-khaki-400 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-muted transition hover:bg-khaki-100 hover:text-iron-900">
+            Assessment Record
+        </a>
+        {% endif %}
+
+        <a href="#main-training" class="border border-khaki-400 bg-white px-3 py-1.5
+           text-xs font-bold uppercase tracking-wider
+           text-muted transition hover:bg-khaki-100
+           hover:text-iron-900">
+            Main Training
+        </a>
+
+        <a href="#recovery" class="border border-khaki-400 bg-white px-3 py-1.5
+           text-xs font-bold uppercase tracking-wider
+           text-muted transition hover:bg-khaki-100
+           hover:text-iron-900">
+            Recovery
+        </a>
+    </nav>
+
+    <!-- Warm-up -->
+    <section id="warm-up">
+        {{ render_partial('partials/workout-section.jinja',
+        number="01",
+        title="Warm-Up",
+        subtitle="Prepare the body for the primary training mission."
+        )
+        }}
+        {{ render_partial('partials/workout-warmup.jinja',
+        items=workout.warmup,
+        )
+        }}
+    </section>
+
+    <!-- Main Training -->
+    <section id="main-training">
+        {{ render_partial('partials/workout-section.jinja',
+        number="02",
+        title="Main Training",
+        subtitle="Complete each block with controlled, technically sound repetitions.",
+        )
+        }}
+
+        <div class="space-y-6">
+            {% for block in workout.blocks %}
+            <!-- <WorkoutBlock block={block} workoutSlug={workout.slug} /> -->
+            {{ render_partial('partials/workout-block.jinja',
+            workout=workout,
+            block=block,
+            exercises=exercises,
+            index=loop.index,
+            )
+            }}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Assessment -->
+    {% if workout.type == "assessment" and assessment %}
+    <section id="assessment-record">
+        <!-- <AssessmentRecord assessment={assessment} /> -->
+    </section>
+    )
+    {% endif %}
+
+    <!-- Recovery -->
+    <section id="recovery">
+        {{ render_partial('partials/workout-section.jinja',
+        number="03",
+        title="Recovery",
+        subtitle="Bring the body down gradualy and finish the session deliberately.",
+        )
+        }}
+
+        {{ render_partial(
+        'partials/workout-recovery.jinja',
+        items=workout.recovery
+        )
+        }}
+    </section>
+
+    <!-- Supplemental -->
+    {% if workout.supplemental %}
+    <section>
+        {{ render_partial('partials/workout-section.jinja',
+        number="04",
+        title="Optional Supplemental Training",
+        subtitle="Use only when recovery and schedule allow.",
+        )
+        }}
+
+
+        {{ render_partial(
+        'partials/supplemental-session.jinja',
+        session=workout.supplemental,
+        exercises=exercises,
+        )
+        }}
+    </section>
+    {% endif %}
+    <section>
+        <aside class="border-l-4 border-iron-900 bg-khaki-100 p-5 md:p-6">
+            <p class="field-label text-iron-700">
+                Coach's Tips
+            </p>
+
+            <ul class="mt-3 space-y-3">
+                {% for tip in workout.coaching_tips %}
+                <li class="flex gap-3 text-sm leading-6 text-iron-800">
+                    <span class="font-bold text-iron-900">›</span>
+                    <span>{{tip}}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </section>
+
+    <!-- Completion -->
+    <section id="mission-complete" class="pt-2">
+        <div class="mb-5 border-l-4 border-iron-700 pl-4">
+            <p class="field-label text-iron-700">After Action</p>
+
+            <h2 class="mt-1 text-2xl uppercase text-iron-900">
+                Mission Completion
+            </h2>
+
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                Record your results and close out the training session.
+            </p>
+        </div>
+
+        <MissionComplete workoutSlug={workout.slug} />
+    </section>
+
+    <div class="flex justify-end border-t border-khaki-300 pt-4">
+        <a href="#top" class="text-xs font-bold uppercase tracking-wider text-muted
+           transition hover:text-iron-900">
+            ↑ Return to Mission Brief
+        </a>
+    </div>
+
+    <!-- Training Navigation -->
+    <section class="pt-2">
+        {{ render_partial(
+        'partials/training-navigation.jinja',
+        current_completed=False,
+        previous_workout=previous,
+        current_workout=workout,
+        next_workout=next,
+        )
+        }}
+    </section>
+</div>
+{% endblock %}

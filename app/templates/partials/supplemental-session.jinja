@@ -1,0 +1,48 @@
+<section class="border-2 border-dashed border-iron-700 bg-khaki-100 p-5 md:p-6">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+        <div>
+            <p class="field-label text-iron-700">
+                Optional Supplemental Session
+            </p>
+
+            <h3 class="mt-1 text-2xl uppercase text-iron-900">
+                {{session.name}}
+            </h3>
+
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
+                {{session.description}}
+            </p>
+        </div>
+
+        <div class="shrink-0 text-right">
+            <p class="text-2xl font-bold text-iron-900">
+                {{session.duration}}
+            </p>
+
+            <p class="field-label text-muted">
+                MINUTES
+            </p>
+        </div>
+    </div>
+
+    <div class="mt-5 border-t border-khaki-400">
+        {% for prescription in session.exercises %}
+        <!--     const exercise = getExercise(prescription.exercise); -->
+        {% set exercise = exercises.get(prescription.exercise, None) %}
+        <!--     const name = -->
+        <!--       exercise?.name ?? prescription.exercise; -->
+        {% set name = exercise.name if exercise else prescription.exercise %}
+        {% set detail_parts = [
+        prescription.sets ~ " × " ~ prescription.target ~ " " ~ prescription.unit if prescription.sets and
+        prescription.target and prescription.unit else None,
+        prescription.rest ~ " sec" if prescription.rest else None,
+        prescription.note if prescription.note else None
+        ] %}
+        {% set detail = detail_parts | select | join(" · ") %}
+        {{ render_partial('partials/workout-checklist.jinja',
+        label=name,
+        detail=detail
+        ) }}
+        {% endfor %}
+    </div>
+</section>

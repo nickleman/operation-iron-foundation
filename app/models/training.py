@@ -1,8 +1,13 @@
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel as pydanticBaseModel
+from pydantic import ConfigDict, Field
 
 from app.models.base import PyObjectId
+
+
+class BaseModel(pydanticBaseModel):
+    model_config = ConfigDict(validate_by_name=True, validate_by_alias=True)
 
 
 class TrainingDayType(StrEnum):
@@ -73,7 +78,7 @@ class PrescriptionBasis(BaseModel):
 
 class ExercisePrescription(BaseModel):
     exercise: str = Field(
-        ..., min_length=1, max_length=100, description="Exercise name"
+        ..., min_length=1, max_length=100, description="Exercise slug"
     )
 
     type: PrescriptionType = Field(..., description="Type of exercise prescription")

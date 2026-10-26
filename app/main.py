@@ -1,6 +1,7 @@
 """
 FastAPI application for Operation Iron Foundation using Jinja2 templates
 """
+
 from contextlib import asynccontextmanager
 
 import jinja_partials
@@ -140,12 +141,61 @@ async def read_training_index(request: Request):
     )
 
 
+@app.get("/training/{slug}/", response_class=HTMLResponse)
+async def read_training_detail(request: Request, slug: str):
+    """Individual training detail page"""
+    db = get_database()
+    workout, exercises = await training_services.get_workout_by_slug_with_exercises(
+        db, slug
+    )
+    prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
+        db, workout
+    )
+
+    if not workout:
+        # Return 404 if not found
+        return templates.TemplateResponse(
+            "404.jinja",
+            {
+                "request": request,
+                "title": "Page Not Found",
+                "description": "The page you're looking for doesn't exist.",
+            },
+        )
+
+    return templates.TemplateResponse(
+        "training/detail.jinja",
+        {
+            "request": request,
+            "title": workout.title,
+            "description": workout.mission,
+            "section": f"Phase {workout.phase} Training",
+            "number": f"W{workout.week}D{workout.day}",
+            "workout": workout,
+            "exercises": exercises,
+            "previous": prev_workout,
+            "next": next_workout,
+        },
+    )
+
+
 @app.get("/training/phase/{phase_number}", response_class=HTMLResponse)
 async def read_training_phase(request: Request, phase_number: int):
     """Training program phase page"""
     db = get_database()
     phase = await training_services.get_phase_with_workouts(db, phase_number)
-    print(phase)
+
+    if not phase:
+        # Return 404 if not found
+        return templates.TemplateResponse(
+            "404.jinja",
+            {
+                "request": request,
+                "title": "Page Not Found",
+                "description": "The page you're looking for doesn't exist.",
+            },
+        )
+
     return templates.TemplateResponse(
         "training/phase.jinja",
         {

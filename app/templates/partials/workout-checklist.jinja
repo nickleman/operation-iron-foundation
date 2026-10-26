@@ -1,0 +1,56 @@
+<label class="workout-checklist flex cursor-pointer items-start gap-4 border-b border-khaki-300
+    py-4">
+    <input type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-iron-900" data-checklist-item
+        data-workout-slug="{{ workoutSlug }}" data-exercise-slug="{{ slug }}" data-index="{{ index }}" />
+
+    {% if index %}
+    <span class="mt-0.5 w-6 shrink-0 text-right text-xs font-bold text-muted">
+        {{ "%02d" | format(index | int) }}
+    </span>
+    {% endif %}
+
+    <span class="min-w-0">
+        {% if slug %}
+        <a href="/exercise/{{slug}}/"
+            class="group inline-flex items-center gap-2 font-semibold text-iron-900 transition hover:text-iron-700">
+            {{label}}
+            <span aria-hidden="true"
+                class="text-xs font-bold text-iron-700 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100">
+                ↗
+            </span>
+        </a>
+        {% else %}
+        <span class="block font-semibold text-iron-900">{{label}}</span>
+        {% endif %}
+
+        {% if typeLabel or detail or targetText %}
+        <div class="mt-1 text-sm text-(--iron-muted)">
+            {% if typeLabel %}
+            {% set badge_class = "" %}
+            {% if prescriptionType == "maximum" %}
+            {% set badge_class = "bg-(--iron-olive) text-white" %}
+            {% elif prescriptionType == "timed" %}
+            {% set badge_class = "bg-(--iron-border) text-(--iron-ink)" %}
+            {% elif prescriptionType == "optional" %}
+            {% set badge_class = "border border-(--iron-border) text-(--iron-muted)" %}
+            {% endif %}
+
+            <span
+                class="mr-2 inline-flex items-center rounded px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] align-middle {{ badge_class }}">
+                {{ typeLabel }}
+            </span>
+            {% endif %}
+            {% if targetText %}
+            <span data-prescription-target {% if basis %}data-basis="{{ basis | tojson }}" {% endif %}
+                data-authored="{{ targetText }}">
+                {{ targetText }}
+            </span>
+            <span class="text-xs italic opacity-0" data-prescription-note></span>
+            {% if detail %}<span> · </span>{% endif %}
+            {% endif %}
+
+            {{ detail }}
+        </div>
+        {% endif %}
+    </span>
+</label>
