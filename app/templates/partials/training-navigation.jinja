@@ -28,9 +28,8 @@
 
     <div class="grid md:grid-cols-3">
         {% if previous_workout %}
-        <a href="/training/{{previous_workout.slug}}" class="group border-b border-khaki-400 p-5
-                 transition hover:bg-khaki-100
-                 md:border-b-0 md:border-r">
+        <a href="/training/{{previous_workout.slug}}" class="group p-5
+                 transition hover:bg-khaki-100">
             <p class="field-label text-muted">Previous Mission</p>
 
             <p class="mt-1 text-lg font-bold uppercase text-iron-900">
@@ -42,9 +41,8 @@
             </p>
         </a>
         {% elif current_workout.phase > 1 %}
-        <a href="/training/phase/{{current_workout.phase - 1}}/" class="group border-b border-khaki-400 p-5
-                 transition hover:bg-khaki-100
-                 md:border-b-0 md:border-r">
+        <a href="/training/phase/{{current_workout.phase - 1}}/" class="group p-5
+                 transition hover:bg-khaki-100">
             <p class="field-label text-muted">Previous Phase</p>
 
             <p class="mt-1 text-lg font-bold uppercase text-iron-900">
@@ -59,7 +57,9 @@
         <div class="hidden md:block" aria-hidden="true"> </div>
         {% endif %}
 
-        <a href="/training/phase/{{current_workout.phase}}" class="p-5 text-center transition hover:bg-khaki-100">
+        <a href="/training/phase/{{current_workout.phase}}" class="border-t
+            border-b border-khaki-400 p-5 text-center transition hover:bg-khaki-100 md:border-l
+            md:border-r md:border-t-0 md:border-b-0">
             <p class="field-label text-iron-700">Training Program</p>
 
             <p class="mt-1 text-lg font-bold uppercase text-iron-900">
@@ -70,9 +70,8 @@
         </a>
 
         {% if next_workout %}
-        <a href="/training/{{next_workout.slug}}/" class="group border-t border-khaki-400 p-5
-                 text-right transition hover:bg-khaki-100
-                 md:border-l md:border-t-0">
+        <a href="/training/{{next_workout.slug}}/" class="group p-5
+                 text-right transition hover:bg-khaki-100">
             <p class="field-label text-iron-700">Next Mission</p>
 
             <p class="mt-1 text-lg font-bold uppercase text-iron-900">
@@ -88,9 +87,8 @@
             </p>
         </a>
         {% else %}
-        <a href="/training/phase/{{current_workout.phase + 1}}/" class="group border-t border-khaki-400 p-5
-                 text-right transition hover:bg-khaki-100
-                 md:border-l md:border-t-0">
+        <a href="/training/phase/{{current_workout.phase + 1}}/" class="group p-5
+                 text-right transition hover:bg-khaki-100">
             <p class="field-label text-iron-700">Next Phase</p>
 
             <p class="mt-1 text-lg font-bold uppercase text-iron-900">

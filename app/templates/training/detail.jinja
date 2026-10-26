@@ -189,6 +189,11 @@
             </p>
         </div>
 
+        {{ render_partial(
+        'partials/mission-complete.jinja',
+        workout=workout,
+        )
+        }}
         <MissionComplete workoutSlug={workout.slug} />
     </section>
 
