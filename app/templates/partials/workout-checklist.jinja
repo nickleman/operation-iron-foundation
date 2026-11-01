@@ -1,7 +1,8 @@
 <label class="workout-checklist flex cursor-pointer items-start gap-4 border-b border-khaki-300
     py-4">
-    <input type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-iron-900" data-checklist-item
-        data-workout-slug="{{ workoutSlug }}" data-exercise-slug="{{ slug }}" data-index="{{ index }}" />
+    {% set tag = [slug, block_index, index] | select | join("_") %}
+    <input type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-iron-900"
+        data-bind="workoutData.checkBoxes.{{tag}}" />
 
     {% if index %}
     <span class="mt-0.5 w-6 shrink-0 text-right text-xs font-bold text-muted">

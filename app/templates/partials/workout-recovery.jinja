@@ -10,6 +10,8 @@
     'partials/workout-checklist.jinja',
     label=item.name,
     detail=detail,
+    block_index="Recovery",
+    index=loop.index,
     )
     }}
     {% endfor %}

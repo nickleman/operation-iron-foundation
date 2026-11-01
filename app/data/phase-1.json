@@ -1669,6 +1669,7 @@
         "title": "Assessment",
         "mission": "Measure progress against the Phase 1 starting baseline without turning the assessment into a competition.",
         "type": "assessment",
+        "assessmentId": "phase-1-assessment",
         "duration": 30,
         "warmup": [
             {

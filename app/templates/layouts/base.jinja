@@ -1,33 +1,24 @@
 <!doctype html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
 
-    <meta
-      name="viewport"
-      content="width=device-width"
-    />
+    <meta name="viewport" content="width=device-width" />
 
-    <meta
-      name="description"
-      content="{{ description or 'Military bodyweight training manual.' }}"
-    />
+    <meta name="description" content="{{ description or 'Military bodyweight training manual.' }}" />
 
     <title>{{ title }} | Operation Iron Foundation</title>
 
     <link rel="stylesheet" href="/static/css/main.css" />
-  </head>
+</head>
 
-  <body>
+<body>
     <header class="border-b-4 border-iron-700 bg-iron-900 text-khaki-100">
-        <div
-            class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 md:px-10"
-        >
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-4 md:px-10">
             <div class="flex items-center gap-4">
-                <div
-                    class="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-khaki-300 text-sm font-black"
-                    aria-hidden="true"
-                >
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-khaki-300 text-sm font-black"
+                    aria-hidden="true">
                     OIF
                 </div>
 
@@ -36,9 +27,7 @@
                         Operation Iron Foundation
                     </p>
 
-                    <p
-                        class="mt-1 font-ui text-xs font-bold uppercase tracking-wider"
-                    >
+                    <p class="mt-1 font-ui text-xs font-bold uppercase tracking-wider">
                         {{ section or "FIELD MANUAL" }}
                     </p>
                 </div>
@@ -53,42 +42,28 @@
 
         <!-- Navigation -->
         <nav class="border-t border-iron-700/70" aria-label="Navigation">
-            <div
-                class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-6 md:px-10"
-            >
-                <a
-                    href="/exercise/"
-                    class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+            <div class="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-6 md:px-10">
+                <a href="/exercise/" class="shrink-0 px-3 py-2 text-xs font-bold uppercase
                    tracking-wider text-khaki-300 transition
-                   hover:bg-iron-800 hover:text-khaki-100"
-                >
+                   hover:bg-iron-800 hover:text-khaki-100">
                     Exercise Encyclopedia
                 </a>
 
-                <a
-                    href="/training/"
-                    class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+                <a href="/training/" class="shrink-0 px-3 py-2 text-xs font-bold uppercase
                    tracking-wider text-khaki-300 transition
-                   hover:bg-iron-800 hover:text-khaki-100"
-                >
+                   hover:bg-iron-800 hover:text-khaki-100">
                     Training Program
                 </a>
 
-                <a
-                    href="/training/history/"
-                    class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+                <a href="/training/history/" class="shrink-0 px-3 py-2 text-xs font-bold uppercase
                    tracking-wider text-khaki-300 transition
-                   hover:bg-iron-800 hover:text-khaki-100"
-                >
+                   hover:bg-iron-800 hover:text-khaki-100">
                     Training History
                 </a>
 
-                <a
-                    href="/training/progress/"
-                    class="shrink-0 px-3 py-2 text-xs font-bold uppercase
+                <a href="/training/progress/" class="shrink-0 px-3 py-2 text-xs font-bold uppercase
                    tracking-wider text-khaki-300 transition
-                   hover:bg-iron-800 hover:text-khaki-100"
-                >
+                   hover:bg-iron-800 hover:text-khaki-100">
                     Progress
                 </a>
             </div>
@@ -97,17 +72,18 @@
 
     <main>
         {% block content %}
-      {# {{ content|safe }} #}
+        {# {{ content|safe }} #}
         {% endblock %}
     </main>
 
     <footer class="border-t-4 border-iron-700 bg-iron-900 text-khaki-300">
-      <div
-        class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 font-ui text-xs font-bold uppercase tracking-wider md:px-10"
-      >
-        <span>Operation Iron Foundation</span>
-        <span>Field Manual</span>
-      </div>
+        <div
+            class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 font-ui text-xs font-bold uppercase tracking-wider md:px-10">
+            <span>Operation Iron Foundation</span>
+            <span>Field Manual</span>
+        </div>
     </footer>
-  </body>
+    {% block scripts %}{% endblock %}
+</body>
+
 </html>

@@ -178,6 +178,13 @@ class WorkoutBase(BaseModel):
     )
 
     type: TrainingDayType = Field(..., description="Workout type")
+    assessment_id: str | None = Field(
+        None,
+        min_length=1,
+        max_length=100,
+        alias="assessmentId",
+        description="Assessment name for assessment type workouts.",
+    )
 
     duration: int = Field(..., gt=0, description="Primary session duration in minutes")
 

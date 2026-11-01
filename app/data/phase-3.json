@@ -1710,6 +1710,7 @@
         "title": "Phase 3 Checkpoint",
         "mission": "Measure the capabilities developed so far in Phase 3 and establish fresh performance information to rebase the second half of the phase.",
         "type": "assessment",
+        "assessmentId": "phase-3-checkpoint",
         "duration": 30,
         "warmup": [
             {
@@ -3400,6 +3401,7 @@
         "title": "Phase 3 Assessment — Strength",
         "mission": "Measure the strength capabilities developed across Phase 3 — upper-body pushing, upper-body pulling, lower-body endurance, and trunk endurance.",
         "type": "assessment",
+        "assessmentId":"phase-3-assessment-strength",
         "duration": 30,
         "warmup": [
             {
@@ -3509,6 +3511,7 @@
         "title": "Phase 3 Assessment — Capacity",
         "mission": "Measure the work capacity and lower-body isometric endurance developed across Phase 3, completing this week's two measurement sessions.",
         "type": "assessment",
+        "assessmentId": "phase-3-assessment-capacity",
         "duration": 30,
         "warmup": [
             {

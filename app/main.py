@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from app.config import settings
 from app.database import close_db, connect_db, get_database
 from app.models.exercise import ExerciseBase
+from app.routes import results_routes  # , exercise_routes, training_routes
 from app.services import exercise_services, training_services
 
 
@@ -35,6 +36,11 @@ jinja_partials.register_fastapi_extensions(app, templates)
 # Mount static files
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
+# Add routes
+app.include_router(results_routes.results_router)
+
+for route in app.routes:
+    print(f"Path: {route.path}")
 
 # Load exercise data
 async def load_exercises() -> list[ExerciseBase]:
@@ -144,10 +150,37 @@ async def read_training_index(request: Request):
 @app.get("/training/{slug}/", response_class=HTMLResponse)
 async def read_training_detail(request: Request, slug: str):
     """Individual training detail page"""
+    results_data = {
+        "mission.completed": False,
+        "mission.effort": "",
+        "mission.pushUps": "",
+        "mission.plank": "",
+        "mission.airSquats": "",
+        "mission.notes": "",
+        "checkBoxes": {},
+        "missionCompletionText": "Incomplete",
+        "recordSavedText": "No record saved",
+        "dataSaved": False,
+    }
     db = get_database()
     workout, exercises = await training_services.get_workout_by_slug_with_exercises(
         db, slug
     )
+    assessment = await training_services.get_assessment_by_workout(db, workout)
+    assessment_data = {
+        "assessmentId": assessment.slug if assessment else None,
+        "pushUps": "",
+        "invertedRows": "",
+        "rowModification": "Standard",
+        "airSquats": "",
+        "plank": "",
+        "wallSit": "",
+        "capacityRounds": "",
+        "capacityReps": "",
+        "notes": "",
+        "recordStatus":  "No assessment record saved",
+        "dataSaved": False,
+    }
     prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
         db, workout
     )
@@ -171,7 +204,10 @@ async def read_training_detail(request: Request, slug: str):
             "description": workout.mission,
             "section": f"Phase {workout.phase} Training",
             "number": f"W{workout.week}D{workout.day}",
+            "results_data": results_data,
             "workout": workout,
+            "assessment": assessment,
+            "assessment_data": assessment_data,
             "exercises": exercises,
             "previous": prev_workout,
             "next": next_workout,

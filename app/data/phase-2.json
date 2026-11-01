@@ -1888,6 +1888,7 @@
         "title": "Phase 2 Assessment",
         "mission": "Measure the capabilities developed during Phase 2 and establish performance information for the transition into the next training phase.",
         "type": "assessment",
+        "assessmentId": "phase-2-assessment",
         "duration": 30,
         "warmup": [
             {

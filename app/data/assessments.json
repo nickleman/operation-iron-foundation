@@ -1,0 +1,107 @@
+[
+    {
+        "id": "phase-1-assessment",
+        "name": "Phase 1 Assessment",
+        "exercises": [
+            {
+                "exercise": "push-up",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "air-squat",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "plank",
+                "resultType": "timed"
+            }
+        ]
+    },
+    {
+        "id": "phase-2-assessment",
+        "name": "Phase 2 Assessment",
+        "exercises": [
+            {
+                "exercise": "push-up",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "inverted-row",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "air-squat",
+                "resultType": "repetitions",
+                "durationSeconds": 120
+            },
+            {
+                "exercise": "plank",
+                "resultType": "timed"
+            },
+            {
+                "exercise": "phase-2-work-capacity",
+                "resultType": "work-capacity",
+                "durationSeconds": 360,
+                "description": "Repeat the prescribed circuit for six minutes. Record completed rounds and any additional repetitions completed after the last full round."
+            }
+        ]
+    },
+    {
+        "id": "phase-3-checkpoint",
+        "name": "Phase 3 Checkpoint",
+        "exercises": [
+            {
+                "exercise": "push-up",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "air-squat",
+                "resultType": "repetitions",
+                "durationSeconds": 120
+            },
+            {
+                "exercise": "plank",
+                "resultType": "timed"
+            }
+        ]
+    },
+    {
+        "id": "phase-3-assessment-strength",
+        "name": "Phase 3 Assessment — Strength",
+        "exercises": [
+            {
+                "exercise": "push-up",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "inverted-row",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "air-squat",
+                "resultType": "repetitions",
+                "durationSeconds": 120
+            },
+            {
+                "exercise": "plank",
+                "resultType": "timed"
+            }
+        ]
+    },
+    {
+        "id": "phase-3-assessment-capacity",
+        "name": "Phase 3 Assessment — Capacity",
+        "exercises": [
+            {
+                "exercise": "phase-3-work-capacity",
+                "resultType": "work-capacity",
+                "durationSeconds": 720,
+                "description": "Repeat the prescribed circuit for twelve minutes. Record completed rounds and any additional repetitions completed after the last full round."
+            },
+            {
+                "exercise": "wall-sit",
+                "resultType": "timed"
+            }
+        ]
+    }
+]

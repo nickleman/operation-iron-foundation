@@ -1,6 +1,7 @@
-import app.services.exercise_services as exercise_services
+from app.models.assessment import Assessment
 from app.models.exercise import Exercise
 from app.models.training import Phase, PhaseWithWorkouts, Workout
+from app.services import assessment_services, exercise_services
 
 
 async def get_all_workouts(db):
@@ -47,7 +48,10 @@ async def get_workout_by_slug_with_exercises(
         db: The database session.
         slug: The slug of the workout to retrieve
     """
-    workout = Workout(**(await db["workouts"].find_one({"slug": slug})))
+    response = await db["workouts"].find_one({"slug": slug})
+    if not response:
+        return None, {}
+    workout = Workout(**response)
     slugs = [
         exercise.exercise for block in workout.blocks for exercise in block.exercises
     ]
@@ -61,7 +65,9 @@ async def get_workout_by_slug_with_exercises(
     return workout, exercises
 
 
-async def get_prev_and_next_workouts(db, current_workout: Workout) -> tuple[Workout | None, Workout | None]:
+async def get_prev_and_next_workouts(
+    db, current_workout: Workout
+) -> tuple[Workout | None, Workout | None]:
     """
     Get the previous and next workouts in the same phase as the current workout.
     Args:
@@ -129,7 +135,7 @@ async def get_phase_with_workouts(db, phase_number: int) -> Phase | None:
         # 2. Look up and aggregate matching documents from the trainings collection
         {
             "$lookup": {
-                "from": "trainings",
+                "from": "workouts",
                 "let": {"phaseId": "$phase"},
                 "pipeline": [
                     # Match trainings matching the phase ID
@@ -152,3 +158,15 @@ async def get_phase_with_workouts(db, phase_number: int) -> Phase | None:
     cursor = await db.phases.aggregate(pipeline)
     results = await cursor.to_list(length=1)  # Get the first result
     return PhaseWithWorkouts(**results[0]) if results else None
+
+
+async def get_assessment_by_workout(db, workout: Workout) -> Assessment | None:
+    """
+    Get the assessment associated with a specific workout.
+    Args:
+        db: The database session.
+        workout: The workout to find the associated assessment for.
+    """
+    if workout.type != "assessment" or workout.assessment_id is None:
+        return None
+    return await assessment_services.get_assessment_by_slug(db, workout.assessment_id)

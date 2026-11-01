@@ -103,7 +103,6 @@
 
         <div class="space-y-6">
             {% for block in workout.blocks %}
-            <!-- <WorkoutBlock block={block} workoutSlug={workout.slug} /> -->
             {{ render_partial('partials/workout-block.jinja',
             workout=workout,
             block=block,
@@ -118,9 +117,14 @@
     <!-- Assessment -->
     {% if workout.type == "assessment" and assessment %}
     <section id="assessment-record">
+        {{ render_partial(
+        'partials/assessment-records.jinja',
+        assessment=assessment,
+        assessment_data=assessment_data,
+        )
+        }}
         <!-- <AssessmentRecord assessment={assessment} /> -->
     </section>
-    )
     {% endif %}
 
     <!-- Recovery -->
@@ -192,6 +196,7 @@
         {{ render_partial(
         'partials/mission-complete.jinja',
         workout=workout,
+        results_data=results_data,
         )
         }}
         <MissionComplete workoutSlug={workout.slug} />
@@ -216,4 +221,9 @@
         }}
     </section>
 </div>
+
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/static/js/datastar.js"></script>
 {% endblock %}

@@ -1,0 +1,151 @@
+<section class="overflow-hidden rounded-xl border border-(--iron-border) bg-(--iron-paper) shadow-sm"
+    aria-labelledby="assessment-record-title" data-assessment-record
+    data-signals='{"assessmentData": {{assessment_data | tojson }} }'>
+    <div class="border-b border-(--iron-border) bg-(--iron-olive) px-5 py-5 md:px-6">
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <div class="text-xs font-bold uppercase tracking-[0.16em] text-white/70">
+                    Assessment Record
+                </div>
+                <h2 id="assessment-record-title" class="mt-1 text-xl font-bold uppercase tracking-wide text-white">
+                    Record Results
+                </h2>
+            </div>
+            <div id="assessment-record-indicator" data-show="$assessmentData.dataSaved"
+                class="shrink-0 border border-white/40 px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white">
+                ✓ Recorded
+            </div>
+        </div>
+    </div>
+
+    <div class="px-5 py-5 md:px-6">
+        <p class="text-sm leading-6 text-(--iron-muted)">
+            Record clean performance only. Use the same movement standards
+            practiced throughout the current training phase.
+        </p>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            {% if assessment.has_exercise("push-up") %}
+            <label class="block">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                    Push-Ups
+                </span>
+                <input id="assessment-push-ups" data-bind__number="assessmentData.pushUps" type="number" min="0" step="1"
+                    inputmode="numeric" required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="Clean repetitions" />
+            </label>
+            {% endif %}
+
+            {% if assessment.has_exercise("inverted-row") %}
+            <label class="block">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                    Inverted Rows
+                </span>
+                <input id="assessment-inverted-rows" data-bind="assessmentData.invertedRows" type="number" min="0"
+                    step="1" inputmode="numeric" required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="Clean repetitions" />
+                <select id="assessment-row-modification" data-bind="assessmentData.rowModification"
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)">
+                    <option value="Standard">
+                        Standard body position
+                    </option>
+                    <option value="More Upright Regression">
+                        More upright regression
+                    </option>
+                </select>
+            </label>
+            {% endif %}
+
+            {% if assessment.has_exercise("air-squat") %}
+            <label class="block">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                    {{assessment.get_exercise("air-squat").label()}}
+                </span>
+                <input id="assessment-air-squats" data-bind="assessmentData.airSquats" type="number" min="0"
+                    step="1" inputmode="numeric" required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="Clean repetitions" />
+            </label>
+            {% endif %}
+
+            {% if assessment.has_exercise("plank") %}
+            <label class="block">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                    Plank
+                </span>
+                <input id="assessment-plank" data-bind="assessmentData.plank" type="text" required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="mm:ss" />
+            </label>
+            {% endif %}
+
+            {% if assessment.has_exercise("wall-sit") %}
+            <label class="block">
+                <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                    Wall Sit
+                </span>
+                <input id="assessment-wall-sit" data-bind="assessmentData.wallSit" type="text" required
+                    class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                    placeholder="mm:ss" />
+            </label>
+            {% endif %}
+        </div>
+
+        {% if assessment.has_exercise("work-capacity") %}
+        <div class="mt-6 border-t border-(--iron-border) pt-5">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
+                {{assessment.get_exercise("work-capacity").label()}}
+            </div>
+            <p class="mt-1 text-xs leading-5 text-(--iron-muted)">
+                {{assessment.get_exercise("work-capacity").description}}
+            </p>
+
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <label class="block">
+                    <span class="text-xs font-semibold text-(--iron-muted)">
+                        Completed Rounds
+                    </span>
+                    <input id="assessment-capacity-rounds" data-bind="assessmentData.capacityRounds"
+                        type="number" min="0" step="1" inputmode="numeric" required
+                        class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                        placeholder="0" />
+                </label>
+                <label class="block">
+                    <span class="text-xs font-semibold text-(--iron-muted)">
+                        Additional Repetitions
+                    </span>
+                    <input id="assessment-capacity-reps" data-bind="assessmentData.capacityReps" type="number"
+                        min="0" step="1" inputmode="numeric" required
+                        class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                        placeholder="0" />
+                </label>
+            </div>
+        </div>
+        {% endif %}
+
+        <label class="mt-6 block">
+            <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">Assessment Notes</span>
+            <textarea id="assessment-notes" data-bind="assessmentData.notes" rows="4"
+                class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
+                placeholder="Record technique notes, fatigue, recovery, or other useful observations..."></textarea>
+        </label>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t border-(--iron-border)
+        bg-(--iron-paper-dark) px-5 py-4 sm:flex-row sm:items-center
+        sm:justify-between mdL:px-6">
+        <div id="assessment-record-status" data-text="$assessmentData.recordStatus" class="text-xs font-semibold
+            text-(--iron-muted)" aria-live="polite">
+            No assessment record saved
+        </div>
+        <button id="assessment-record-save" type="button" data-on:click="@post('/results/record/assessment', {filterSignals:
+            { include: /^assessmentData\./ } })" class="rounded-md
+            bg-(--iron-olive) px-4 py-2 text-sm font-bold text-white transition
+            hover:bg-(--iron-olive-dark) focus:outline-none focus:ring-2
+            focus:ring-(--iron-olive) focus:ring-offset-2">
+            Save Assessment
+        </button>
+    </div>
+</section>

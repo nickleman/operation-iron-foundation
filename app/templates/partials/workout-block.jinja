@@ -44,7 +44,8 @@
         target_text = target_text,
         basis=prescription.basis if scalable,
         prescription_type=prescription.type,
-        index=index,
+        block_index=index,
+        index=loop.index,
         slug=exercise.slug if exercise,
         workout_slug=workout.slug
         )

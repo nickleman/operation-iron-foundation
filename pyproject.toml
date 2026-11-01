@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "datastar-py>=1.0.3",
     "jinja-partials>=0.3.2",
     "pydantic>=2.14.1",
     "pydantic-settings>=2.16.0",
@@ -20,3 +21,7 @@ jinja2-conversion = "jinja2_conversion:main"
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.jinja-lsp]
+templates = "./app/templates"
+backend = ["./app"]
