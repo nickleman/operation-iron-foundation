@@ -150,15 +150,18 @@ async def read_training_index(request: Request):
 async def read_training_detail(request: Request, slug: str):
     """Individual training detail page"""
     db = get_database()
+    # Ger the workout and exercises for the given slug
     workout, exercises = await training_services.get_workout_by_slug_with_exercises(
         db, slug
     )
+    
+    # Get the workout results data for the given slug or create a default if not found
     results_data = await records_services.get_workout_data_by_slug(db, slug)
     if results_data:
         results_data = results_data.to_datastar()
     else:
         results_data = WorkoutData.create_default(slug)
-    print(results_data)
+
     assessment = await training_services.get_assessment_by_workout(db, workout)
     assessment_data = {
         "assessmentId": assessment.slug if assessment else None,

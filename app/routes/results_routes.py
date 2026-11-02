@@ -61,10 +61,8 @@ async def clear_training_results(signals: ReadSignals):
         )
 
     orig_workout_data = WorkoutData.from_datastar(signals)
-    print(orig_workout_data)
 
     slug = orig_workout_data.slug
-    print(slug)
 
     # generate a new workout data object with default values and set the
     # UI data to indicate that the record has been cleared
@@ -77,7 +75,6 @@ async def clear_training_results(signals: ReadSignals):
         box: False for box in orig_workout_data.mission_data.check_boxes
     }
 
-    print(workout_data)
     # Delete the workout data from the database
     db = get_database()
     await records_services.clear_workout_data(db, slug)
