@@ -9,7 +9,7 @@ from app.models.exercise import ExerciseCreate
 # Load exercise data
 def load_exercises():
     """Load exercises data from JSON file"""
-    data_path = "apps/manual/src/templates/data/exercises.json"
+    data_path = "app/data/exercises.json"
     if os.path.exists(data_path):
         with open(data_path, "r") as f:
             return json.load(f)

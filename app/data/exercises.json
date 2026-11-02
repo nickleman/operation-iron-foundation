@@ -726,7 +726,12 @@
             "Single-Leg Hip Hinge",
             "Kettlebell Deadlift",
             "Kettlebell Swing"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/hip-hinge.png",
+            "alt": "Demonstration of an hip hinge",
+            "caption": "Hip Hinge — Move from the hips, not the waist"
+        }
     },
     {
         "number": "13",
