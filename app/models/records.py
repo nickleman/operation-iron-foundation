@@ -1,4 +1,4 @@
-from typing import Literal, Any
+from typing import Any, Literal
 
 from pydantic import BaseModel as pydanticBaseModel
 from pydantic import ConfigDict, Field, field_validator
@@ -44,7 +44,7 @@ class MissionData(BaseModel):
 
 
 class WorkoutData(BaseModel):
-    id: PyObjectId = Field(alias="_id")
+    id: PyObjectId | None = Field(None, alias="_id")
     slug: str = Field(..., description="Slug for the workout")
     record_type: Literal["workout"] = Field(
         "workout", description="Type of record, should be 'workout'"
@@ -57,25 +57,33 @@ class WorkoutData(BaseModel):
     def to_datastar(self) -> dict[str, Any]:
         results_data = self.model_dump(by_alias=True)
         results_data["id"] = results_data.pop("_id")
-        return results_data
+        return {"workoutData": results_data}
+
+    @classmethod
+    def from_datastar(cls, signals: dict[str, Any]) -> "WorkoutData":
+        if "workoutData" not in signals:
+            raise ValueError("No workoutData found in the request signals.")
+        return WorkoutData(**signals["workoutData"])
 
     @classmethod
     def create_default(cls, slug: str) -> dict[str, Any]:
         return {
-            "slug": slug,
-            "recordType": "workout",
-            "uiData": {
-                "completionText": "Incomplete",
-                "recordSavedText": "No record saved",
-                "dataSaved": False,
-            },
-            "mission": {
-                "completed": False,
-                "effort": "",
-                "pushUps": "",
-                "plank": "",
-                "airSquats": "",
-                "notes": "",
-                "checkBoxes": {},
-            },
+            "workoutData": {
+                "slug": slug,
+                "recordType": "workout",
+                "uiData": {
+                    "completionText": "Incomplete",
+                    "recordSavedText": "No record saved",
+                    "dataSaved": False,
+                },
+                "mission": {
+                    "completed": False,
+                    "effort": "",
+                    "pushUps": "",
+                    "plank": "",
+                    "airSquats": "",
+                    "notes": "",
+                    "checkBoxes": {},
+                },
+            }
         }

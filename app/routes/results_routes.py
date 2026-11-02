@@ -27,7 +27,7 @@ async def record_training_results(signals: ReadSignals):
 
     print(signals)
 
-    workout_data = WorkoutData(**signals["workoutData"])
+    workout_data = WorkoutData.from_datastar(signals)
 
     current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
         "%-m/%-d/%Y, %-I:%M:%S %p"
@@ -44,12 +44,10 @@ async def record_training_results(signals: ReadSignals):
     db = get_database()
     await records_services.save_workout_data(db, workout_data)
 
-    print(workout_data.model_dump(by_alias=True))
+    print(workout_data.to_datastar())
 
     return DatastarResponse(
-        ServerSentEventGenerator.patch_signals(
-            {"workoutData": workout_data.model_dump(by_alias=True)}
-        )
+        ServerSentEventGenerator.patch_signals(workout_data.to_datastar())
     )
 
 
@@ -62,16 +60,22 @@ async def clear_training_results(signals: ReadSignals):
             )
         )
 
-    print(signals)
+    orig_workout_data = WorkoutData.from_datastar(signals)
+    print(orig_workout_data)
 
-    slug = signals["workoutData"]["slug"]
-
+    slug = orig_workout_data.slug
     print(slug)
-    # Datastar routes require an SSE response, so yield an empty signal update or event
-    workout_data = WorkoutData.create_default(slug)
+
+    # generate a new workout data object with default values and set the
+    # UI data to indicate that the record has been cleared
+    workout_data = WorkoutData.create_default(slug)["workoutData"]
     workout_data["uiData"]["dataSaved"] = False
     workout_data["uiData"]["completionText"] = "Incomplete"
     workout_data["uiData"]["recordSavedText"] = "Record cleared"
+    # Also need to set the currently checked check boxes to False to clear them
+    workout_data["mission"]["checkBoxes"] = {
+        box: False for box in orig_workout_data.mission_data.check_boxes
+    }
 
     print(workout_data)
     # Delete the workout data from the database
