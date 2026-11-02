@@ -46,16 +46,14 @@
             </span>
 
             <span id="missionCompleteStatus" class="mt-2 flex items-center gap-3">
-                <input id="missionCompleteCheckbox" type="checkbox"
-                    data-bind="workoutData.mission.completed"
+                <input id="missionCompleteCheckbox" type="checkbox" data-bind="workoutData.mission.completed"
                     class="h-5 w-5 rounded border-(--iron-border) focus:ring-2 focus:ring(--iron-olive) focus:ring-offset-2" />
 
                 <span class="text-sm font-medium text-(--iron-ink)">
                     Training session completed
                 </span>
 
-                <span id="missionCompletionLabel"
-                    data-text="$workoutData.uiData.completionText"
+                <span id="missionCompletionLabel" data-text="$workoutData.uiData.completionText"
                     class="text-xs font-bold uppercase tracking-wider text-(--iron-muted)" aria-live="polite">
                     Incomplete
                 </span>
@@ -94,7 +92,8 @@
                     Push-Ups
                 </span>
 
-                <input id="mission-pushUps" data-bind="workoutData.mission.pushUps" type="text" inputmode="numeric" class="mt-1 w-full rounded-md border border-(--iron-border)
+                <input id="mission-pushUps" data-bind="workoutData.mission.pushUps" type="text" inputmode="numeric"
+                    class="mt-1 w-full rounded-md border border-(--iron-border)
                  bg-white px-3 py-2 text-sm text-(--iron-ink)
                  placeholder:text-(--iron-muted)" placeholder="—" />
             </label>
@@ -114,7 +113,8 @@
                     Air Squats
                 </span>
 
-                <input id="mission-air-squats" data-bind="workoutData.mission.airSquats" type="text" inputmode="numeric" class="mt-1 w-full rounded-md border border-(--iron-border)
+                <input id="mission-air-squats" data-bind="workoutData.mission.airSquats" type="text" inputmode="numeric"
+                    class="mt-1 w-full rounded-md border border-(--iron-border)
                  bg-white px-3 py-2 text-sm text-(--iron-ink)
                  placeholder:text-(--iron-muted)" placeholder="—" />
             </label>
@@ -147,20 +147,21 @@
     <div class="flex flex-col gap-3 border-t border-(--iron-border)
            bg-(--iron-paper-dark) px-5 py-4
            sm:flex-row sm:items-center sm:justify-between md:px-6">
-        <div id="missionStatus" data-text="$workoutData.uiData.recordSavedText" class="text-xs font-semibold text-(--iron-muted)" aria-live="polite">
+        <div id="missionStatus" data-text="$workoutData.uiData.recordSavedText"
+            class="text-xs font-semibold text-(--iron-muted)" aria-live="polite">
             No record saved
         </div>
 
         <div class="flex gap-2">
-            <button id="missionClear" type="button" class="rounded-md border border-(--iron-border)
+            <button id="missionClear" type="button" data-on:click="@post('/results/clear/training', {filterSignals:
+            { include: /^workoutData(\.|$)/ } })" class="rounded-md border border-(--iron-border)
                bg-white px-4 py-2 text-sm font-semibold
                text-(--iron-ink) transition hover:bg-(--iron-paper)
                focus:outline-none focus:ring-2 focus:ring-(--iron-olive) focus:ring-offset-2">
                 Clear
             </button>
 
-            <button id="missionSave" type="button"
-                data-on:click="@post('/results/record/training', {filterSignals:
+            <button id="missionSave" type="button" data-on:click="@post('/results/record/training', {filterSignals:
             { include: /^workoutData(\.|$)/ } })" class="rounded-md bg-(--iron-olive) px-4 py-2
                text-sm font-bold text-white transition
                hover:bg-(--iron-olive-dark)

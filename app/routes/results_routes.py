@@ -53,6 +53,36 @@ async def record_training_results(signals: ReadSignals):
     )
 
 
+@results_router.post("/clear/training", response_class=StreamingResponse)
+async def clear_training_results(signals: ReadSignals):
+    if signals is None or "workoutData" not in signals:
+        return DatastarResponse(
+            ServerSentEventGenerator.patch_signals(
+                {"error": "No workoutData found in the request signals."}
+            )
+        )
+
+    print(signals)
+
+    slug = signals["workoutData"]["slug"]
+
+    print(slug)
+    # Datastar routes require an SSE response, so yield an empty signal update or event
+    workout_data = WorkoutData.create_default(slug)
+    workout_data["uiData"]["dataSaved"] = False
+    workout_data["uiData"]["completionText"] = "Incomplete"
+    workout_data["uiData"]["recordSavedText"] = "Record cleared"
+
+    print(workout_data)
+    # Delete the workout data from the database
+    db = get_database()
+    await records_services.clear_workout_data(db, slug)
+
+    return DatastarResponse(
+        ServerSentEventGenerator.patch_signals({"workoutData": workout_data})
+    )
+
+
 @results_router.post("/record/assessment", response_class=StreamingResponse)
 async def record_asessment_results(request: Request, signals: ReadSignals):
     print("Recording assessment results...")

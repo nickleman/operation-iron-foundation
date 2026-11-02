@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, Any
 
 from pydantic import BaseModel as pydanticBaseModel
 from pydantic import ConfigDict, Field, field_validator
@@ -37,21 +37,45 @@ class MissionData(BaseModel):
         {}, alias="checkBoxes", description="Checkboxes for the mission"
     )
 
-    @field_validator(
-        "push_ups",
-        "air_squats",
-        "plank",
-        mode="before"
-    )
+    @field_validator("push_ups", "air_squats", "plank", mode="before")
     @classmethod
     def empty_string_to_none(cls, value):
         return None if value == "" else value
 
+
 class WorkoutData(BaseModel):
     id: PyObjectId = Field(alias="_id")
     slug: str = Field(..., description="Slug for the workout")
-    record_type : Literal["workout"] = Field("workout", description="Type of record, should be 'workout'")
+    record_type: Literal["workout"] = Field(
+        "workout", description="Type of record, should be 'workout'"
+    )
     ui_data: UiData = Field(..., alias="uiData", description="UI data for the workout")
     mission_data: MissionData = Field(
         ..., alias="mission", description="Mission data for the workout"
     )
+
+    def to_datastar(self) -> dict[str, Any]:
+        results_data = self.model_dump(by_alias=True)
+        results_data["id"] = results_data.pop("_id")
+        return results_data
+
+    @classmethod
+    def create_default(cls, slug: str) -> dict[str, Any]:
+        return {
+            "slug": slug,
+            "recordType": "workout",
+            "uiData": {
+                "completionText": "Incomplete",
+                "recordSavedText": "No record saved",
+                "dataSaved": False,
+            },
+            "mission": {
+                "completed": False,
+                "effort": "",
+                "pushUps": "",
+                "plank": "",
+                "airSquats": "",
+                "notes": "",
+                "checkBoxes": {},
+            },
+        }

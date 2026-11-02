@@ -19,3 +19,8 @@ async def save_workout_data(db: AsyncDatabase, workout_data: WorkoutData) -> Non
     await db.records.update_one(
         filter_criteria, {"$set": workout_data.model_dump()}, upsert=True
     )
+
+
+async def clear_workout_data(db: AsyncDatabase, slug: str) -> None:
+    filter_criteria = {"slug": slug}
+    await db.records.delete_one(filter_criteria)

@@ -13,6 +13,7 @@ from fastapi.templating import Jinja2Templates
 from app.config import settings
 from app.database import close_db, connect_db, get_database
 from app.models.exercise import ExerciseBase
+from app.models.records import WorkoutData
 from app.routes import results_routes  # , exercise_routes, training_routes
 from app.services import exercise_services, records_services, training_services
 
@@ -153,28 +154,10 @@ async def read_training_detail(request: Request, slug: str):
         db, slug
     )
     results_data = await records_services.get_workout_data_by_slug(db, slug)
-    print(results_data)
     if results_data:
-        results_data = results_data.model_dump(by_alias=True)
-        results_data["id"] = results_data.pop("_id")
+        results_data = results_data.to_datastar()
     else:
-        results_data = {
-            "slug": slug,
-            "uiData": {
-                "completionText": "Incomplete",
-                "recordSavedText": "No record saved",
-                "dataSaved": False,
-            },
-            "mission": {
-                "completed": False,
-                "effort": "",
-                "pushUps": "",
-                "plank": "",
-                "airSquats": "",
-                "notes": "",
-                "checkBoxes": {},
-            },
-        }
+        results_data = WorkoutData.create_default(slug)
     print(results_data)
     assessment = await training_services.get_assessment_by_workout(db, workout)
     assessment_data = {
