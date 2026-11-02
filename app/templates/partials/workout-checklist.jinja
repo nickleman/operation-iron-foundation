@@ -2,7 +2,7 @@
     py-4">
     {% set tag = [slug, block_index, index] | select | join("_") %}
     <input type="checkbox" class="mt-1 h-5 w-5 shrink-0 accent-iron-900"
-        data-bind="workoutData.checkBoxes.{{tag}}" />
+        data-bind="workoutData.mission.checkBoxes.{{tag}}" />
 
     {% if index %}
     <span class="mt-0.5 w-6 shrink-0 text-right text-xs font-bold text-muted">

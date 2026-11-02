@@ -5,6 +5,11 @@ from datastar_py.fastapi import DatastarResponse, ReadSignals, ServerSentEventGe
 from fastapi import APIRouter, Request  # , Depends, HTTPException
 from fastapi.responses import StreamingResponse
 
+from app.database import get_database
+
+from ..models.records import WorkoutData
+from ..services import records_services
+
 results_router = APIRouter(
     prefix="/results",
     tags=["results"],
@@ -12,27 +17,38 @@ results_router = APIRouter(
 
 
 @results_router.post("/record/training", response_class=StreamingResponse)
-async def record_training_results(request: Request, signals: ReadSignals):
-    print("Recording training results...")
+async def record_training_results(signals: ReadSignals):
+    if signals is None or "workoutData" not in signals:
+        return DatastarResponse(
+            ServerSentEventGenerator.patch_signals(
+                {"error": "No workoutData found in the request signals."}
+            )
+        )
 
-    # 2. Print the raw data directly to your terminal
-    print("\n--- Incoming Datastar Data ---")
     print(signals)
-    print("------------------------------\n")
+
+    workout_data = WorkoutData(**signals["workoutData"])
 
     current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
         "%-m/%-d/%Y, %-I:%M:%S %p"
     )
+
     # Datastar routes require an SSE response, so yield an empty signal update or event
+    workout_data.ui_data.data_saved = True
+    workout_data.ui_data.completion_text = "Completed"
+    workout_data.ui_data.record_saved_text = (
+        f"Record saved · Session complete · Last saved {current_time}"
+    )
+
+    # Save the workout data to the database
+    db = get_database()
+    await records_services.save_workout_data(db, workout_data)
+
+    print(workout_data.model_dump(by_alias=True))
+
     return DatastarResponse(
         ServerSentEventGenerator.patch_signals(
-            {
-                "workoutData": {
-                    "dataSaved": True,
-                    "missionCompletionText": "Completed",
-                    "recordSavedText": f"Record saved · Session complete · Last saved {current_time}",
-                }
-            }
+            {"workoutData": workout_data.model_dump(by_alias=True)}
         )
     )
 

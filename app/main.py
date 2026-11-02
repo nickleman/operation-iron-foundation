@@ -14,7 +14,7 @@ from app.config import settings
 from app.database import close_db, connect_db, get_database
 from app.models.exercise import ExerciseBase
 from app.routes import results_routes  # , exercise_routes, training_routes
-from app.services import exercise_services, training_services
+from app.services import exercise_services, records_services, training_services
 
 
 @asynccontextmanager
@@ -39,8 +39,6 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 # Add routes
 app.include_router(results_routes.results_router)
 
-for route in app.routes:
-    print(f"Path: {route.path}")
 
 # Load exercise data
 async def load_exercises() -> list[ExerciseBase]:
@@ -150,22 +148,34 @@ async def read_training_index(request: Request):
 @app.get("/training/{slug}/", response_class=HTMLResponse)
 async def read_training_detail(request: Request, slug: str):
     """Individual training detail page"""
-    results_data = {
-        "mission.completed": False,
-        "mission.effort": "",
-        "mission.pushUps": "",
-        "mission.plank": "",
-        "mission.airSquats": "",
-        "mission.notes": "",
-        "checkBoxes": {},
-        "missionCompletionText": "Incomplete",
-        "recordSavedText": "No record saved",
-        "dataSaved": False,
-    }
     db = get_database()
     workout, exercises = await training_services.get_workout_by_slug_with_exercises(
         db, slug
     )
+    results_data = await records_services.get_workout_data_by_slug(db, slug)
+    print(results_data)
+    if results_data:
+        results_data = results_data.model_dump(by_alias=True)
+        results_data["id"] = results_data.pop("_id")
+    else:
+        results_data = {
+            "slug": slug,
+            "uiData": {
+                "completionText": "Incomplete",
+                "recordSavedText": "No record saved",
+                "dataSaved": False,
+            },
+            "mission": {
+                "completed": False,
+                "effort": "",
+                "pushUps": "",
+                "plank": "",
+                "airSquats": "",
+                "notes": "",
+                "checkBoxes": {},
+            },
+        }
+    print(results_data)
     assessment = await training_services.get_assessment_by_workout(db, workout)
     assessment_data = {
         "assessmentId": assessment.slug if assessment else None,
@@ -178,7 +188,7 @@ async def read_training_detail(request: Request, slug: str):
         "capacityRounds": "",
         "capacityReps": "",
         "notes": "",
-        "recordStatus":  "No assessment record saved",
+        "recordStatus": "No assessment record saved",
         "dataSaved": False,
     }
     prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
