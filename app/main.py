@@ -13,7 +13,7 @@ from fastapi.templating import Jinja2Templates
 from app.config import settings
 from app.database import close_db, connect_db, get_database
 from app.models.exercise import ExerciseBase
-from app.models.records import WorkoutData
+from app.models.records import AssessmentData, WorkoutData
 from app.routes import results_routes  # , exercise_routes, training_routes
 from app.services import exercise_services, records_services, training_services
 
@@ -150,37 +150,10 @@ async def read_training_index(request: Request):
 async def read_training_detail(request: Request, slug: str):
     """Individual training detail page"""
     db = get_database()
-    # Ger the workout and exercises for the given slug
+    # Get the workout and exercises for the given slug
     workout, exercises = await training_services.get_workout_by_slug_with_exercises(
         db, slug
     )
-    
-    # Get the workout results data for the given slug or create a default if not found
-    results_data = await records_services.get_workout_data_by_slug(db, slug)
-    if results_data:
-        results_data = results_data.to_datastar()
-    else:
-        results_data = WorkoutData.create_default(slug)
-
-    assessment = await training_services.get_assessment_by_workout(db, workout)
-    assessment_data = {
-        "assessmentId": assessment.slug if assessment else None,
-        "pushUps": "",
-        "invertedRows": "",
-        "rowModification": "Standard",
-        "airSquats": "",
-        "plank": "",
-        "wallSit": "",
-        "capacityRounds": "",
-        "capacityReps": "",
-        "notes": "",
-        "recordStatus": "No assessment record saved",
-        "dataSaved": False,
-    }
-    prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
-        db, workout
-    )
-
     if not workout:
         # Return 404 if not found
         return templates.TemplateResponse(
@@ -191,6 +164,26 @@ async def read_training_detail(request: Request, slug: str):
                 "description": "The page you're looking for doesn't exist.",
             },
         )
+
+    # Get the workout results data for the given slug or create a default if not found
+    results_data = await records_services.get_workout_data_by_slug(db, slug)
+    if results_data:
+        results_data = results_data.to_datastar()
+    else:
+        results_data = WorkoutData.create_default(slug)
+
+    assessment = await training_services.get_assessment_by_workout(db, workout)
+    assessment_data = await records_services.get_assessment_data_by_slug(db, slug)
+    if assessment_data:
+        assessment_data = assessment_data.to_datastar()
+    else:
+        assessment_data = AssessmentData.create_default(slug)
+
+    print(assessment_data)
+
+    prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
+        db, workout
+    )
 
     return templates.TemplateResponse(
         "training/detail.jinja",

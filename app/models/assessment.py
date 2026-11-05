@@ -123,6 +123,24 @@ class AssessmentRecord(BaseModel):
         description="Additional notes for the assessment record",
     )
 
+    def has_result(self, exercise_name: str) -> bool:
+        """Check if the assessment contains a specific exercise result."""
+        return any(
+            exercise.exercise.lower().endswith(exercise_name.lower())
+            for exercise in self.results
+        )
+
+    def get_result(self, exercise_name: str) -> AssessmentResult | None:
+        """Retrieve a specific exercise result from the assessment by name."""
+        return next(
+            (
+                ex
+                for ex in self.results
+                if ex.exercise.lower().endswith(exercise_name)
+            ),
+            None,
+        )
+
 
 class AssessmentResultHistoryEntry(BaseModel):
     date: str = Field(..., description="Date of the assessment result")

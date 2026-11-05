@@ -87,3 +87,104 @@ class WorkoutData(BaseModel):
                 },
             }
         }
+
+
+class AssessmentRecord(BaseModel):
+    push_ups: int | None = Field(
+        None, alias="pushUps", description="Number of push-ups completed"
+    )
+    air_squats: int | None = Field(
+        None, alias="airSquats", description="Number of air squats completed"
+    )
+    wall_sits: int | None = Field(
+        None, alias="wallSits", description="Number of wall sits completed"
+    )
+    plank: int | None = Field(
+        None, alias="plank", description="Plank duration in seconds"
+    )
+    inverted_rows: int | None = Field(
+        None, alias="invertedRows", description="Number of inverted rows completed"
+    )
+    row_modifiction: str = Field(
+        "standard",
+        alias="rowModifiction",
+        description="Type of modification used for inverted rows",
+    )
+    capacity_rounds: int | None = Field(
+        None,
+        alias="capacityRounds",
+        description="Number of rounds completed for work-capacity assessments",
+    )
+    capacity_reps: int | None = Field(
+        None,
+        alias="capacityReps",
+        description="Additional repetitions completed for work-capacity assessments",
+    )
+    notes: str = Field(
+        "", alias="notes", description="Additional notes for the mission"
+    )
+
+    @field_validator(
+        "push_ups",
+        "air_squats",
+        "wall_sits",
+        "plank",
+        "inverted_rows",
+        "capacity_rounds",
+        "capacity_reps",
+        mode="before",
+    )
+    @classmethod
+    def empty_string_to_none(cls, value):
+        return None if value == "" else value
+
+
+class AssessmentData(BaseModel):
+    id: PyObjectId | None = Field(None, alias="_id")
+    slug: str = Field(..., alias="assessmentId", description="Slug for the assessment")
+    record_type: Literal["assessment"] = Field(
+        "assessment", description="Type of record, should be 'assessment'"
+    )
+    ui_data: UiData = Field(
+        ..., alias="uiData", description="UI data for the assessment"
+    )
+    assessment_record: AssessmentRecord = Field(
+        ...,
+        alias="assessmentRecord",
+        description="Assessment record data for the assessment",
+    )
+
+    def to_datastar(self) -> dict[str, Any]:
+        results_data = self.model_dump(by_alias=True)
+        results_data["id"] = results_data.pop("_id")
+        return {"assessmentData": results_data}
+
+    @classmethod
+    def from_datastar(cls, signals: dict[str, Any]) -> "AssessmentData":
+        if "assessmentData" not in signals:
+            raise ValueError("No assessmentData found in the request signals.")
+        return AssessmentData(**signals["assessmentData"])
+
+    @classmethod
+    def create_default(cls, slug: str) -> dict[str, Any]:
+        return {
+            "assessmentData": {
+                "assessmentId": slug,
+                "assessmentRecord": {
+                    "pushUps": "",
+                    "invertedRows": "",
+                    "rowModification": "Standard",
+                    "airSquats": "",
+                    "plank": "",
+                    "wallSit": "",
+                    "capacityRounds": "",
+                    "capacityReps": "",
+                    "notes": "",
+                },
+                "uiData": {
+                    "recordSavedText": "No assessment record saved",
+                    "completionText": "",
+                    "dataSaved": False,
+                },
+            }
+        }

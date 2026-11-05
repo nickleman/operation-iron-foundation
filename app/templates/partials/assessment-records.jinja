@@ -1,6 +1,5 @@
 <section class="overflow-hidden rounded-xl border border-(--iron-border) bg-(--iron-paper) shadow-sm"
-    aria-labelledby="assessment-record-title" data-assessment-record
-    data-signals='{"assessmentData": {{assessment_data | tojson }} }'>
+    aria-labelledby="assessment-record-title" data-assessment-record data-signals='{{ assessment_data | tojson }}'>
     <div class="border-b border-(--iron-border) bg-(--iron-olive) px-5 py-5 md:px-6">
         <div class="flex items-start justify-between gap-4">
             <div>
@@ -11,7 +10,7 @@
                     Record Results
                 </h2>
             </div>
-            <div id="assessment-record-indicator" data-show="$assessmentData.dataSaved"
+            <div id="assessment-record-indicator" data-show="$assessmentData.uiData.dataSaved"
                 class="shrink-0 border border-white/40 px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white">
                 ✓ Recorded
             </div>
@@ -30,8 +29,8 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     Push-Ups
                 </span>
-                <input id="assessment-push-ups" data-bind__number="assessmentData.pushUps" type="number" min="0" step="1"
-                    inputmode="numeric" required
+                <input id="assessment-push-ups" data-bind="assessmentData.assessmentRecord.pushUps" type="number"
+                    min="0" step="1" inputmode="numeric" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="Clean repetitions" />
             </label>
@@ -42,11 +41,11 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     Inverted Rows
                 </span>
-                <input id="assessment-inverted-rows" data-bind="assessmentData.invertedRows" type="number" min="0"
-                    step="1" inputmode="numeric" required
+                <input id="assessment-inverted-rows" data-bind="assessmentData.assessmentRecord.invertedRows"
+                    type="number" min="0" step="1" inputmode="numeric" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="Clean repetitions" />
-                <select id="assessment-row-modification" data-bind="assessmentData.rowModification"
+                <select id="assessment-row-modification" data-bind="assessmentData.assessmentRecord.rowModification"
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)">
                     <option value="Standard">
                         Standard body position
@@ -63,8 +62,8 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     {{assessment.get_exercise("air-squat").label()}}
                 </span>
-                <input id="assessment-air-squats" data-bind="assessmentData.airSquats" type="number" min="0"
-                    step="1" inputmode="numeric" required
+                <input id="assessment-air-squats" data-bind="assessmentData.assessmentRecord.airSquats" type="number"
+                    min="0" step="1" inputmode="numeric" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="Clean repetitions" />
             </label>
@@ -75,7 +74,7 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     Plank
                 </span>
-                <input id="assessment-plank" data-bind="assessmentData.plank" type="text" required
+                <input id="assessment-plank" data-bind="assessmentData.assessmentRecord.plank" type="text" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="mm:ss" />
             </label>
@@ -86,7 +85,7 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     Wall Sit
                 </span>
-                <input id="assessment-wall-sit" data-bind="assessmentData.wallSit" type="text" required
+                <input id="assessment-wall-sit" data-bind="assessmentData.assessmentRecord.wallSit" type="text" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="mm:ss" />
             </label>
@@ -107,7 +106,7 @@
                     <span class="text-xs font-semibold text-(--iron-muted)">
                         Completed Rounds
                     </span>
-                    <input id="assessment-capacity-rounds" data-bind="assessmentData.capacityRounds"
+                    <input id="assessment-capacity-rounds" data-bind="assessmentData.assessmentRecord.capacityRounds"
                         type="number" min="0" step="1" inputmode="numeric" required
                         class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                         placeholder="0" />
@@ -116,8 +115,8 @@
                     <span class="text-xs font-semibold text-(--iron-muted)">
                         Additional Repetitions
                     </span>
-                    <input id="assessment-capacity-reps" data-bind="assessmentData.capacityReps" type="number"
-                        min="0" step="1" inputmode="numeric" required
+                    <input id="assessment-capacity-reps" data-bind="assessmentData.assessmentRecord.capacityReps"
+                        type="number" min="0" step="1" inputmode="numeric" required
                         class="mt-1 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                         placeholder="0" />
                 </label>
@@ -127,7 +126,7 @@
 
         <label class="mt-6 block">
             <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">Assessment Notes</span>
-            <textarea id="assessment-notes" data-bind="assessmentData.notes" rows="4"
+            <textarea id="assessment-notes" data-bind="assessmentData.assessmentRecord.notes" rows="4"
                 class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                 placeholder="Record technique notes, fatigue, recovery, or other useful observations..."></textarea>
         </label>
@@ -136,16 +135,28 @@
     <div class="flex flex-col gap-3 border-t border-(--iron-border)
         bg-(--iron-paper-dark) px-5 py-4 sm:flex-row sm:items-center
         sm:justify-between mdL:px-6">
-        <div id="assessment-record-status" data-text="$assessmentData.recordStatus" class="text-xs font-semibold
+        <div id="assessment-record-status" data-text="$assessmentData.uiData.recordSavedText" class="text-xs font-semibold
             text-(--iron-muted)" aria-live="polite">
             No assessment record saved
         </div>
-        <button id="assessment-record-save" type="button" data-on:click="@post('/results/record/assessment', {filterSignals:
+
+        <div class="flex gap-2">
+            <button id="missionClear" type="button"
+                data-on:click="@post('/results/clear/assessment', {filterSignals:
+            { include: /^assessmentData(\.|$)/ } })" class="rounded-md border border-(--iron-border)
+               bg-white px-4 py-2 text-sm font-semibold
+               text-(--iron-ink) transition hover:bg-(--iron-paper)
+               focus:outline-none focus:ring-2 focus:ring-(--iron-olive) focus:ring-offset-2">
+                Clear
+            </button>
+
+            <button id="assessment-record-save" type="button" data-on:click="@post('/results/record/assessment', {filterSignals:
             { include: /^assessmentData\./ } })" class="rounded-md
             bg-(--iron-olive) px-4 py-2 text-sm font-bold text-white transition
             hover:bg-(--iron-olive-dark) focus:outline-none focus:ring-2
             focus:ring-(--iron-olive) focus:ring-offset-2">
-            Save Assessment
-        </button>
+                Save Assessment
+            </button>
+        </div>
     </div>
 </section>

@@ -7,7 +7,7 @@ from fastapi.responses import StreamingResponse
 
 from app.database import get_database
 
-from ..models.records import WorkoutData
+from ..models.records import AssessmentData, WorkoutData
 from ..services import records_services
 
 results_router = APIRouter(
@@ -86,25 +86,63 @@ async def clear_training_results(signals: ReadSignals):
 
 @results_router.post("/record/assessment", response_class=StreamingResponse)
 async def record_asessment_results(request: Request, signals: ReadSignals):
-    print("Recording assessment results...")
+    if signals is None or "assessmentData" not in signals:
+        return DatastarResponse(
+            ServerSentEventGenerator.patch_signals(
+                {"error": "AssessmentData found in the request signals."}
+            )
+        )
 
-    # 2. Print the raw data directly to your terminal
-    print("\n--- Incoming Datastar Data ---")
     print(signals)
-    print("------------------------------\n")
+
+    assessment_data = AssessmentData.from_datastar(signals)
 
     current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
         "%-m/%-d/%Y, %-I:%M:%S %p"
     )
 
     # Datastar routes require an SSE response, so yield an empty signal update or event
+    assessment_data.ui_data.data_saved = True
+    assessment_data.ui_data.completion_text = "Completed"
+    assessment_data.ui_data.record_saved_text = f"Last saved {current_time}"
+
+    # Save the workout data to the database
+    db = get_database()
+    await records_services.save_assessment_data(db, assessment_data)
+
+    print(assessment_data.to_datastar())
+
     return DatastarResponse(
-        ServerSentEventGenerator.patch_signals(
-            {
-                "assessmentData": {
-                    "recordStatus": f"Last saved {current_time}",
-                    "dataSaved": True,
-                }
-            }
+        ServerSentEventGenerator.patch_signals(assessment_data.to_datastar())
+    )
+
+
+@results_router.post("/clear/assessment", response_class=StreamingResponse)
+async def clear_asessment_results(signals: ReadSignals):
+    print(signals)
+    if signals is None or "assessmentData" not in signals:
+        return DatastarResponse(
+            ServerSentEventGenerator.patch_signals(
+                {"error": "AssessmentData found in the request signals."}
+            )
         )
+
+    orig_assessment_data = AssessmentData.from_datastar(signals)
+
+    slug = orig_assessment_data.slug
+
+    # generate a new assessment data object with default values and set the
+    # UI data to indicate that the record has been cleared
+    assessment_data = AssessmentData.create_default(slug)["assessmentData"]
+    assessment_data["uiData"]["dataSaved"] = False
+    assessment_data["uiData"]["completionText"] = ""
+    assessment_data["uiData"]["recordSavedText"] = "Record cleared"
+
+    print(assessment_data)
+    # Delete the workout data from the database
+    db = get_database()
+    await records_services.clear_assessment_data(db, slug)
+
+    return DatastarResponse(
+        ServerSentEventGenerator.patch_signals({"assessmentData": assessment_data})
     )
