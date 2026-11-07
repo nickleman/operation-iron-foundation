@@ -29,7 +29,7 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     Push-Ups
                 </span>
-                <input id="assessment-push-ups" data-bind="assessmentData.assessmentRecord.pushUps" type="number"
+                <input id="assessment-push-ups" data-bind="assessmentData.assessmentRecord.pushUp" type="number"
                     min="0" step="1" inputmode="numeric" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="Clean repetitions" />
@@ -41,7 +41,7 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     Inverted Rows
                 </span>
-                <input id="assessment-inverted-rows" data-bind="assessmentData.assessmentRecord.invertedRows"
+                <input id="assessment-inverted-rows" data-bind="assessmentData.assessmentRecord.invertedRow"
                     type="number" min="0" step="1" inputmode="numeric" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="Clean repetitions" />
@@ -62,7 +62,7 @@
                 <span class="text-xs font-bold uppercase tracking-[0.12em] text-(--iron-muted)">
                     {{assessment.get_exercise("air-squat").label()}}
                 </span>
-                <input id="assessment-air-squats" data-bind="assessmentData.assessmentRecord.airSquats" type="number"
+                <input id="assessment-air-squats" data-bind="assessmentData.assessmentRecord.airSquat" type="number"
                     min="0" step="1" inputmode="numeric" required
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)"
                     placeholder="Clean repetitions" />

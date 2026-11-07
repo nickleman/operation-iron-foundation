@@ -27,6 +27,8 @@ class PrescriptionType(StrEnum):
     maximum = "maximum"
     timed = "timed"
     optional = "optional"
+    scaled = "scaled"
+    authored = "authored"
 
 
 class PrescriptionBasis(BaseModel):
@@ -105,6 +107,16 @@ class ExercisePrescription(BaseModel):
     basis: PrescriptionBasis | None = Field(
         None, description="Information for deriveing the target"
     )
+
+    _scaling_info: str | None = None
+
+    @property
+    def scaling_info(self) -> str | None:
+        return self._scaling_info
+
+    @scaling_info.setter
+    def scaling_info(self, value: str | None) -> None:
+        self._scaling_info = value
 
 
 class WarmupActivity(BaseModel):

@@ -24,9 +24,9 @@
         <span class="block font-semibold text-iron-900">{{label}}</span>
         {% endif %}
 
-        {% if typeLabel or detail or targetText %}
+        {% if type_label or detail or target_text %}
         <div class="mt-1 text-sm text-(--iron-muted)">
-            {% if typeLabel %}
+            {% if type_label %}
             {% set badge_class = "" %}
             {% if prescriptionType == "maximum" %}
             {% set badge_class = "bg-(--iron-olive) text-white" %}
@@ -38,15 +38,16 @@
 
             <span
                 class="mr-2 inline-flex items-center rounded px-1.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] align-middle {{ badge_class }}">
-                {{ typeLabel }}
+                {{ type_label }}
             </span>
             {% endif %}
-            {% if targetText %}
-            <span data-prescription-target {% if basis %}data-basis="{{ basis | tojson }}" {% endif %}
-                data-authored="{{ targetText }}">
-                {{ targetText }}
+            {% if target_text %}
+            <span data-prescription-target data-authored="{{ target_text }}">
+                {{ target_text }}
             </span>
-            <span class="text-xs italic opacity-0" data-prescription-note></span>
+            {% if scaled_text %}
+            <span class="text-xs italic">{{ scaled_text }}</span>
+            {% endif %}
             {% if detail %}<span> · </span>{% endif %}
             {% endif %}
 

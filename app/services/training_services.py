@@ -1,7 +1,11 @@
+import math
+
+from pymongo.asynchronous.database import AsyncDatabase
+
 from app.models.assessment import Assessment
 from app.models.exercise import Exercise
-from app.models.training import Phase, PhaseWithWorkouts, Workout
-from app.services import assessment_services, exercise_services
+from app.models.training import Phase, PhaseWithWorkouts, PrescriptionType, Workout
+from app.services import assessment_services, exercise_services, records_services
 
 
 async def get_all_workouts(db):
@@ -41,7 +45,7 @@ async def get_workout_by_slug(db, slug: str) -> Workout:
 
 async def get_workout_by_slug_with_exercises(
     db, slug: str
-) -> tuple[Workout, dict[str, Exercise]]:
+) -> tuple[Workout | None, dict[str, Exercise]]:
     """
     Get {slug} workout from the database.
     Args:
@@ -170,3 +174,69 @@ async def get_assessment_by_workout(db, workout: Workout) -> Assessment | None:
     if workout.type != "assessment" or workout.assessment_id is None:
         return None
     return await assessment_services.get_assessment_by_slug(db, workout.assessment_id)
+
+
+async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Workout:
+    """
+    Adjust the workout based on the basis workout.
+    Args:
+        db: The database session.
+        workout: The workout to adjust.
+        basis_workout: The basis workout to adjust from.
+    """
+    # Adjust the blocks
+    for block in workout.blocks:
+        for exercise in block.exercises:
+            basis = exercise.basis
+            print(f"{basis=}")
+            if basis:
+                assessment_id = (
+                    basis.prefer_assessment_id
+                    if basis.prefer_assessment_id
+                    else basis.assessment_id
+                    if basis.assessment_id
+                    else None
+                )
+                print(f"{assessment_id=}")
+                assessment = (
+                    await records_services.get_assessment_data_by_slug(
+                        db, assessment_id
+                    )
+                    if assessment_id
+                    else None
+                )
+                print(f"{assessment=}")
+
+                # If no basis assessment is found, set the exercise target to the
+                # minimum value and mark it as authored
+                if assessment is None:
+                    exercise.target = basis.min
+                    exercise.type = PrescriptionType.authored
+                    continue
+                basis_result = assessment.assessment_record[basis.exercise]
+                print(f"{basis_result=}")
+                if basis_result is None:
+                    exercise.target = basis.min
+                    exercise.type = PrescriptionType.authored
+                    continue
+
+                rounding_step = basis.round or 1
+                print(f"{rounding_step=}")
+                raw = (basis_result if basis_result else 0) * basis.percent / 100
+                print(f"{raw=}")
+                rounded = round(raw / rounding_step) * rounding_step
+                print(f"{rounded=}")
+                clamped = int(
+                    max(min(rounded, basis.max if basis.max else math.inf), basis.min)
+                )
+                print(f"{clamped=}")
+
+                exercise.target = clamped
+                exercise.type = (
+                    PrescriptionType.scaled
+                    if basis_result
+                    else PrescriptionType.authored
+                )
+                exercise.scaling_info = f" · scaled from your {exercise.exercise} result ({basis_result})"
+
+    return workout

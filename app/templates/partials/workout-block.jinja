@@ -33,15 +33,17 @@
         {% endif %}
         {% set rest = "Rest " ~ prescription.rest ~ " sec" if prescription.rest else None %}
         {% set scalable = prescription.basis and
-        prescription.type != "maximum" and
-        prescription.type != "timed" and
-        prescription.target %}
+            prescription.type != "maximum" and
+            prescription.type != "timed" and
+            prescription.target %}
         {% set target_text = target if scalable %}
+        {% set scaled_text = prescription.scaling_info if scalable %}
         {% set note = [(None if scalable else target), rest, prescription.note] | select | join(" · ") %}
         {{ render_partial('partials/workout-checklist.jinja',
         label=exercise_name,
         detail=note,
         target_text = target_text,
+        scaled_text = scaled_text,
         basis=prescription.basis if scalable,
         prescription_type=prescription.type,
         block_index=index,

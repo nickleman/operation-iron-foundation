@@ -69,9 +69,9 @@ async def read_root(request: Request):
     """Home page"""
     exercises = await load_exercises()
     return templates.TemplateResponse(
+        request,
         "index.jinja",
         {
-            "request": request,
             "title": "Home",
             "description": "Operation Iron Foundation military-style bodyweight training system.",
             "section": "Command Headquarters",
@@ -85,9 +85,9 @@ async def read_exercise_index(request: Request):
     """Exercise encyclopedia index page"""
     exercises = await load_exercises()
     return templates.TemplateResponse(
+        request,
         "exercise/index.jinja",
         {
-            "request": request,
             "title": "Exercise Encyclopedia",
             "description": "Field manual exercise reference for Operation Iron Foundation.",
             "section": "Exercise Encyclopedia",
@@ -110,18 +110,18 @@ async def read_exercise_detail(request: Request, slug: str):
     if not exercise or index is None:
         # Return 404 if not found
         return templates.TemplateResponse(
+            request,
             "404.jinja",
             {
-                "request": request,
                 "title": "Page Not Found",
                 "description": "The page you're looking for doesn't exist.",
             },
         )
 
     return templates.TemplateResponse(
+        request,
         "exercise/detail.jinja",
         {
-            "request": request,
             "title": exercise.name,
             "description": f"Exercise reference for {exercise.name} in Operation Iron Foundation.",
             "section": "Exercise Encyclopedia",
@@ -136,9 +136,9 @@ async def read_exercise_detail(request: Request, slug: str):
 async def read_training_index(request: Request):
     """Training program index page"""
     return templates.TemplateResponse(
+        request,
         "training/index.jinja",
         {
-            "request": request,
             "title": "Training Program",
             "description": "Military-style bodyweight training program for Operation Iron Foundation.",
             "section": "Training Program",
@@ -157,13 +157,16 @@ async def read_training_detail(request: Request, slug: str):
     if not workout:
         # Return 404 if not found
         return templates.TemplateResponse(
+            request,
             "404.jinja",
             {
-                "request": request,
                 "title": "Page Not Found",
                 "description": "The page you're looking for doesn't exist.",
             },
         )
+
+    # Adjust the workout exercises if needed
+    workout = await training_services.adjust_workout_from_basis(db, workout)
 
     # Get the workout results data for the given slug or create a default if not found
     results_data = await records_services.get_workout_data_by_slug(db, slug)
@@ -173,12 +176,16 @@ async def read_training_detail(request: Request, slug: str):
         results_data = WorkoutData.create_default(slug)
 
     assessment = await training_services.get_assessment_by_workout(db, workout)
-    assessment_data = await records_services.get_assessment_data_by_slug(db, slug)
-    if assessment_data:
-        assessment_data = assessment_data.to_datastar()
+    if assessment:
+        assessment_data = await records_services.get_assessment_data_by_slug(
+            db, assessment.slug
+        )
+        if assessment_data:
+            assessment_data = assessment_data.to_datastar()
+        else:
+            assessment_data = AssessmentData.create_default(assessment.slug)
     else:
-        assessment_data = AssessmentData.create_default(slug)
-
+        assessment_data = None
     print(assessment_data)
 
     prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
@@ -186,9 +193,9 @@ async def read_training_detail(request: Request, slug: str):
     )
 
     return templates.TemplateResponse(
+        request,
         "training/detail.jinja",
         {
-            "request": request,
             "title": workout.title,
             "description": workout.mission,
             "section": f"Phase {workout.phase} Training",
@@ -213,18 +220,18 @@ async def read_training_phase(request: Request, phase_number: int):
     if not phase:
         # Return 404 if not found
         return templates.TemplateResponse(
+            request,
             "404.jinja",
             {
-                "request": request,
                 "title": "Page Not Found",
                 "description": "The page you're looking for doesn't exist.",
             },
         )
 
     return templates.TemplateResponse(
+        request,
         "training/phase.jinja",
         {
-            "request": request,
             "title": "Training Program",
             "description": "Military-style bodyweight training program for Operation Iron Foundation.",
             "section": "Training Program",
@@ -238,9 +245,9 @@ async def read_training_progress(request: Request):
     """Training progress page"""
     bests = load_training_bests()
     return templates.TemplateResponse(
+        request,
         "training/progress.jinja",
         {
-            "request": request,
             "title": "Training Progress",
             "description": "Track your training progress and performance.",
             "section": "Training Record",
@@ -256,9 +263,9 @@ async def read_training_history(request: Request):
     """Training history page"""
     history = load_training_history()
     return templates.TemplateResponse(
+        request,
         "training/history.jinja",
         {
-            "request": request,
             "title": "Training History",
             "description": "Review completed training sessions and recorded results.",
             "section": "Training Record",

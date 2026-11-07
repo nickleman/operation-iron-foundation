@@ -90,20 +90,20 @@ class WorkoutData(BaseModel):
 
 
 class AssessmentRecord(BaseModel):
-    push_ups: int | None = Field(
-        None, alias="pushUps", description="Number of push-ups completed"
+    push_up: int | None = Field(
+        None, alias="pushUp", description="Number of push-ups completed"
     )
-    air_squats: int | None = Field(
-        None, alias="airSquats", description="Number of air squats completed"
+    air_squat: int | None = Field(
+        None, alias="airSquat", description="Number of air squats completed"
     )
-    wall_sits: int | None = Field(
-        None, alias="wallSits", description="Number of wall sits completed"
+    wall_sit: int | None = Field(
+        None, alias="wallSit", description="Number of wall sits completed"
     )
     plank: int | None = Field(
         None, alias="plank", description="Plank duration in seconds"
     )
-    inverted_rows: int | None = Field(
-        None, alias="invertedRows", description="Number of inverted rows completed"
+    inverted_row: int | None = Field(
+        None, alias="invertedRow", description="Number of inverted rows completed"
     )
     row_modifiction: str = Field(
         "standard",
@@ -125,11 +125,11 @@ class AssessmentRecord(BaseModel):
     )
 
     @field_validator(
-        "push_ups",
-        "air_squats",
-        "wall_sits",
+        "push_up",
+        "air_squat",
+        "wall_sit",
         "plank",
-        "inverted_rows",
+        "inverted_row",
         "capacity_rounds",
         "capacity_reps",
         mode="before",
@@ -137,6 +137,11 @@ class AssessmentRecord(BaseModel):
     @classmethod
     def empty_string_to_none(cls, value):
         return None if value == "" else value
+
+    def __getitem__(self, key: str) -> Any | None:
+        key = key.replace('-','_')
+        print(key, getattr(self, key, None))
+        return getattr(self, key, None)
 
 
 class AssessmentData(BaseModel):
@@ -171,10 +176,10 @@ class AssessmentData(BaseModel):
             "assessmentData": {
                 "assessmentId": slug,
                 "assessmentRecord": {
-                    "pushUps": "",
-                    "invertedRows": "",
+                    "pushUp": "",
+                    "invertedRow": "",
                     "rowModification": "Standard",
-                    "airSquats": "",
+                    "airSquat": "",
                     "plank": "",
                     "wallSit": "",
                     "capacityRounds": "",
