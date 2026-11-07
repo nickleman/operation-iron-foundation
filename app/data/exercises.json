@@ -784,7 +784,12 @@
         "progressions": [
             "Rear-Foot-Elevated Split Squat",
             "Goblet Split Squat"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/split-squat.png",
+            "alt": "Demonstration of an split squats",
+            "caption": "Split Squat — Maintain an upright torso and stable stance while lowering the rear knee toward the floor."
+        }
     },
     {
         "number": "14",
@@ -837,7 +842,12 @@
         "progressions": [
             "Single-Leg Calf Raise",
             "Loaded Single-Leg Calf Raise"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/calf-raises.png",
+            "alt": "Demonstration of an calf raises",
+            "caption": "Calf Raises — Lift heels while keeping the weight balanced over the balls of the feet and maintaining control."
+        }
     },
     {
         "number": "15",
@@ -890,7 +900,12 @@
         "progressions": [
             "Lower Support Scapular Pull",
             "Dead Hang on a Pull-Up Bar"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/scapular-pull.png",
+            "alt": "Demonstration of a scapular pull using a stable load-bearing support",
+            "caption": "Scapular Pull — Retract the shoulder blades without bending the elbows, keeping the body aligned and controlled."
+        }
     },
     {
         "number": "16",
@@ -943,7 +958,12 @@
         "progressions": [
             "Single-Leg Wall Sit",
             "Longer Duration Wall Sit"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/wall-sit.png",
+            "alt": "Demonstration of a wall sit with the back flat against a wall and the thighs parallel to the floor",
+            "caption": "Wall Sit — Maintain a controlled position with the back flat against the wall and the thighs parallel to the floor."
+        }
     },
     {
         "number": "17",
@@ -996,7 +1016,12 @@
         "progressions": [
             "Squat Thrust with Push-Up",
             "Continuous Squat Thrust Intervals"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/squat-thrust.png",
+            "alt": "Demonstration of a squat thrust with the hands on the floor and the body in a plank position",
+            "caption": "Squat Thrust — Transition from standing to a plank position and back while maintaining control and rhythm."
+        }
     },
     {
         "number": "18",
