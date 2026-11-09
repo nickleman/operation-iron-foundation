@@ -22,7 +22,7 @@ async def connect_db() -> None:
     global _client
     if _client is not None:
         return
-    _client = AsyncMongoClient(settings.mongo_uri)
+    _client = AsyncMongoClient(settings.mongo_uri, tz_aware=True)
     logger.info(f"Connected to MongoDB, using database '{settings.mongo_db}'")
     # db = _client[settings.mongo_db]
     # await db.bills.create_index("due_date")

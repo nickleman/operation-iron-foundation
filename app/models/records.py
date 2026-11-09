@@ -1,6 +1,7 @@
 import json
 from datetime import date, datetime
 from typing import Any, Literal
+from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel as pydanticBaseModel
 from pydantic import ConfigDict, Field, field_serializer, field_validator
@@ -78,6 +79,20 @@ class WorkoutData(BaseModel):
         if info.context and info.context.get("db"):
             return value
         return value.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+
+    @field_validator("completed_on", mode="before")
+    @classmethod
+    def date_from_str_or_dt(cls, value):
+        if isinstance(value, str):
+            if value == "":
+                return None
+            try:
+                return datetime.strptime(value, "%m/%d/%Y, %I:%M:%S %p").replace(tzinfo=ZoneInfo("America/Detroit"))
+            except ValueError:
+                raise ValueError(
+                    f"Invalid date format: {value}. Expected format: 'MM/DD/YYYY, HH:MM:SS AM/PM'"
+                )
+        return value
 
     def to_datastar(self) -> dict[str, Any]:
         results_data = self.model_dump(by_alias=True)
