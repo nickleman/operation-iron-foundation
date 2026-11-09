@@ -1,9 +1,21 @@
+import json
+from datetime import date, datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel as pydanticBaseModel
-from pydantic import ConfigDict, Field, field_validator
+from pydantic import ConfigDict, Field, field_serializer, field_validator
 
 from app.models.base import PyObjectId
+
+
+# Create a custom JSONEncoder to handle datetime objects
+class DateTimeEncoder(json.JSONEncoder):
+    def default(self, o):
+        if isinstance(o, datetime):
+            return o.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+        if isinstance(o, date):
+            return o.strftime("%-m/%-d/%Y")
+        return super().default(o)
 
 
 class BaseModel(pydanticBaseModel):
@@ -46,6 +58,11 @@ class MissionData(BaseModel):
 class WorkoutData(BaseModel):
     id: PyObjectId | None = Field(None, alias="_id")
     slug: str = Field(..., description="Slug for the workout")
+    completed_on: datetime | None = Field(
+        None,
+        alias="completedOn",
+        description="Date and time when the workout was completed",
+    )
     record_type: Literal["workout"] = Field(
         "workout", description="Type of record, should be 'workout'"
     )
@@ -53,6 +70,14 @@ class WorkoutData(BaseModel):
     mission_data: MissionData = Field(
         ..., alias="mission", description="Mission data for the workout"
     )
+
+    @field_serializer("completed_on")
+    def serialize_dt(self, value: datetime | None, info) -> datetime | str | None:
+        if value is None:
+            return None
+        if info.context and info.context.get("db"):
+            return value
+        return value.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
 
     def to_datastar(self) -> dict[str, Any]:
         results_data = self.model_dump(by_alias=True)
@@ -139,7 +164,7 @@ class AssessmentRecord(BaseModel):
         return None if value == "" else value
 
     def __getitem__(self, key: str) -> Any | None:
-        key = key.replace('-','_')
+        key = key.replace("-", "_")
         print(key, getattr(self, key, None))
         return getattr(self, key, None)
 

@@ -227,6 +227,8 @@ async def read_training_phase(request: Request, phase_number: int):
                 "description": "The page you're looking for doesn't exist.",
             },
         )
+    print(f"{phase.last_workout=}")
+    print(f"{phase.next_workout=}")
 
     return templates.TemplateResponse(
         request,

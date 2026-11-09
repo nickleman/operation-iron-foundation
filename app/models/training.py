@@ -237,8 +237,6 @@ class WorkoutUpdate(BaseModel):
 class Workout(WorkoutBase):
     id: PyObjectId = Field(alias="_id")
 
-    model_config = {"populate_by_name": True}
-
 
 class PhaseBase(BaseModel):
     phase: int = Field(..., gt=0, description="Program phase number")
@@ -258,18 +256,3 @@ class PhaseUpdate(BaseModel):
 
 class Phase(PhaseBase):
     id: PyObjectId = Field(alias="_id")
-
-    model_config = {"populate_by_name": True}
-
-
-class WeekWorkouts(BaseModel):
-    week: int = Field(..., gt=0, description="Phase week number")
-    workouts: list[Workout] = Field(
-        ..., min_length=1, description="Workouts for the week"
-    )
-
-
-class PhaseWithWorkouts(Phase):
-    weeks: list[WeekWorkouts] = Field(
-        ..., min_length=1, description="Weeks with workouts for the phase"
-    )

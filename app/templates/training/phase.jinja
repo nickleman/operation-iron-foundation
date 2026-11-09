@@ -30,7 +30,11 @@
                 <p class="field-label text-muted">Sessions Completed</p>
 
                 <p id="completed-count" class="mt-2 text-4xl font-black text-iron-900">
+                    {% if phase.completed_workouts == 0 %}
                     —
+                    {% else %}
+                    {{ phase.completed_workouts }}
+                    {% endif %}
                 </p>
 
                 <p class="mt-1 text-sm text-muted">
@@ -42,11 +46,11 @@
                 <p class="field-label text-muted">Program Progress</p>
 
                 <p id="progress-percent" class="mt-2 text-4xl font-black text-iron-900">
-                    —
+                    {{ phase.progress }}%
                 </p>
 
                 <div class="mt-3 h-2 bg-khaki-200">
-                    <div id="progress-bar" class="h-full bg-iron-700" style="width: 0%">
+                    <div id="progress-bar" class="h-full bg-iron-700" style="width: {{phase.progress}}%">
                     </div>
                 </div>
             </div>
@@ -55,18 +59,36 @@
                 <p class="field-label text-muted">Current Status</p>
 
                 <p id="mission-status" class="mt-2 text-2xl font-black uppercase text-iron-900">
+                    {% if phase.completed_workouts == 0 %}
                     Ready
+                    {% else %}
+                    In Progress
+                    {% endif %}
                 </p>
 
                 <p id="mission-status-detail" class="mt-1 text-sm text-muted">
+                    {% if phase.completed_workouts == 0 %}
                     Begin the first training session.
+                    {% else %}
+                    {{ phase.completed_workouts }} of {{ phase.total_workouts }} sessions completed.
+                    {% endif %}
                 </p>
 
                 <div id="last-mission" class="mt-4 border-t border-khaki-300 pt-3">
                     <p class="field-label text-muted">Last Mission</p>
 
+                    {% if phase.last_workout is none %}
                     <p id="last-mission-title" class="mt-1 text-sm font-bold text-iron-900">
                         None recorded
+                    </p>
+                    {% else %}
+                    <p id="last-mission-title" class="mt-1 text-sm font-bold text-iron-900">
+                        {{ phase.last_workout.title }}
+                    </p>
+                    <p id="last-mission-date" class="mt-1 text-xs text-muted">
+                        {{ phase.last_workout.workout_data.completed_on.strftime('%B %d, %Y') }}
+                    </p>
+                    {% endif %}
                     </p>
 
                     <p id="last-mission-date" class="mt-1 text-xs text-muted">
@@ -87,10 +109,10 @@
         </h2>
 
         <p id="next-mission" class="mt-2 text-base leading-7 text-muted">
-            Your first training session is ready.
+            Phase {{ phase.next_workout.phase }}, Week {{ phase.next_workout.week }}, Day {{ phase.next_workout.day }}: {{ phase.next_workout.title }}
         </p>
 
-        <a id="next-mission-link" href="/training/{{phase.weeks[0].workouts[0].slug}}/" class="mt-4 inline-block bg-iron-900 px-5 py-3
+        <a id="next-mission-link" href="/training/{{phase.next_workout.slug}}/" class="mt-4 inline-block bg-iron-900 px-5 py-3
                  text-sm font-bold uppercase tracking-wider
                  text-white transition hover:bg-iron-700">
             Begin Training
@@ -156,10 +178,25 @@
                                     </h4>
                                 </div>
 
+                                {% if workout.workout_data and
+                                workout.workout_data.mission_data.completed %}
+                                <span data-workout-status class="shrink-0 border border-iron-700
+                                    bg-iron-700 px-2 py-1 text-[0.65rem]
+                                    font-bold uppercase tracking-wider text-white">
+                                    Completed
+                                </span>
+                                {% elif workout.slug == phase.next_workout.slug %}
+                                <span data-workout-status class="shrink-0 border border-iron-700
+                                    bg-iron-900 px-2 py-1 text-[0.65rem]
+                                    font-bold uppercase tracking-wider text-white">
+                                    Next Mission
+                                </span>
+                                {% else %}
                                 <span data-workout-status
                                     class="shrink-0 border border-khaki-400 px-2 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-muted">
                                     Pending
                                 </span>
+                                {% endif %}
                             </div>
 
                             <p class="mt-2 text-muted">

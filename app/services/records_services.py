@@ -1,4 +1,5 @@
 from collections.abc import Iterable
+from datetime import UTC, datetime
 
 from pymongo.asynchronous.database import AsyncDatabase
 
@@ -21,9 +22,14 @@ async def get_workout_data_by_slug(db: AsyncDatabase, slug: str) -> WorkoutData 
 
 
 async def save_workout_data(db: AsyncDatabase, workout_data: WorkoutData) -> None:
+    workout_data.completed_on = (
+        datetime.now(tz=UTC)
+        if workout_data.completed_on is None
+        else workout_data.completed_on
+    )
     filter_criteria = {"slug": workout_data.slug, "record_type": "workout"}
     await db[RECORDS_COLLECTION].update_one(
-        filter_criteria, {"$set": workout_data.model_dump()}, upsert=True
+        filter_criteria, {"$set": workout_data.model_dump(context={"db": True})}, upsert=True
     )
 
 
@@ -74,7 +80,9 @@ async def clear_assessment_data(db: AsyncDatabase, slug: str) -> None:
     await db.records.delete_one(filter_criteria)
 
 
-async def get_assessment_data_by_slugs(db, slugs: Iterable[str]) -> dict[str, AssessmentData]:
+async def get_assessment_data_by_slugs(
+    db, slugs: Iterable[str]
+) -> dict[str, AssessmentData]:
     """
     Get all assessment records from the database by slug values in a list.
     Args:

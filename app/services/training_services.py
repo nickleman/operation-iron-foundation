@@ -5,8 +5,9 @@ from pymongo.asynchronous.database import AsyncDatabase
 from app.models.assessment import Assessment
 from app.models.exercise import Exercise
 from app.models.records import AssessmentData
-from app.models.training import Phase, PhaseWithWorkouts, PrescriptionType, Workout
+from app.models.training import Phase, PrescriptionType, Workout
 from app.services import assessment_services, exercise_services, records_services
+from app.views.training import PhaseWithWorkouts
 
 
 async def get_all_workouts(db):
@@ -147,6 +148,29 @@ async def get_phase_with_workouts(db, phase_number: int) -> Phase | None:
                     {"$match": {"$expr": {"$eq": ["$phase", "$$phaseId"]}}},
                     # Sort individual trainings by day
                     {"$sort": {"day": 1}},
+                    # Attach the matching workout record (if any) from records
+                    {
+                        "$lookup": {
+                            "from": "records",
+                            "let": {"workoutSlug": "$slug"},
+                            "pipeline": [
+                                {
+                                    "$match": {
+                                        "$expr": {
+                                            "$and": [
+                                                {"$eq": ["$record_type", "workout"]},
+                                                {"$eq": ["$slug", "$$workoutSlug"]},
+                                            ]
+                                        }
+                                    }
+                                },
+                                {"$limit": 1},
+                            ],
+                            "as": "workout_data",
+                        }
+                    },
+                    # Turn the 0-or-1 element array into a single object (or null)
+                    {"$set": {"workout_data": {"$first": "$workout_data"}}},
                     # Group by week
                     {"$group": {"_id": "$week", "workouts": {"$push": "$$ROOT"}}},
                     # Clean up the keys: rename _id to week
@@ -162,7 +186,32 @@ async def get_phase_with_workouts(db, phase_number: int) -> Phase | None:
     # Execute the aggregation on the phases collection
     cursor = await db.phases.aggregate(pipeline)
     results = await cursor.to_list(length=1)  # Get the first result
-    return PhaseWithWorkouts(**results[0]) if results else None
+    phase = PhaseWithWorkouts(**results[0]) if results else None
+    if phase is None:
+        return None
+    # Flatten all workouts into a single sequence
+    all_workouts = [workout for week in phase.weeks for workout in week.workouts]
+    phase.total_workouts = len(all_workouts)
+    phase.completed_workouts = sum(
+        1
+        for workout in all_workouts
+        if workout.workout_data and workout.workout_data.mission_data.completed
+    )
+    phase.progress = (
+        min(100, round(phase.completed_workouts / phase.total_workouts * 100))
+        if phase.total_workouts > 0
+        else 0
+    )
+    for workout in all_workouts:
+        if phase.next_workout is None and (
+            workout.workout_data is None
+            or not workout.workout_data.mission_data.completed
+        ):
+            phase.next_workout = workout
+        if workout.workout_data and workout.workout_data.mission_data.completed:
+            phase.last_workout = workout
+
+    return phase
 
 
 async def get_assessment_by_workout(db, workout: Workout) -> Assessment | None:
