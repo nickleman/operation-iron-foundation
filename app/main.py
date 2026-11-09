@@ -186,7 +186,6 @@ async def read_training_detail(request: Request, slug: str):
             assessment_data = AssessmentData.create_default(assessment.slug)
     else:
         assessment_data = None
-    print(assessment_data)
 
     prev_workout, next_workout = await training_services.get_prev_and_next_workouts(
         db, workout
@@ -227,8 +226,6 @@ async def read_training_phase(request: Request, phase_number: int):
                 "description": "The page you're looking for doesn't exist.",
             },
         )
-    print(f"{phase.last_workout=}")
-    print(f"{phase.next_workout=}")
 
     return templates.TemplateResponse(
         request,

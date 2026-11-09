@@ -260,8 +260,6 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
                     )
                     assessment_cache[assessment_ids] = assessment
 
-                print(f"{assessment=}")
-
                 # If no basis assessment is found, set the exercise target to the
                 # minimum value and mark it as authored
                 if assessment is None:
@@ -269,23 +267,18 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
                     exercise.type = PrescriptionType.authored
                     continue
                 basis_result = assessment.assessment_record[basis.exercise]
-                print(f"{basis_result=}")
                 if basis_result is None:
                     exercise.target = basis.min
                     exercise.type = PrescriptionType.authored
                     continue
 
                 rounding_step = basis.round or 1
-                print(f"{rounding_step=}")
                 raw = (basis_result if basis_result else 0) * basis.percent / 100
-                print(f"{raw=}")
                 # Use floor tom mimick javascripts always round .5 up.
                 rounded = math.floor(raw / rounding_step + 0.5) * rounding_step
-                print(f"{rounded=}")
                 clamped = int(
                     max(min(rounded, basis.max if basis.max else math.inf), basis.min)
                 )
-                print(f"{clamped=}")
 
                 exercise.target = clamped
                 exercise.type = (

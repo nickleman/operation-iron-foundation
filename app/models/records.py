@@ -165,7 +165,6 @@ class AssessmentRecord(BaseModel):
 
     def __getitem__(self, key: str) -> Any | None:
         key = key.replace("-", "_")
-        print(key, getattr(self, key, None))
         return getattr(self, key, None)
 
 

@@ -25,8 +25,6 @@ async def record_training_results(signals: ReadSignals):
             )
         )
 
-    print(signals)
-
     workout_data = WorkoutData.from_datastar(signals)
 
     current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
@@ -43,8 +41,6 @@ async def record_training_results(signals: ReadSignals):
     # Save the workout data to the database
     db = get_database()
     await records_services.save_workout_data(db, workout_data)
-
-    print(workout_data.to_datastar())
 
     return DatastarResponse(
         ServerSentEventGenerator.patch_signals(workout_data.to_datastar())
@@ -93,8 +89,6 @@ async def record_asessment_results(request: Request, signals: ReadSignals):
             )
         )
 
-    print(signals)
-
     assessment_data = AssessmentData.from_datastar(signals)
 
     current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
@@ -110,8 +104,6 @@ async def record_asessment_results(request: Request, signals: ReadSignals):
     db = get_database()
     await records_services.save_assessment_data(db, assessment_data)
 
-    print(assessment_data.to_datastar())
-
     return DatastarResponse(
         ServerSentEventGenerator.patch_signals(assessment_data.to_datastar())
     )
@@ -119,7 +111,6 @@ async def record_asessment_results(request: Request, signals: ReadSignals):
 
 @results_router.post("/clear/assessment", response_class=StreamingResponse)
 async def clear_asessment_results(signals: ReadSignals):
-    print(signals)
     if signals is None or "assessmentData" not in signals:
         return DatastarResponse(
             ServerSentEventGenerator.patch_signals(
@@ -138,7 +129,6 @@ async def clear_asessment_results(signals: ReadSignals):
     assessment_data["uiData"]["completionText"] = ""
     assessment_data["uiData"]["recordSavedText"] = "Record cleared"
 
-    print(assessment_data)
     # Delete the workout data from the database
     db = get_database()
     await records_services.clear_assessment_data(db, slug)
