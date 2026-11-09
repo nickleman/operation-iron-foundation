@@ -4,6 +4,7 @@ from pymongo.asynchronous.database import AsyncDatabase
 
 from app.models.assessment import Assessment
 from app.models.exercise import Exercise
+from app.models.records import AssessmentData
 from app.models.training import Phase, PhaseWithWorkouts, PrescriptionType, Workout
 from app.services import assessment_services, exercise_services, records_services
 
@@ -185,26 +186,31 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
         basis_workout: The basis workout to adjust from.
     """
     # Adjust the blocks
+    assessment_cache: dict[tuple[str, ...], AssessmentData | None] = {}
     for block in workout.blocks:
         for exercise in block.exercises:
             basis = exercise.basis
-            print(f"{basis=}")
             if basis:
-                assessment_id = (
-                    basis.prefer_assessment_id
-                    if basis.prefer_assessment_id
-                    else basis.assessment_id
-                    if basis.assessment_id
-                    else None
+                assessment_ids = tuple(
+                    i
+                    for i in (basis.prefer_assessment_id, basis.assessment_id)
+                    if i is not None
                 )
-                print(f"{assessment_id=}")
-                assessment = (
-                    await records_services.get_assessment_data_by_slug(
-                        db, assessment_id
+                if assessment_ids in assessment_cache:
+                    assessment = assessment_cache[assessment_ids]
+                else:
+                    assessments = await records_services.get_assessment_data_by_slugs(
+                        db, assessment_ids
                     )
-                    if assessment_id
-                    else None
-                )
+                    assessment = (
+                        assessments[assessment_ids[0]]
+                        if assessment_ids[0] in assessment_ids
+                        else assessments[assessment_ids[1]]
+                        if assessment_ids[1] in assessment_ids
+                        else None
+                    )
+                    assessment_cache[assessment_ids] = assessment
+
                 print(f"{assessment=}")
 
                 # If no basis assessment is found, set the exercise target to the
@@ -224,7 +230,8 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
                 print(f"{rounding_step=}")
                 raw = (basis_result if basis_result else 0) * basis.percent / 100
                 print(f"{raw=}")
-                rounded = round(raw / rounding_step) * rounding_step
+                # Use floor tom mimick javascripts always round .5 up.
+                rounded = math.floor(raw / rounding_step + 0.5) * rounding_step
                 print(f"{rounded=}")
                 clamped = int(
                     max(min(rounded, basis.max if basis.max else math.inf), basis.min)
@@ -237,6 +244,8 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
                     if basis_result
                     else PrescriptionType.authored
                 )
-                exercise.scaling_info = f" · scaled from your {exercise.exercise} result ({basis_result})"
+                exercise.scaling_info = (
+                    f" · scaled from your {exercise.exercise} result ({basis_result})"
+                )
 
     return workout
