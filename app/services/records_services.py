@@ -22,14 +22,11 @@ async def get_workout_data_by_slug(db: AsyncDatabase, slug: str) -> WorkoutData 
 
 
 async def save_workout_data(db: AsyncDatabase, workout_data: WorkoutData) -> None:
-    workout_data.completed_on = (
-        datetime.now(tz=UTC)
-        if workout_data.completed_on is None
-        else workout_data.completed_on
-    )
     filter_criteria = {"slug": workout_data.slug, "record_type": "workout"}
     await db[RECORDS_COLLECTION].update_one(
-        filter_criteria, {"$set": workout_data.model_dump(context={"db": True})}, upsert=True
+        filter_criteria,
+        {"$set": workout_data.model_dump(context={"db": True})},
+        upsert=True,
     )
 
 
@@ -71,7 +68,9 @@ async def save_assessment_data(
 ) -> None:
     filter_criteria = {"slug": assessment_data.slug, "record_type": "assessment"}
     await db.records.update_one(
-        filter_criteria, {"$set": assessment_data.model_dump()}, upsert=True
+        filter_criteria,
+        {"$set": assessment_data.model_dump(context={"db": True})},
+        upsert=True,
     )
 
 

@@ -907,9 +907,6 @@ html {
   .accent-iron-900 {
     accent-color: var(--color-iron-900);
   }
-  .opacity-0 {
-    opacity: 0%;
-  }
   .opacity-60 {
     opacity: 60%;
   }

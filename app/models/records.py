@@ -1,22 +1,41 @@
-import json
-from datetime import date, datetime
-from typing import Any, Literal
+from datetime import datetime
+from typing import Annotated, Any, Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel as pydanticBaseModel
-from pydantic import ConfigDict, Field, field_serializer, field_validator
+from pydantic import (
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    PlainSerializer,
+    field_validator,
+)
 
 from app.models.base import PyObjectId
 
 
-# Create a custom JSONEncoder to handle datetime objects
-class DateTimeEncoder(json.JSONEncoder):
-    def default(self, o):
-        if isinstance(o, datetime):
-            return o.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
-        if isinstance(o, date):
-            return o.strftime("%-m/%-d/%Y")
-        return super().default(o)
+# Create validators and serializers for datetime classes
+def date_from_str_or_dt(value):
+    if isinstance(value, str):
+        if value == "":
+            return None
+        try:
+            return datetime.strptime(value, "%m/%d/%Y, %I:%M:%S %p").replace(
+                tzinfo=ZoneInfo("America/Detroit")
+            )
+        except ValueError:
+            raise ValueError(
+                f"Invalid date format: {value}. Expected format: 'MM/DD/YYYY, HH:MM:SS AM/PM'"
+            )
+    return value
+
+
+def serialize_dt(value: datetime | None, info) -> datetime | str | None:
+    if value is None:
+        return None
+    if info.context and info.context.get("db"):
+        return value
+    return value.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
 
 
 class BaseModel(pydanticBaseModel):
@@ -59,7 +78,14 @@ class MissionData(BaseModel):
 class WorkoutData(BaseModel):
     id: PyObjectId | None = Field(None, alias="_id")
     slug: str = Field(..., description="Slug for the workout")
-    completed_on: datetime | None = Field(
+    completed_on: (
+        Annotated[
+            datetime,
+            PlainSerializer(serialize_dt),
+            BeforeValidator(date_from_str_or_dt),
+        ]
+        | None
+    ) = Field(
         None,
         alias="completedOn",
         description="Date and time when the workout was completed",
@@ -71,28 +97,6 @@ class WorkoutData(BaseModel):
     mission_data: MissionData = Field(
         ..., alias="mission", description="Mission data for the workout"
     )
-
-    @field_serializer("completed_on")
-    def serialize_dt(self, value: datetime | None, info) -> datetime | str | None:
-        if value is None:
-            return None
-        if info.context and info.context.get("db"):
-            return value
-        return value.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
-
-    @field_validator("completed_on", mode="before")
-    @classmethod
-    def date_from_str_or_dt(cls, value):
-        if isinstance(value, str):
-            if value == "":
-                return None
-            try:
-                return datetime.strptime(value, "%m/%d/%Y, %I:%M:%S %p").replace(tzinfo=ZoneInfo("America/Detroit"))
-            except ValueError:
-                raise ValueError(
-                    f"Invalid date format: {value}. Expected format: 'MM/DD/YYYY, HH:MM:SS AM/PM'"
-                )
-        return value
 
     def to_datastar(self) -> dict[str, Any]:
         results_data = self.model_dump(by_alias=True)
@@ -188,6 +192,18 @@ class AssessmentData(BaseModel):
     slug: str = Field(..., alias="assessmentId", description="Slug for the assessment")
     record_type: Literal["assessment"] = Field(
         "assessment", description="Type of record, should be 'assessment'"
+    )
+    completed_on: (
+        Annotated[
+            datetime,
+            PlainSerializer(serialize_dt),
+            BeforeValidator(date_from_str_or_dt),
+        ]
+        | None
+    ) = Field(
+        None,
+        alias="completedOn",
+        description="Date and time when the assessment was completed",
     )
     ui_data: UiData = Field(
         ..., alias="uiData", description="UI data for the assessment"

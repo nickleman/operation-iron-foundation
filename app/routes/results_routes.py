@@ -27,9 +27,13 @@ async def record_training_results(signals: ReadSignals):
 
     workout_data = WorkoutData.from_datastar(signals)
 
-    current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
-        "%-m/%-d/%Y, %-I:%M:%S %p"
+    current_datetime = datetime.now(ZoneInfo("America/Detroit"))
+    workout_data.completed_on = (
+        current_datetime
+        if workout_data.completed_on is None
+        else workout_data.completed_on
     )
+    current_time = current_datetime.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
 
     # Datastar routes require an SSE response, so yield an empty signal update or event
     workout_data.ui_data.data_saved = True
@@ -91,9 +95,13 @@ async def record_asessment_results(request: Request, signals: ReadSignals):
 
     assessment_data = AssessmentData.from_datastar(signals)
 
-    current_time = datetime.now(ZoneInfo("America/Detroit")).strftime(
-        "%-m/%-d/%Y, %-I:%M:%S %p"
+    current_datetime = datetime.now(ZoneInfo("America/Detroit"))
+    assessment_data.completed_on = (
+        current_datetime
+        if assessment_data.completed_on is None
+        else assessment_data.completed_on
     )
+    current_time = current_datetime.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
 
     # Datastar routes require an SSE response, so yield an empty signal update or event
     assessment_data.ui_data.data_saved = True
