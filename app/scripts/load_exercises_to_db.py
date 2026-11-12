@@ -39,6 +39,8 @@ async def save_exercises_to_db():
     exercises = convert_to_exercise_classes(exercises)
     await connect_db()  # Ensure the database connection is established
     db = get_database()
+    # Drop the existing exercises
+    await db.exercises.drop()
     # Insert exercises into the database
     await db.exercises.insert_many([x.model_dump() for x in exercises])
     await close_db()  # Close the database connection

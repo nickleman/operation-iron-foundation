@@ -1074,7 +1074,12 @@
         "progressions": [
             "Arms-Extended Back Extension",
             "Longer Hold Back Extension"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/prone-back-extensions.png",
+            "alt": "Demonstration of a properly performed prone back extension.",
+            "caption": "Prone Back Extension - Build lower back strength and postural endurance"
+        }
     },
     {
         "number": "19",
@@ -1127,6 +1132,11 @@
         "progressions": [
             "Arms-Overhead Hollow Hold",
             "Hollow Rock"
-        ]
+        ],
+        "illustration": {
+            "src": "/illustrations/exercises/hollow-hold.png",
+            "alt": "Demonstration of a properly performed hollow hold",
+            "caption": "Hollow Hold - Build core stability and body control"
+        }
     }
 ]
