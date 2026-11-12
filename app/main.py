@@ -8,14 +8,12 @@ import jinja_partials
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 
 from app.config import settings
 from app.database import close_db, connect_db, get_database
-from app.models.exercise import ExerciseBase
 from app.models.records import AssessmentData, WorkoutData
-from app.routes import results_routes  # , exercise_routes, training_routes
-from app.services import exercise_services, records_services, training_services
+from app.resources import templates
+from app.routes import exercise_routes, results_routes  # , training_routes
 
 
 @asynccontextmanager
@@ -31,7 +29,6 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
-templates = Jinja2Templates(directory="app/templates")
 jinja_partials.register_fastapi_extensions(app, templates)
 
 # Mount static files
@@ -39,16 +36,7 @@ app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 # Add routes
 app.include_router(results_routes.results_router)
-
-
-# Load exercise data
-async def load_exercises() -> list[ExerciseBase]:
-    """Load exercises data from JSON file"""
-    db = get_database()
-    exercises = await exercise_services.get_all_exercises(db)
-    if exercises:
-        return exercises
-    return []
+app.include_router(exercise_routes.exercise_router)
 
 
 # Load training data
@@ -67,7 +55,6 @@ def load_training_bests():
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
     """Home page"""
-    exercises = await load_exercises()
     return templates.TemplateResponse(
         request,
         "index.jinja",
@@ -75,59 +62,6 @@ async def read_root(request: Request):
             "title": "Home",
             "description": "Operation Iron Foundation military-style bodyweight training system.",
             "section": "Command Headquarters",
-            "exercises": exercises,
-        },
-    )
-
-
-@app.get("/exercise/", response_class=HTMLResponse)
-async def read_exercise_index(request: Request):
-    """Exercise encyclopedia index page"""
-    exercises = await load_exercises()
-    return templates.TemplateResponse(
-        request,
-        "exercise/index.jinja",
-        {
-            "title": "Exercise Encyclopedia",
-            "description": "Field manual exercise reference for Operation Iron Foundation.",
-            "section": "Exercise Encyclopedia",
-            "number": "00",
-            "exercises": exercises,
-        },
-    )
-
-
-@app.get("/exercise/{slug}/", response_class=HTMLResponse)
-async def read_exercise_detail(request: Request, slug: str):
-    """Individual exercise detail page"""
-    exercises = await load_exercises()
-    # Find the exercise with matching slug
-    index, exercise = next(
-        ((i, ex) for i, ex in enumerate(exercises) if ex.slug == slug),
-        (None, None),
-    )
-
-    if not exercise or index is None:
-        # Return 404 if not found
-        return templates.TemplateResponse(
-            request,
-            "404.jinja",
-            {
-                "title": "Page Not Found",
-                "description": "The page you're looking for doesn't exist.",
-            },
-        )
-
-    return templates.TemplateResponse(
-        request,
-        "exercise/detail.jinja",
-        {
-            "title": exercise.name,
-            "description": f"Exercise reference for {exercise.name} in Operation Iron Foundation.",
-            "section": "Exercise Encyclopedia",
-            "exercise": exercise,
-            "previous": exercises[index - 1] if index else None,
-            "next": exercises[index + 1] if index < len(exercises) - 1 else None,
         },
     )
 
