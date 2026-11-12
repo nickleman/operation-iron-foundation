@@ -83,18 +83,36 @@ async def get_prev_and_next_workouts(
     prev_workout = await db["workouts"].find_one(
         {
             "phase": current_workout.phase,
-            "week": current_workout.week,
-            "day": {"$lt": current_workout.day},
+            "$or": [
+                # 1. Earlier day in the SAME week
+                {
+                    "week": current_workout.week,
+                    "day": {"$lt": current_workout.day},
+                },
+                # 2. Any day in an EARLIER week of this phase
+                {
+                    "week": {"$lt": current_workout.week},
+                },
+            ],
         },
-        sort=[("day", -1)],
+        sort=[("week", -1), ("day", -1)],
     )
     next_workout = await db["workouts"].find_one(
         {
             "phase": current_workout.phase,
-            "week": current_workout.week,
-            "day": {"$gt": current_workout.day},
+            "$or": [
+                # 1. Later day in the SAME week
+                {
+                    "week": current_workout.week,
+                    "day": {"$gt": current_workout.day},
+                },
+                # 2. Any day in a SUBSEQUENT week of this phase
+                {
+                    "week": {"$gt": current_workout.week},
+                },
+            ],
         },
-        sort=[("day", 1)],
+        sort=[("week", 1), ("day", 1)],
     )
     return (
         Workout(**prev_workout) if prev_workout else None,
