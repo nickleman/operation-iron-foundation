@@ -14,6 +14,7 @@ from app.database import close_db, connect_db, get_database
 from app.models.records import AssessmentData, WorkoutData
 from app.resources import templates
 from app.routes import exercise_routes, results_routes  # , training_routes
+from app.services import records_services, training_services
 
 
 @asynccontextmanager
