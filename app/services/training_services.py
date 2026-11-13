@@ -309,3 +309,16 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
                 )
 
     return workout
+
+
+# Load training data
+def load_training_history():
+    """Load training history data"""
+    # This is a mock implementation - in a real app this would load from a database
+    return []
+
+
+def load_training_bests():
+    """Load personal bests data"""
+    # This is a mock implementation - in a real app this would load from a database
+    return {"pushUpBest": "50", "airSquatBest": "30", "plankBest": "2:45"}
