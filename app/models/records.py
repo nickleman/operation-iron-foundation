@@ -1,5 +1,6 @@
+from collections.abc import Mapping
 from datetime import datetime
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, TypeVar
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel as pydanticBaseModel
@@ -12,6 +13,39 @@ from pydantic import (
 )
 
 from app.models.base import PyObjectId
+
+# Create a helper funciton for nested dictionary merging
+K = TypeVar("K")
+
+def deep_dict_merge[K](base:Mapping[K, Any], other:Mapping[K, Any]) -> dict[K, Any]:
+    """Recursively merge two dicts, letting ``other`` override ``base``.
+
+    A value in ``other`` replaces the value in ``base`` for the same key,
+    unless it is ``None``. Then the value from ``base`` is kept. When both
+    values for a key are dicts, they are merged recursively by the same
+    rule. Neither input is modified.
+
+    Args:
+        base: The starting dictionary.
+        other: The dictionary whose non-None values take precedence.
+
+    Returns:
+        A new dict containing the merged result.
+
+    Notes:
+        A key that exists only in ``other`` and is set to ``None`` is
+        left out of the result.
+    """
+
+    merged: dict[K, Any] = dict(base)
+    for k, v in other.items():
+        if v is None:
+            continue
+        if isinstance(v, dict) and isinstance(merged.get(k), dict):
+            merged[k] = deep_dict_merge(merged[k], v)
+        else:
+            merged[k] = v
+    return merged
 
 
 # Create validators and serializers for datetime classes
@@ -248,3 +282,17 @@ class AssessmentData(BaseModel):
                 },
             }
         }
+
+    def db_dump(self) -> dict[str, Any]:
+        """Dump the model data for database storage, excluding None values."""
+        return self.model_dump(exclude_none=True, context={"db": True})
+
+    def merge(self, other: "AssessmentData") -> "AssessmentData":
+        """Merge another AssessmentData into this one, preferring non-None values from this one."""
+
+        this_data = self.db_dump()
+        other_data = other.db_dump()
+
+        merged_data = deep_dict_merge(other_data, this_data)
+
+        return AssessmentData(**merged_data)

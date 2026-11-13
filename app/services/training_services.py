@@ -269,13 +269,15 @@ async def adjust_workout_from_basis(db: AsyncDatabase, workout: Workout) -> Work
                     assessments = await records_services.get_assessment_data_by_slugs(
                         db, assessment_ids
                     )
-                    assessment = (
-                        assessments[assessment_ids[0]]
-                        if assessment_ids[0] in assessment_ids
-                        else assessments[assessment_ids[1]]
-                        if assessment_ids[1] in assessment_ids
-                        else None
-                    )
+                    preferred_assessment = assessments.get(basis.prefer_assessment_id)
+                    alternate_assessment = assessments.get(basis.assessment_id)
+                    assessment = None
+                    if preferred_assessment:
+                        assessment = preferred_assessment
+                        if alternate_assessment:
+                            assessment = assessment.merge(alternate_assessment)
+                    elif alternate_assessment:
+                        assessment = alternate_assessment
                     assessment_cache[assessment_ids] = assessment
 
                 # If no basis assessment is found, set the exercise target to the

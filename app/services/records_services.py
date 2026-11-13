@@ -1,5 +1,4 @@
 from collections.abc import Iterable
-from datetime import UTC, datetime
 
 from pymongo.asynchronous.database import AsyncDatabase
 
