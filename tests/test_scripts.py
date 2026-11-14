@@ -1,0 +1,195 @@
+"""Tests for the seed loaders in ``app/scripts``, run against ``fake_db``.
+
+The loaders read ``app/data/...`` relative to the working directory, so tests
+chdir to the repository root. Each module's ``connect_db``/``close_db`` names are
+replaced with async no-ops (the real ``close_db`` would reset the installed fake
+client); ``get_database`` still resolves to ``fake_db``.
+"""
+
+from collections.abc import Awaitable, Callable
+from pathlib import Path
+from types import ModuleType
+from typing import Any
+
+import pytest
+
+from app.scripts import (
+    add_assessments_to_db,
+    add_phases_to_db,
+    load_exercises_to_db,
+    load_workouts_to_db,
+)
+from tests.fakes.mongo import FakeAsyncDatabase
+from tests.helpers import DATA_DIR, load_seed_json
+
+REPO_ROOT = DATA_DIR.parent.parent
+
+
+@pytest.fixture(autouse=True)
+def _repo_cwd(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(REPO_ROOT)
+
+
+@pytest.fixture
+def stub_connection(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Replace connect/close in every loader module; returns the call log."""
+    calls: list[str] = []
+
+    def make(name: str) -> Callable[[], Awaitable[None]]:
+        async def noop() -> None:
+            calls.append(name)
+
+        return noop
+
+    for module in (
+        add_assessments_to_db,
+        add_phases_to_db,
+        load_exercises_to_db,
+        load_workouts_to_db,
+    ):
+        monkeypatch.setattr(module, "connect_db", make("connect"))
+        monkeypatch.setattr(module, "close_db", make("close"))
+    return calls
+
+
+async def test_save_assessments_inserts_all_seed_assessments(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    await add_assessments_to_db.save_assessments_to_db()
+    seed = load_seed_json("assessments")
+    docs = list(fake_db.sync.assessments.find())
+    assert len(docs) == len(seed)
+    assert {d["slug"] for d in docs} == {a["id"] for a in seed}
+    assert stub_connection == ["connect", "close"]
+    assert f"Inserted {len(seed)} assessments" in capsys.readouterr().out
+
+
+async def test_save_phases_inserts_all_seed_phases(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    await add_phases_to_db.save_workouts_to_db()
+    seed = load_seed_json("phases")
+    docs = list(fake_db.sync.phases.find())
+    assert sorted(d["phase"] for d in docs) == sorted(p["phase"] for p in seed)
+    assert stub_connection == ["connect", "close"]
+    assert f"Inserted {len(seed)} phases" in capsys.readouterr().out
+
+
+async def test_save_workouts_inserts_all_three_phases(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    await load_workouts_to_db.save_workouts_to_db()
+    expected = sum(len(load_seed_json(f"phase-{n}")) for n in (1, 2, 3))
+    assert fake_db.sync.workouts.count_documents({}) == expected
+    for n in (1, 2, 3):
+        assert fake_db.sync.workouts.count_documents({"phase": n}) == len(
+            load_seed_json(f"phase-{n}")
+        )
+    assert stub_connection == ["connect", "close"]
+    assert f"Inserted {expected} workouts" in capsys.readouterr().out
+
+
+async def test_save_exercises_replaces_existing_and_flattens_steps(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    fake_db.sync.exercises.insert_one({"slug": "stale"})
+    await load_exercises_to_db.save_exercises_to_db()
+    seed = load_seed_json("exercises")
+    docs = list(fake_db.sync.exercises.find())
+    assert len(docs) == len(seed)
+    assert fake_db.sync.exercises.count_documents({"slug": "stale"}) == 0
+    assert all(isinstance(step, str) for d in docs for step in d["setup"])
+    assert stub_connection == ["connect", "close"]
+    assert f"Inserted {len(seed)} exercises" in capsys.readouterr().out
+
+
+def test_modify_exercises_flattens_and_drops_falsy_steps() -> None:
+    exercises: list[dict[str, Any]] = [
+        {"setup": [{"description": "a"}, None, {"description": "b"}]},
+        {"execution": [{"description": "x"}]},
+    ]
+    load_exercises_to_db.modify_exercises(exercises)
+    assert exercises == [
+        {"setup": ["a", "b"], "execution": []},
+        {"setup": [], "execution": ["x"]},
+    ]
+
+
+def test_convert_to_exercise_classes_validates_seed() -> None:
+    raw = load_seed_json("exercises")
+    load_exercises_to_db.modify_exercises(raw)
+    models = load_exercises_to_db.convert_to_exercise_classes(raw)
+    assert [m.slug for m in models] == [e["slug"] for e in raw]
+
+
+def test_convert_to_workout_classes_validates_seed() -> None:
+    raw = load_seed_json("phase-1")
+    models = load_workouts_to_db.convert_to_workout_classes(raw)
+    assert [m.slug for m in models] == [w["slug"] for w in raw]
+
+
+def test_load_assessments_and_phases_parse_seed() -> None:
+    assert len(add_assessments_to_db.load_assessments_data()) == len(
+        load_seed_json("assessments")
+    )
+    assert len(add_phases_to_db.load_all_phase_data()) == len(load_seed_json("phases"))
+
+
+@pytest.mark.parametrize(
+    "loader",
+    [add_assessments_to_db.load_json_data, add_phases_to_db.load_json_data],
+)
+def test_json_loaders_missing_file_returns_empty_list(
+    loader: Callable[[str], list[dict[str, Any]]], tmp_path: Path
+) -> None:
+    assert loader(str(tmp_path / "missing.json")) == []
+
+
+def test_json_loaders_read_existing_file(tmp_path: Path) -> None:
+    path = tmp_path / "data.json"
+    path.write_text('[{"a": 1}]')
+    assert add_assessments_to_db.load_json_data(str(path)) == [{"a": 1}]
+    assert add_phases_to_db.load_json_data(str(path)) == [{"a": 1}]
+    assert load_workouts_to_db.load_workouts(str(path)) == [{"a": 1}]
+
+
+def test_load_workouts_missing_file_returns_empty_list(tmp_path: Path) -> None:
+    assert load_workouts_to_db.load_workouts(str(tmp_path / "missing.json")) == []
+
+
+def test_load_all_workouts_concatenates_phases() -> None:
+    slugs = [w["slug"] for w in load_workouts_to_db.load_all_workouts()]
+    assert slugs == [w["slug"] for n in (1, 2, 3) for w in load_seed_json(f"phase-{n}")]
+
+
+def test_load_exercises_missing_file_returns_empty_list(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)  # relative app/data/exercises.json no longer exists
+    assert load_exercises_to_db.load_exercises() == []
+
+
+def test_load_exercises_reads_seed() -> None:
+    assert len(load_exercises_to_db.load_exercises()) == len(
+        load_seed_json("exercises")
+    )
+
+
+def test_all_loader_modules_are_covered() -> None:
+    modules: list[ModuleType] = [
+        add_assessments_to_db,
+        add_phases_to_db,
+        load_exercises_to_db,
+        load_workouts_to_db,
+    ]
+    on_disk = {p.stem for p in (REPO_ROOT / "app" / "scripts").glob("*.py")}
+    on_disk.discard("__init__")
+    assert on_disk == {m.__name__.rsplit(".", 1)[1] for m in modules}

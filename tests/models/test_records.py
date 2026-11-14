@@ -1,0 +1,404 @@
+"""Tests for ``app.models.records``."""
+
+import copy
+from datetime import datetime
+from typing import Any
+from zoneinfo import ZoneInfo
+
+import pytest
+from bson import ObjectId
+from pydantic import ValidationError
+
+from app.models.records import (
+    AssessmentData,
+    AssessmentRecord,
+    MissionData,
+    UiData,
+    WorkoutData,
+    date_from_str_or_dt,
+    deep_dict_merge,
+    serialize_dt,
+)
+
+DETROIT = ZoneInfo("America/Detroit")
+
+
+class _Info:
+    """Minimal stand-in for pydantic's ``SerializationInfo``."""
+
+    def __init__(self, context: dict[str, Any] | None) -> None:
+        self.context = context
+
+
+# --------------------------------------------------------------------------- #
+# deep_dict_merge
+# --------------------------------------------------------------------------- #
+
+
+def test_merge_override_and_new_keys() -> None:
+    assert deep_dict_merge({"a": 1, "b": 2}, {"b": 3, "c": 4}) == {
+        "a": 1,
+        "b": 3,
+        "c": 4,
+    }
+
+
+def test_merge_none_keeps_base() -> None:
+    assert deep_dict_merge({"a": 1}, {"a": None}) == {"a": 1}
+
+
+def test_merge_none_only_key_is_dropped() -> None:
+    assert deep_dict_merge({"a": 1}, {"b": None}) == {"a": 1}
+
+
+def test_merge_falsy_non_none_overrides() -> None:
+    assert deep_dict_merge({"a": 1, "b": "x"}, {"a": 0, "b": ""}) == {"a": 0, "b": ""}
+
+
+def test_merge_nested_recurses() -> None:
+    base = {"n": {"x": 1, "y": {"z": 1}}, "k": 1}
+    other = {"n": {"y": {"z": None, "w": 2}, "x": 5}}
+    assert deep_dict_merge(base, other) == {
+        "n": {"x": 5, "y": {"z": 1, "w": 2}},
+        "k": 1,
+    }
+
+
+def test_merge_dict_replaces_non_dict_base() -> None:
+    assert deep_dict_merge({"a": 1}, {"a": {"b": 2}}) == {"a": {"b": 2}}
+
+
+def test_merge_scalar_replaces_dict_base() -> None:
+    assert deep_dict_merge({"a": {"b": 2}}, {"a": 1}) == {"a": 1}
+
+
+def test_merge_does_not_mutate_inputs() -> None:
+    base = {"n": {"x": 1}}
+    other = {"n": {"y": 2}}
+    base_before, other_before = copy.deepcopy(base), copy.deepcopy(other)
+    result = deep_dict_merge(base, other)
+    assert base == base_before
+    assert other == other_before
+    assert result["n"] is not base["n"]
+
+
+# --------------------------------------------------------------------------- #
+# datetime helpers
+# --------------------------------------------------------------------------- #
+
+
+def test_date_parses_string_as_detroit() -> None:
+    parsed = date_from_str_or_dt("3/5/2025, 1:02:03 PM")
+    assert parsed == datetime(2025, 3, 5, 13, 2, 3, tzinfo=DETROIT)
+
+
+def test_date_empty_string_is_none() -> None:
+    assert date_from_str_or_dt("") is None
+
+
+def test_date_bad_format_raises_with_hint() -> None:
+    with pytest.raises(ValueError, match="Invalid date format: 2025-03-05"):
+        date_from_str_or_dt("2025-03-05")
+
+
+@pytest.mark.parametrize("value", [datetime(2025, 1, 1), None])
+def test_date_non_string_passthrough(value: datetime | None) -> None:
+    assert date_from_str_or_dt(value) is value
+
+
+def test_serialize_none() -> None:
+    assert serialize_dt(None, _Info({"db": True})) is None
+
+
+def test_serialize_db_context_keeps_datetime() -> None:
+    value = datetime(2025, 3, 5, 13, 2, 3)
+    assert serialize_dt(value, _Info({"db": True})) is value
+
+
+@pytest.mark.parametrize("context", [None, {}, {"db": False}, {"other": 1}])
+def test_serialize_display_string_without_db_context(
+    context: dict[str, Any] | None,
+) -> None:
+    value = datetime(2025, 3, 5, 13, 2, 3)
+    assert serialize_dt(value, _Info(context)) == "3/5/2025, 1:02:03 PM"
+
+
+def test_serialize_string_round_trips_through_parser() -> None:
+    original = datetime(2025, 11, 20, 0, 5, 9, tzinfo=DETROIT)
+    text = serialize_dt(original, _Info(None))
+    assert isinstance(text, str)
+    assert date_from_str_or_dt(text) == original
+
+
+# --------------------------------------------------------------------------- #
+# UiData / MissionData
+# --------------------------------------------------------------------------- #
+
+
+def test_ui_data_defaults() -> None:
+    ui = UiData()
+    assert (ui.data_saved, ui.completion_text, ui.record_saved_text) == (
+        False,
+        "Incomplete",
+        "No record saved",
+    )
+
+
+def test_mission_data_defaults_and_aliases() -> None:
+    m = MissionData(pushUps=5, airSquats=6, checkBoxes={"a": True})  # type: ignore[call-arg]
+    assert (m.push_ups, m.air_squats, m.plank) == (5, 6, None)
+    assert m.check_boxes == {"a": True}
+    assert m.completed is False
+
+
+@pytest.mark.parametrize("field", ["pushUps", "airSquats", "plank"])
+def test_mission_empty_string_becomes_none(field: str) -> None:
+    m = MissionData(**{field: ""})
+    assert m.push_ups is None
+    assert m.air_squats is None
+    assert m.plank is None
+
+
+def test_mission_non_numeric_string_rejected() -> None:
+    with pytest.raises(ValidationError):
+        MissionData(pushUps="lots")  # type: ignore[arg-type]
+
+
+# --------------------------------------------------------------------------- #
+# WorkoutData
+# --------------------------------------------------------------------------- #
+
+
+def test_workout_create_default_shape() -> None:
+    default = WorkoutData.create_default("p1-w1-d1")
+    data = WorkoutData(**default["workoutData"])
+    assert data.slug == "p1-w1-d1"
+    assert data.record_type == "workout"
+    assert data.completed_on is None
+    assert data.ui_data.completion_text == "Incomplete"
+    assert data.mission_data.push_ups is None  # "" coerced
+    assert data.mission_data.completed is False
+
+
+def test_workout_to_datastar_renames_id_and_uses_aliases() -> None:
+    data = WorkoutData(**WorkoutData.create_default("s")["workoutData"])
+    out = data.to_datastar()
+    inner = out["workoutData"]
+    assert list(out) == ["workoutData"]
+    assert "_id" not in inner
+    assert inner["id"] is None
+    assert inner["uiData"]["recordSavedText"] == "No record saved"
+    assert inner["mission"]["pushUps"] is None
+    assert inner["completedOn"] is None
+
+
+def test_workout_datastar_round_trip_preserves_values() -> None:
+    data = WorkoutData(
+        **WorkoutData.create_default("s")["workoutData"]
+        | {"completedOn": "3/5/2025, 1:02:03 PM"}
+    )
+    data.mission_data.push_ups = 12
+    data.mission_data.check_boxes = {"warmup": True}
+    signals = data.to_datastar()
+    assert signals["workoutData"]["completedOn"] == "3/5/2025, 1:02:03 PM"
+
+    # to_datastar emits "id" (not "_id"); extra keys are ignored, so id is lost.
+    restored = WorkoutData.from_datastar(signals)
+    assert restored.slug == "s"
+    assert restored.completed_on == data.completed_on
+    assert restored.mission_data == data.mission_data
+    assert restored.ui_data == data.ui_data
+
+
+def test_workout_from_datastar_missing_key() -> None:
+    with pytest.raises(ValueError, match="No workoutData"):
+        WorkoutData.from_datastar({"assessmentData": {}})
+
+
+def test_workout_db_dump_keeps_datetime_and_display_dump_is_string() -> None:
+    data = WorkoutData(
+        **WorkoutData.create_default("s")["workoutData"]
+        | {"completedOn": "3/5/2025, 1:02:03 PM"}
+    )
+    assert isinstance(data.model_dump(context={"db": True})["completed_on"], datetime)
+    assert data.model_dump()["completed_on"] == "3/5/2025, 1:02:03 PM"
+
+
+def test_workout_id_accepts_objectid() -> None:
+    oid = ObjectId()
+    data = WorkoutData(**WorkoutData.create_default("s")["workoutData"] | {"_id": oid})
+    assert data.id == str(oid)
+
+
+def test_workout_record_type_is_literal() -> None:
+    with pytest.raises(ValidationError):
+        WorkoutData(
+            **WorkoutData.create_default("s")["workoutData"] | {"record_type": "x"}
+        )
+
+
+def test_workout_bad_completed_on_rejected() -> None:
+    with pytest.raises(ValidationError, match="Invalid date format"):
+        WorkoutData(
+            **WorkoutData.create_default("s")["workoutData"] | {"completedOn": "nope"}
+        )
+
+
+# --------------------------------------------------------------------------- #
+# AssessmentRecord
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "pushUp",
+        "airSquat",
+        "wallSit",
+        "plank",
+        "invertedRow",
+        "capacityRounds",
+        "capacityReps",
+    ],
+)
+def test_assessment_record_empty_string_to_none(field: str) -> None:
+    rec = AssessmentRecord(**{field: ""})
+    assert rec.model_dump(exclude={"row_modifiction", "notes"}) == dict.fromkeys(
+        ["push_up", "air_squat", "wall_sit", "plank", "inverted_row",
+         "capacity_rounds", "capacity_reps"],
+        None,
+    )  # fmt: skip
+
+
+def test_assessment_record_numeric_strings_coerced() -> None:
+    assert AssessmentRecord(pushUp="30").push_up == 30  # type: ignore[arg-type]
+
+
+def test_assessment_record_defaults() -> None:
+    rec = AssessmentRecord()
+    assert rec.row_modifiction == "standard"
+    assert rec.notes == ""
+
+
+@pytest.mark.parametrize(
+    ("key", "expected"),
+    [
+        ("push_up", 30),
+        ("push-up", 30),
+        ("air-squat", None),
+        ("wall-sit", None),
+        ("no-such-field", None),
+    ],
+)
+def test_assessment_record_getitem(key: str, expected: int | None) -> None:
+    assert AssessmentRecord(pushUp=30)[key] == expected  # type: ignore[arg-type]
+
+
+# --------------------------------------------------------------------------- #
+# AssessmentData
+# --------------------------------------------------------------------------- #
+
+
+def _assessment(slug: str = "baseline", **record: Any) -> AssessmentData:
+    data = AssessmentData(**AssessmentData.create_default(slug)["assessmentData"])
+    data.assessment_record = AssessmentRecord(**record)
+    return data
+
+
+def test_assessment_create_default_shape() -> None:
+    data = AssessmentData(**AssessmentData.create_default("baseline")["assessmentData"])
+    assert data.slug == "baseline"
+    assert data.record_type == "assessment"
+    assert data.assessment_record.push_up is None
+    assert data.ui_data.record_saved_text == "No assessment record saved"
+    assert data.ui_data.completion_text == ""
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="BUG: create_default uses key 'rowModification' but the field alias is "
+    "'rowModifiction', so the default is silently dropped",
+)
+def test_assessment_create_default_row_modification_is_applied() -> None:
+    data = AssessmentData(**AssessmentData.create_default("baseline")["assessmentData"])
+    assert data.assessment_record.row_modifiction == "Standard"
+
+
+def test_assessment_slug_alias_is_assessment_id() -> None:
+    data = _assessment("retest")
+    assert data.to_datastar()["assessmentData"]["assessmentId"] == "retest"
+
+
+def test_assessment_to_datastar_shape() -> None:
+    out = _assessment(pushUp=30).to_datastar()
+    inner = out["assessmentData"]
+    assert list(out) == ["assessmentData"]
+    assert inner["id"] is None
+    assert "_id" not in inner
+    assert inner["assessmentRecord"]["pushUp"] == 30
+
+
+def test_assessment_datastar_round_trip() -> None:
+    data = _assessment(pushUp=30, plank=90, notes="ok")
+    data.completed_on = datetime(2025, 3, 5, 13, 2, 3, tzinfo=DETROIT)
+    restored = AssessmentData.from_datastar(data.to_datastar())
+    assert restored.slug == data.slug
+    assert restored.completed_on == data.completed_on
+    assert restored.assessment_record == data.assessment_record
+    assert restored.ui_data == data.ui_data
+
+
+def test_assessment_from_datastar_missing_key() -> None:
+    with pytest.raises(ValueError, match="No assessmentData"):
+        AssessmentData.from_datastar({"workoutData": {}})
+
+
+def test_assessment_db_dump_excludes_none_and_keeps_datetime() -> None:
+    data = _assessment(pushUp=30)
+    data.completed_on = datetime(2025, 3, 5, 13, 2, 3, tzinfo=DETROIT)
+    dumped = data.db_dump()
+    assert "id" not in dumped
+    assert dumped["assessment_record"]["push_up"] == 30
+    assert "air_squat" not in dumped["assessment_record"]
+    assert isinstance(dumped["completed_on"], datetime)
+
+
+def test_assessment_merge_prefers_self_and_fills_from_other() -> None:
+    mine = _assessment(pushUp=30)
+    other = _assessment(pushUp=10, airSquat=40, plank=60)
+    merged = mine.merge(other)
+    rec = merged.assessment_record
+    assert rec.push_up == 30
+    assert rec.air_squat == 40
+    assert rec.plank == 60
+
+
+def test_assessment_merge_is_not_symmetric() -> None:
+    mine = _assessment(pushUp=30)
+    other = _assessment(pushUp=10)
+    assert other.merge(mine).assessment_record.push_up == 10
+
+
+def test_assessment_merge_returns_new_instance_and_keeps_inputs() -> None:
+    mine = _assessment(pushUp=30)
+    other = _assessment(airSquat=40)
+    merged = mine.merge(other)
+    assert merged is not mine
+    assert mine.assessment_record.air_squat is None
+    assert other.assessment_record.push_up is None
+
+
+def test_assessment_merge_non_none_defaults_override_other() -> None:
+    # row_modifiction/notes default to non-None values, so self always wins them.
+    mine = _assessment()
+    other = _assessment(rowModifiction="incline", notes="hi")
+    merged = mine.merge(other)
+    assert merged.assessment_record.row_modifiction == "standard"
+    assert merged.assessment_record.notes == ""
+
+
+def test_assessment_merge_takes_completed_on_from_other_when_missing() -> None:
+    mine = _assessment()
+    other = _assessment()
+    other.completed_on = datetime(2025, 1, 2, 3, 4, 5, tzinfo=DETROIT)
+    assert mine.merge(other).completed_on == other.completed_on

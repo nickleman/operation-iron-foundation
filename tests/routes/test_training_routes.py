@@ -1,0 +1,298 @@
+"""Route tests for the training router.
+
+Regression: the catch-all ``/{slug}/`` route used to be registered before
+``/progress/`` and ``/history/``, so those URLs were swallowed by the detail
+handler and rendered the 404 page. A shadowed route would hit the detail
+handler, which looks the slug up in the database and renders the 404 page.
+"""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.routes import training_routes
+
+
+def test_progress_route_is_not_shadowed_by_slug(client: TestClient) -> None:
+    response = client.get("/training/progress/")
+    assert response.status_code == 200
+    assert "Training Progress" in response.text
+    assert "Page Not Found" not in response.text
+
+
+def test_history_route_is_not_shadowed_by_slug(client: TestClient) -> None:
+    response = client.get("/training/history/")
+    assert response.status_code == 200
+    assert "Training History" in response.text
+    assert "Page Not Found" not in response.text
+
+
+def test_slug_route_is_registered_after_static_routes() -> None:
+    paths = [
+        getattr(route, "path", "") for route in training_routes.training_router.routes
+    ]
+    slug_index = paths.index("/training/{slug}/")
+    for static in ("/training/progress/", "/training/history/"):
+        assert paths.index(static) < slug_index
+
+
+# --- Added route integration tests -----------------------------------------
+
+import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+from tests.fakes.mongo import FakeAsyncDatabase
+from tests.helpers import (
+    insert_record,
+    load_seed_json,
+    make_assessment_data,
+    make_workout_data,
+)
+
+DETROIT = ZoneInfo("America/Detroit")
+PHASE_1 = load_seed_json("phase-1")
+PHASE_1_FIRST = PHASE_1[0]["slug"]
+PHASE_1_ASSESSMENT = next(w for w in PHASE_1 if w["type"] == "assessment")
+
+
+def _training_links(html: str) -> list[str]:
+    """Workout links (``/training/<slug>``) excluding section/static links."""
+    static = {"", "history", "progress", "phase"}
+    return [
+        href
+        for href in re.findall(r'href="(/training/[^"]*)"', html)
+        if href.removeprefix("/training/").strip("/").split("/")[0] not in static
+    ]
+
+
+def test_training_index(client: TestClient) -> None:
+    response = client.get("/training/")
+    assert response.status_code == 200
+    assert "Training Program | Operation Iron Foundation" in response.text
+
+
+def test_progress_shows_bests(client: TestClient) -> None:
+    response = client.get("/training/progress/")
+    # Values come from the (mock) training_services.load_training_bests.
+    assert "50" in response.text
+    assert "2:45" in response.text
+
+
+def test_history_renders_with_empty_history(client: TestClient) -> None:
+    response = client.get("/training/history/")
+    assert response.status_code == 200
+
+
+# -- /training/{slug}/ --------------------------------------------------------
+
+
+def test_detail_regular_workout_first_in_phase(client: TestClient) -> None:
+    response = client.get(f"/training/{PHASE_1_FIRST}/")
+    assert response.status_code == 200
+    assert f"{PHASE_1[0]['title']} | Operation Iron Foundation" in response.text
+    assert "W1D1" in response.text
+    # No saved record: default (incomplete) results signals.
+    assert "No record saved" in response.text
+    # First workout: only a next link.
+    assert _training_links(response.text) == [f"/training/{PHASE_1[1]['slug']}/"]
+
+
+def test_detail_middle_workout_has_prev_and_next(client: TestClient) -> None:
+    response = client.get(f"/training/{PHASE_1[1]['slug']}/")
+    assert response.status_code == 200
+    links = _training_links(response.text)
+    assert f"/training/{PHASE_1[0]['slug']}" in links
+    assert f"/training/{PHASE_1[2]['slug']}/" in links
+    assert len(links) == 2
+
+
+def test_detail_last_workout_in_phase_crosses_to_next_phase(
+    client: TestClient,
+) -> None:
+    last = PHASE_1[-1]
+    response = client.get(f"/training/{last['slug']}/")
+    assert response.status_code == 200
+    assert f"/training/{PHASE_1[-2]['slug']}" in _training_links(response.text)
+    # The template links to the following phase page instead of a workout.
+    assert "/training/phase/2/" in response.text
+
+
+def test_detail_with_saved_workout_data(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(
+        seeded_db,
+        make_workout_data(
+            PHASE_1_FIRST,
+            completed=True,
+            completed_on=datetime(2026, 1, 5, 12, 0, tzinfo=DETROIT),
+            notes="felt strong today",
+            push_ups=27,
+        ),
+    )
+    response = client.get(f"/training/{PHASE_1_FIRST}/")
+    assert response.status_code == 200
+    assert "felt strong today" in response.text
+    assert '"pushUps": 27' in response.text
+    assert '"completed": true' in response.text
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "BUG: completed_on is stored/returned as UTC but serialized for the page "
+        "without converting to America/Detroit, so the saved time shifts by the "
+        "UTC offset on read-back (and again on every re-save)."
+    ),
+)
+def test_detail_saved_completed_on_is_shown_in_local_time(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(
+        seeded_db,
+        make_workout_data(
+            PHASE_1_FIRST,
+            completed=True,
+            completed_on=datetime(2026, 1, 5, 12, 0, tzinfo=DETROIT),
+        ),
+    )
+    response = client.get(f"/training/{PHASE_1_FIRST}/")
+    assert "1/5/2026, 12:00:00 PM" in response.text
+
+
+def test_detail_assessment_workout_without_saved_assessment(
+    client: TestClient,
+) -> None:
+    response = client.get(f"/training/{PHASE_1_ASSESSMENT['slug']}/")
+    assert response.status_code == 200
+    assert f"{PHASE_1_ASSESSMENT['title']} | Operation Iron Foundation" in response.text
+    assert "No assessment record saved" in response.text
+
+
+def test_detail_assessment_workout_with_saved_assessment(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(
+        seeded_db,
+        make_assessment_data(
+            PHASE_1_ASSESSMENT["assessmentId"], push_up=33, notes="assessment note"
+        ),
+    )
+    response = client.get(f"/training/{PHASE_1_ASSESSMENT['slug']}/")
+    assert response.status_code == 200
+    assert "assessment note" in response.text
+    assert '"pushUp": 33' in response.text
+
+
+def test_detail_regular_workout_has_no_assessment_data(client: TestClient) -> None:
+    response = client.get(f"/training/{PHASE_1_FIRST}/")
+    assert "No assessment record saved" not in response.text
+
+
+def _first_basis_workout() -> tuple[str, str, int]:
+    """(slug, assessment id, percent) of the first push-up exercise with a plain basis."""
+    for raw in load_seed_json("phase-3"):
+        for block in raw.get("blocks", []):
+            for ex in block["exercises"]:
+                basis = ex.get("basis")
+                if (
+                    basis
+                    and "preferAssessmentId" not in basis
+                    and basis["exercise"] == "push-up"
+                ):
+                    return raw["slug"], basis["assessmentId"], basis["percent"]
+    raise AssertionError("no basis workout in seed data")
+
+
+def test_detail_scales_target_from_saved_assessment(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    slug, assessment_id, percent = _first_basis_workout()
+    insert_record(seeded_db, make_assessment_data(assessment_id, push_up=50))
+    response = client.get(f"/training/{slug}/")
+    assert response.status_code == 200
+    assert "scaled from your push-up result (50)" in response.text
+    assert f"1 × {round(50 * percent / 100)} reps" in response.text
+
+
+def test_detail_basis_without_assessment_uses_authored_minimum(
+    client: TestClient,
+) -> None:
+    slug, _, _ = _first_basis_workout()
+    response = client.get(f"/training/{slug}/")
+    assert response.status_code == 200
+    assert "scaled from your push-up result" not in response.text
+    assert "1 × 3 reps" in response.text  # basis.min for this seed workout
+
+
+def test_detail_unknown_slug_renders_404_page_with_status_200(
+    client: TestClient,
+) -> None:
+    response = client.get("/training/not-a-workout/")
+    # Current behaviour: the 404 template is returned with HTTP 200.
+    assert response.status_code == 200
+    assert "Page Not Found" in response.text
+
+
+# -- /training/phase/{n} ------------------------------------------------------
+
+
+def test_phase_without_records(client: TestClient) -> None:
+    response = client.get("/training/phase/1")
+    assert response.status_code == 200
+    assert "0%" in response.text
+    assert "Ready" in response.text
+    assert "None recorded" in response.text
+    assert f"/training/{PHASE_1_FIRST}/" in response.text  # next mission link
+    assert PHASE_1[0]["title"] in response.text
+
+
+def test_phase_with_completed_records_shows_progress(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    for raw in PHASE_1[:5]:
+        insert_record(
+            seeded_db,
+            make_workout_data(
+                raw["slug"],
+                completed=True,
+                completed_on=datetime(2026, 1, 5, 12, 0, tzinfo=DETROIT),
+            ),
+        )
+    response = client.get("/training/phase/1")
+    assert response.status_code == 200
+    assert "25%" in response.text  # 5 of 20
+    assert "In Progress" in response.text
+    assert "5 of 20 sessions completed." in response.text
+    assert PHASE_1[4]["title"] in response.text  # last mission
+    assert "January 05, 2026" in response.text
+    assert f'href="/training/{PHASE_1[5]["slug"]}/"' in response.text  # next mission
+
+
+def test_phase_fully_complete_has_no_next_mission_slug(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    for raw in PHASE_1:
+        insert_record(
+            seeded_db,
+            make_workout_data(
+                raw["slug"],
+                completed=True,
+                completed_on=datetime(2026, 1, 5, 12, 0, tzinfo=DETROIT),
+            ),
+        )
+    response = client.get("/training/phase/1")
+    assert response.status_code == 200
+    assert "100%" in response.text
+    assert "20 of 20 sessions completed." in response.text
+
+
+def test_phase_unknown_renders_404_page_with_status_200(client: TestClient) -> None:
+    response = client.get("/training/phase/99")
+    # Current behaviour: the 404 template is returned with HTTP 200.
+    assert response.status_code == 200
+    assert "Page Not Found" in response.text
+
+
+def test_phase_non_integer_is_validation_error(client: TestClient) -> None:
+    assert client.get("/training/phase/abc").status_code == 422
