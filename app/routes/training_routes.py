@@ -2,6 +2,7 @@ from fastapi import APIRouter, Request  # , Depends, HTTPException
 from fastapi.responses import HTMLResponse
 
 from app.database import get_database
+from app.dependencies import DisplayTZ
 from app.resources import templates
 
 from ..models.records import AssessmentData, WorkoutData
@@ -63,7 +64,7 @@ async def read_training_history(request: Request):
 
 # NOTE: keep the catch-all /{slug}/ route last so it doesn't shadow static paths.
 @training_router.get("/{slug}/", response_class=HTMLResponse)
-async def read_training_detail(request: Request, slug: str):
+async def read_training_detail(request: Request, slug: str, tz: DisplayTZ):
     """Individual training detail page"""
     db = get_database()
     # Get the workout and exercises for the given slug
@@ -87,7 +88,7 @@ async def read_training_detail(request: Request, slug: str):
     # Get the workout results data for the given slug or create a default if not found
     results_data = await records_services.get_workout_data_by_slug(db, slug)
     if results_data:
-        results_data = results_data.to_datastar()
+        results_data = results_data.to_datastar(tz)
     else:
         results_data = WorkoutData.create_default(slug)
 
@@ -97,7 +98,7 @@ async def read_training_detail(request: Request, slug: str):
             db, assessment.slug
         )
         if assessment_data:
-            assessment_data = assessment_data.to_datastar()
+            assessment_data = assessment_data.to_datastar(tz)
         else:
             assessment_data = AssessmentData.create_default(assessment.slug)
     else:
@@ -127,7 +128,7 @@ async def read_training_detail(request: Request, slug: str):
 
 
 @training_router.get("/phase/{phase_number}", response_class=HTMLResponse)
-async def read_training_phase(request: Request, phase_number: int):
+async def read_training_phase(request: Request, phase_number: int, tz: DisplayTZ):
     """Training program phase page"""
     db = get_database()
     phase = await training_services.get_phase_with_workouts(db, phase_number)
@@ -151,5 +152,6 @@ async def read_training_phase(request: Request, phase_number: int):
             "description": "Military-style bodyweight training program for Operation Iron Foundation.",
             "section": "Training Program",
             "phase": phase,
+            "tz": tz,
         },
     )

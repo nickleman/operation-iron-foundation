@@ -90,23 +90,59 @@ def test_merge_does_not_mutate_inputs() -> None:
 # --------------------------------------------------------------------------- #
 
 
-def test_date_parses_string_as_detroit() -> None:
-    parsed = date_from_str_or_dt("3/5/2025, 1:02:03 PM")
-    assert parsed == datetime(2025, 3, 5, 13, 2, 3, tzinfo=DETROIT)
+UTC_TZ = ZoneInfo("UTC")
+TOKYO = ZoneInfo("Asia/Tokyo")
+TZS = [
+    pytest.param(DETROIT, id="detroit"),
+    pytest.param(UTC_TZ, id="utc"),
+    pytest.param(TOKYO, id="tokyo"),
+]
+# (instant in UTC, expected wall-clock text per zone name)
+INSTANT = datetime(2025, 3, 5, 18, 2, 3, tzinfo=UTC_TZ)  # winter: Detroit is UTC-5
+DST_INSTANT = datetime(2025, 7, 5, 18, 2, 3, tzinfo=UTC_TZ)  # summer: Detroit is UTC-4
+EXPECTED_TEXT = {
+    ("America/Detroit", INSTANT): "3/5/2025, 1:02:03 PM",
+    ("America/Detroit", DST_INSTANT): "7/5/2025, 2:02:03 PM",
+    ("UTC", INSTANT): "3/5/2025, 6:02:03 PM",
+    ("UTC", DST_INSTANT): "7/5/2025, 6:02:03 PM",
+    ("Asia/Tokyo", INSTANT): "3/6/2025, 3:02:03 AM",
+    ("Asia/Tokyo", DST_INSTANT): "7/6/2025, 3:02:03 AM",
+}
+
+
+@pytest.mark.parametrize("instant", [INSTANT, DST_INSTANT], ids=["winter", "dst"])
+@pytest.mark.parametrize("tz", TZS)
+def test_serialize_utc_datetime_as_local_wall_clock(
+    tz: ZoneInfo, instant: datetime
+) -> None:
+    text = serialize_dt(instant, _Info({"tz": tz}))
+    assert text == EXPECTED_TEXT[(tz.key, instant)]
+
+
+@pytest.mark.parametrize("tz", TZS)
+def test_parse_string_with_tz_context_yields_right_instant(tz: ZoneInfo) -> None:
+    parsed = date_from_str_or_dt("3/5/2025, 1:02:03 PM", _Info({"tz": tz}))
+    assert parsed == datetime(2025, 3, 5, 13, 2, 3, tzinfo=tz)
+    assert parsed.utcoffset() == datetime(2025, 3, 5, 13, 2, 3, tzinfo=tz).utcoffset()
+
+
+def test_date_parses_string_as_context_tz() -> None:
+    parsed = date_from_str_or_dt("3/5/2025, 1:02:03 PM", _Info({"tz": DETROIT}))
+    assert parsed == datetime(2025, 3, 5, 18, 2, 3, tzinfo=UTC_TZ)
 
 
 def test_date_empty_string_is_none() -> None:
-    assert date_from_str_or_dt("") is None
+    assert date_from_str_or_dt("", _Info(None)) is None
 
 
 def test_date_bad_format_raises_with_hint() -> None:
     with pytest.raises(ValueError, match="Invalid date format: 2025-03-05"):
-        date_from_str_or_dt("2025-03-05")
+        date_from_str_or_dt("2025-03-05", _Info(None))
 
 
 @pytest.mark.parametrize("value", [datetime(2025, 1, 1), None])
 def test_date_non_string_passthrough(value: datetime | None) -> None:
-    assert date_from_str_or_dt(value) is value
+    assert date_from_str_or_dt(value, _Info(None)) is value
 
 
 def test_serialize_none() -> None:
@@ -114,23 +150,40 @@ def test_serialize_none() -> None:
 
 
 def test_serialize_db_context_keeps_datetime() -> None:
-    value = datetime(2025, 3, 5, 13, 2, 3)
-    assert serialize_dt(value, _Info({"db": True})) is value
+    value = datetime(2025, 3, 5, 13, 2, 3, tzinfo=UTC_TZ)
+    assert serialize_dt(value, _Info({"db": True, "tz": TOKYO})) is value
 
 
 @pytest.mark.parametrize("context", [None, {}, {"db": False}, {"other": 1}])
-def test_serialize_display_string_without_db_context(
+def test_serialize_without_tz_context_falls_back_to_utc(
     context: dict[str, Any] | None,
 ) -> None:
-    value = datetime(2025, 3, 5, 13, 2, 3)
-    assert serialize_dt(value, _Info(context)) == "3/5/2025, 1:02:03 PM"
+    assert serialize_dt(INSTANT, _Info(context)) == "3/5/2025, 6:02:03 PM"
 
 
-def test_serialize_string_round_trips_through_parser() -> None:
-    original = datetime(2025, 11, 20, 0, 5, 9, tzinfo=DETROIT)
-    text = serialize_dt(original, _Info(None))
+@pytest.mark.parametrize("tz", TZS)
+def test_workout_datastar_round_trip_preserves_instant(tz: ZoneInfo) -> None:
+    data = WorkoutData(**WorkoutData.create_default("s")["workoutData"])
+    data.completed_on = INSTANT
+    restored = WorkoutData.from_datastar(data.to_datastar(tz), tz)
+    assert restored.completed_on == INSTANT
+
+
+@pytest.mark.parametrize("tz", TZS)
+def test_assessment_datastar_round_trip_preserves_instant(tz: ZoneInfo) -> None:
+    data = AssessmentData(**AssessmentData.create_default("a")["assessmentData"])
+    data.completed_on = DST_INSTANT
+    restored = AssessmentData.from_datastar(data.to_datastar(tz), tz)
+    assert restored.completed_on == DST_INSTANT
+
+
+@pytest.mark.parametrize("tz", TZS)
+def test_serialize_string_round_trips_through_parser(tz: ZoneInfo) -> None:
+    original = datetime(2025, 11, 20, 0, 5, 9, tzinfo=tz)
+    info = _Info({"tz": tz})
+    text = serialize_dt(original, info)
     assert isinstance(text, str)
-    assert date_from_str_or_dt(text) == original
+    assert date_from_str_or_dt(text, info) == original
 
 
 # --------------------------------------------------------------------------- #
@@ -185,7 +238,7 @@ def test_workout_create_default_shape() -> None:
 
 def test_workout_to_datastar_renames_id_and_uses_aliases() -> None:
     data = WorkoutData(**WorkoutData.create_default("s")["workoutData"])
-    out = data.to_datastar()
+    out = data.to_datastar(DETROIT)
     inner = out["workoutData"]
     assert list(out) == ["workoutData"]
     assert "_id" not in inner
@@ -196,17 +249,18 @@ def test_workout_to_datastar_renames_id_and_uses_aliases() -> None:
 
 
 def test_workout_datastar_round_trip_preserves_values() -> None:
-    data = WorkoutData(
-        **WorkoutData.create_default("s")["workoutData"]
-        | {"completedOn": "3/5/2025, 1:02:03 PM"}
+    data = WorkoutData.model_validate(
+        WorkoutData.create_default("s")["workoutData"]
+        | {"completedOn": "3/5/2025, 1:02:03 PM"},
+        context={"tz": DETROIT},
     )
     data.mission_data.push_ups = 12
     data.mission_data.check_boxes = {"warmup": True}
-    signals = data.to_datastar()
+    signals = data.to_datastar(DETROIT)
     assert signals["workoutData"]["completedOn"] == "3/5/2025, 1:02:03 PM"
 
     # to_datastar emits "id" (not "_id"); extra keys are ignored, so id is lost.
-    restored = WorkoutData.from_datastar(signals)
+    restored = WorkoutData.from_datastar(signals, DETROIT)
     assert restored.slug == "s"
     assert restored.completed_on == data.completed_on
     assert restored.mission_data == data.mission_data
@@ -215,16 +269,20 @@ def test_workout_datastar_round_trip_preserves_values() -> None:
 
 def test_workout_from_datastar_missing_key() -> None:
     with pytest.raises(ValueError, match="No workoutData"):
-        WorkoutData.from_datastar({"assessmentData": {}})
+        WorkoutData.from_datastar({"assessmentData": {}}, DETROIT)
 
 
 def test_workout_db_dump_keeps_datetime_and_display_dump_is_string() -> None:
-    data = WorkoutData(
-        **WorkoutData.create_default("s")["workoutData"]
-        | {"completedOn": "3/5/2025, 1:02:03 PM"}
+    data = WorkoutData.model_validate(
+        WorkoutData.create_default("s")["workoutData"]
+        | {"completedOn": "3/5/2025, 1:02:03 PM"},
+        context={"tz": DETROIT},
     )
     assert isinstance(data.model_dump(context={"db": True})["completed_on"], datetime)
-    assert data.model_dump()["completed_on"] == "3/5/2025, 1:02:03 PM"
+    assert data.model_dump(context={"tz": DETROIT})["completed_on"] == (
+        "3/5/2025, 1:02:03 PM"
+    )
+    assert data.model_dump()["completed_on"] == "3/5/2025, 6:02:03 PM"  # UTC fallback
 
 
 def test_workout_id_accepts_objectid() -> None:
@@ -324,12 +382,12 @@ def test_assessment_create_default_row_modification_is_applied() -> None:
 
 def test_assessment_row_modification_alias_round_trips() -> None:
     data = _assessment(rowModification="More Upright Regression")
-    signals = data.to_datastar()
+    signals = data.to_datastar(DETROIT)
     assert (
         signals["assessmentData"]["assessmentRecord"]["rowModification"]
         == "More Upright Regression"
     )
-    restored = AssessmentData.from_datastar(signals)
+    restored = AssessmentData.from_datastar(signals, DETROIT)
     assert restored.assessment_record.row_modification == "More Upright Regression"
 
 
@@ -337,11 +395,11 @@ def test_assessment_row_modification_alias_round_trips() -> None:
 def test_assessment_row_modification_datastar_round_trip_each_value(
     member: RowModification,
 ) -> None:
-    signals = _assessment(rowModification=member.value).to_datastar()
+    signals = _assessment(rowModification=member.value).to_datastar(DETROIT)
     value = signals["assessmentData"]["assessmentRecord"]["rowModification"]
     assert type(value) is str or type(value) is RowModification
     assert value == member.value
-    restored = AssessmentData.from_datastar(signals)
+    restored = AssessmentData.from_datastar(signals, DETROIT)
     assert restored.assessment_record.row_modification is member
 
 
@@ -380,7 +438,7 @@ def test_row_modification_dumps_plain_str_to_db_and_datastar() -> None:
     db_value = data.model_dump(context={"db": True})["assessment_record"][
         "row_modification"
     ]
-    datastar_value = data.to_datastar()["assessmentData"]["assessmentRecord"][
+    datastar_value = data.to_datastar(DETROIT)["assessmentData"]["assessmentRecord"][
         "rowModification"
     ]
     for value in (db_value, datastar_value):
@@ -392,11 +450,11 @@ def test_row_modification_dumps_plain_str_to_db_and_datastar() -> None:
 
 def test_assessment_slug_alias_is_assessment_id() -> None:
     data = _assessment("retest")
-    assert data.to_datastar()["assessmentData"]["assessmentId"] == "retest"
+    assert data.to_datastar(DETROIT)["assessmentData"]["assessmentId"] == "retest"
 
 
 def test_assessment_to_datastar_shape() -> None:
-    out = _assessment(pushUp=30).to_datastar()
+    out = _assessment(pushUp=30).to_datastar(DETROIT)
     inner = out["assessmentData"]
     assert list(out) == ["assessmentData"]
     assert inner["id"] is None
@@ -407,7 +465,7 @@ def test_assessment_to_datastar_shape() -> None:
 def test_assessment_datastar_round_trip() -> None:
     data = _assessment(pushUp=30, plank=90, notes="ok")
     data.completed_on = datetime(2025, 3, 5, 13, 2, 3, tzinfo=DETROIT)
-    restored = AssessmentData.from_datastar(data.to_datastar())
+    restored = AssessmentData.from_datastar(data.to_datastar(DETROIT), DETROIT)
     assert restored.slug == data.slug
     assert restored.completed_on == data.completed_on
     assert restored.assessment_record == data.assessment_record
@@ -416,7 +474,7 @@ def test_assessment_datastar_round_trip() -> None:
 
 def test_assessment_from_datastar_missing_key() -> None:
     with pytest.raises(ValueError, match="No assessmentData"):
-        AssessmentData.from_datastar({"workoutData": {}})
+        AssessmentData.from_datastar({"workoutData": {}}, DETROIT)
 
 
 def test_assessment_db_dump_excludes_none_and_keeps_datetime() -> None:

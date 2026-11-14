@@ -86,7 +86,7 @@
                         {{ phase.last_workout.title }}
                     </p>
                     <p id="last-mission-date" class="mt-1 text-xs text-muted">
-                        {{ phase.last_workout.workout_data.completed_on.strftime('%B %d, %Y') }}
+                        {{ phase.last_workout.workout_data.completed_on | localtime(tz, '%B %d, %Y') }}
                     </p>
                     {% endif %}
                     </p>

@@ -6,7 +6,6 @@ handler and rendered the 404 page. A shadowed route would hit the detail
 handler, which looks the slug up in the database and renders the 404 page.
 """
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.routes import training_routes
@@ -38,9 +37,13 @@ def test_slug_route_is_registered_after_static_routes() -> None:
 # --- Added route integration tests -----------------------------------------
 
 import re
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from app.dependencies import get_display_tz
+from app.main import app as fastapi_app
 from tests.fakes.mongo import FakeAsyncDatabase
 from tests.helpers import (
     insert_record,
@@ -50,6 +53,22 @@ from tests.helpers import (
 )
 
 DETROIT = ZoneInfo("America/Detroit")
+
+
+@contextmanager
+def display_tz(tz: ZoneInfo) -> Iterator[None]:
+    """Override the display-timezone dependency for the duration of the block."""
+
+    async def _override() -> ZoneInfo:
+        return tz
+
+    fastapi_app.dependency_overrides[get_display_tz] = _override
+    try:
+        yield
+    finally:
+        fastapi_app.dependency_overrides.pop(get_display_tz, None)
+
+
 PHASE_1 = load_seed_json("phase-1")
 PHASE_1_FIRST = PHASE_1[0]["slug"]
 PHASE_1_ASSESSMENT = next(w for w in PHASE_1 if w["type"] == "assessment")
@@ -141,14 +160,6 @@ def test_detail_with_saved_workout_data(
     assert '"completed": true' in response.text
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "BUG: completed_on is stored/returned as UTC but serialized for the page "
-        "without converting to America/Detroit, so the saved time shifts by the "
-        "UTC offset on read-back (and again on every re-save)."
-    ),
-)
 def test_detail_saved_completed_on_is_shown_in_local_time(
     client: TestClient, seeded_db: FakeAsyncDatabase
 ) -> None:
@@ -162,6 +173,27 @@ def test_detail_saved_completed_on_is_shown_in_local_time(
     )
     response = client.get(f"/training/{PHASE_1_FIRST}/")
     assert "1/5/2026, 12:00:00 PM" in response.text
+
+
+def test_detail_same_instant_renders_per_display_tz(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(
+        seeded_db,
+        make_workout_data(
+            PHASE_1_FIRST,
+            completed=True,
+            completed_on=datetime(2026, 1, 5, 12, 0, tzinfo=DETROIT),
+        ),
+    )
+    url = f"/training/{PHASE_1_FIRST}/"
+    with display_tz(ZoneInfo("Asia/Tokyo")):
+        tokyo = client.get(url).text
+    with display_tz(ZoneInfo("UTC")):
+        utc = client.get(url).text
+    assert "1/6/2026, 2:00:00 AM" in tokyo
+    assert "1/5/2026, 5:00:00 PM" in utc
+    assert "1/5/2026, 12:00:00 PM" not in tokyo + utc
 
 
 def test_detail_assessment_workout_without_saved_assessment(
@@ -301,6 +333,25 @@ def test_phase_with_completed_records_shows_progress(
     assert PHASE_1[4]["title"] in response.text  # last mission
     assert "January 05, 2026" in response.text
     assert f'href="/training/{PHASE_1[5]["slug"]}/"' in response.text  # next mission
+
+
+def test_phase_last_mission_date_uses_display_tz(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    # 9 PM Detroit on Jan 5 is already Jan 6 in UTC.
+    insert_record(
+        seeded_db,
+        make_workout_data(
+            PHASE_1_FIRST,
+            completed=True,
+            completed_on=datetime(2026, 1, 5, 21, 0, tzinfo=DETROIT),
+        ),
+    )
+    response = client.get("/training/phase/1")
+    assert "January 05, 2026" in response.text
+    assert "January 06, 2026" not in response.text
+    with display_tz(ZoneInfo("UTC")):
+        assert "January 06, 2026" in client.get("/training/phase/1").text
 
 
 def test_phase_fully_complete_has_no_next_mission_slug(

@@ -4,6 +4,7 @@ Datastar signals are read only when the request carries ``Datastar-Request``
 and a JSON body; responses are SSE ``datastar-patch-signals`` events.
 """
 
+from collections.abc import Iterator
 from datetime import datetime
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -11,6 +12,8 @@ from zoneinfo import ZoneInfo
 import pytest
 from fastapi.testclient import TestClient
 
+from app.dependencies import get_display_tz
+from app.main import app as fastapi_app
 from app.routes import results_routes
 from tests.fakes.mongo import FakeAsyncDatabase
 from tests.helpers import (
@@ -41,6 +44,21 @@ def frozen_now(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(results_routes, "datetime", _FrozenDatetime)
 
 
+TOKYO = ZoneInfo("Asia/Tokyo")
+
+
+@pytest.fixture
+def tokyo_tz() -> Iterator[None]:
+    """Override the display timezone dependency with Asia/Tokyo for one test."""
+
+    async def _tokyo() -> ZoneInfo:
+        return TOKYO
+
+    fastapi_app.dependency_overrides[get_display_tz] = _tokyo
+    yield
+    fastapi_app.dependency_overrides.pop(get_display_tz, None)
+
+
 def _records(db: FakeAsyncDatabase) -> list[dict[str, Any]]:
     return list(db.sync["records"].find())
 
@@ -68,7 +86,9 @@ def test_request_without_datastar_header_returns_error_signal(
     client: TestClient, url: str
 ) -> None:
     # Without the Datastar-Request header the signals dependency yields None.
-    response = client.post(url, json=make_workout_data(WORKOUT_SLUG).to_datastar())
+    response = client.post(
+        url, json=make_workout_data(WORKOUT_SLUG).to_datastar(DETROIT)
+    )
     assert "error" in single_signals(response)
 
 
@@ -99,7 +119,9 @@ def test_error_paths_do_not_touch_db(
 def test_record_training_without_completed_on_stamps_now(
     client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
 ) -> None:
-    payload = make_workout_data(WORKOUT_SLUG, completed=True, push_ups=30).to_datastar()
+    payload = make_workout_data(WORKOUT_SLUG, completed=True, push_ups=30).to_datastar(
+        DETROIT
+    )
     signals = single_signals(post_signals(client, "/results/record/training", payload))
 
     data = signals["workoutData"]
@@ -116,16 +138,20 @@ def test_record_training_without_completed_on_stamps_now(
     assert doc["record_type"] == "workout"
     assert doc["slug"] == WORKOUT_SLUG
     assert doc["mission"]["pushUps"] == 30 if "mission" in doc else True
-    assert doc["completed_on"].astimezone(DETROIT) == NOW
+    assert doc["completed_on"] == NOW
     assert doc["ui_data"]["data_saved"] is True
 
 
-def test_record_training_preserves_existing_completed_on(
+def test_record_training_preserves_stored_completed_on_and_ignores_client(
     client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
 ) -> None:
+    insert_record(
+        seeded_db, make_workout_data(WORKOUT_SLUG, completed=True, completed_on=EARLIER)
+    )
+    # The client sends a different completedOn; it must be ignored.
     payload = make_workout_data(
-        WORKOUT_SLUG, completed=True, completed_on=EARLIER
-    ).to_datastar()
+        WORKOUT_SLUG, completed=True, completed_on=NOW
+    ).to_datastar(DETROIT)
     signals = single_signals(post_signals(client, "/results/record/training", payload))
 
     data = signals["workoutData"]
@@ -133,14 +159,54 @@ def test_record_training_preserves_existing_completed_on(
     # "Last saved" still reflects the time of the save, not the completion.
     assert NOW_TEXT in data["uiData"]["recordSavedText"]
     (doc,) = _records(seeded_db)
-    assert doc["completed_on"].astimezone(DETROIT) == EARLIER
+    assert doc["completed_on"] == EARLIER
+
+
+def test_record_training_ignores_client_completed_on_for_new_record(
+    client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
+) -> None:
+    payload = make_workout_data(
+        WORKOUT_SLUG, completed=True, completed_on=EARLIER
+    ).to_datastar(DETROIT)
+    single_signals(post_signals(client, "/results/record/training", payload))
+    (doc,) = _records(seeded_db)
+    assert doc["completed_on"] == NOW
+
+
+def test_record_training_repeated_saves_do_not_drift(
+    client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
+) -> None:
+    payload = make_workout_data(WORKOUT_SLUG, completed=True).to_datastar(DETROIT)
+    for _ in range(3):
+        signals = single_signals(
+            post_signals(client, "/results/record/training", payload)
+        )
+        # The browser echoes the server's signals back on the next save.
+        payload = {"workoutData": signals["workoutData"]}
+        (doc,) = _records(seeded_db)
+        assert doc["completed_on"] == NOW
+        assert signals["workoutData"]["completedOn"] == NOW_TEXT
+
+
+def test_record_training_uses_overridden_display_tz(
+    client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None, tokyo_tz: None
+) -> None:
+    payload = make_workout_data(WORKOUT_SLUG, completed=True).to_datastar(TOKYO)
+    signals = single_signals(post_signals(client, "/results/record/training", payload))
+    tokyo_text = NOW.astimezone(TOKYO).strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    assert tokyo_text != NOW_TEXT
+    data = signals["workoutData"]
+    assert data["completedOn"] == tokyo_text
+    assert data["uiData"]["recordSavedText"].endswith(f"Last saved {tokyo_text}")
+    (doc,) = _records(seeded_db)
+    assert doc["completed_on"] == NOW
 
 
 def test_record_training_upserts_single_document(
     client: TestClient, seeded_db: FakeAsyncDatabase
 ) -> None:
     for pushups in (10, 20):
-        payload = make_workout_data(WORKOUT_SLUG, push_ups=pushups).to_datastar()
+        payload = make_workout_data(WORKOUT_SLUG, push_ups=pushups).to_datastar(DETROIT)
         post_signals(client, "/results/record/training", payload)
     (doc,) = _records(seeded_db)
     assert doc["slug"] == WORKOUT_SLUG
@@ -162,7 +228,7 @@ def test_clear_training_deletes_record_and_resets_signals(
     insert_record(seeded_db, make_assessment_data(ASSESSMENT_SLUG, push_up=20))
 
     signals = single_signals(
-        post_signals(client, "/results/clear/training", saved.to_datastar())
+        post_signals(client, "/results/clear/training", saved.to_datastar(DETROIT))
     )
 
     data = signals["workoutData"]
@@ -181,7 +247,7 @@ def test_clear_training_deletes_record_and_resets_signals(
 def test_clear_training_when_nothing_saved(
     client: TestClient, seeded_db: FakeAsyncDatabase
 ) -> None:
-    payload = make_workout_data(WORKOUT_SLUG).to_datastar()
+    payload = make_workout_data(WORKOUT_SLUG).to_datastar(DETROIT)
     signals = single_signals(post_signals(client, "/results/clear/training", payload))
     assert signals["workoutData"]["uiData"]["recordSavedText"] == "Record cleared"
     assert _records(seeded_db) == []
@@ -195,7 +261,7 @@ def test_record_assessment_without_completed_on_stamps_now(
 ) -> None:
     payload = make_assessment_data(
         ASSESSMENT_SLUG, push_up=30, air_squat=40
-    ).to_datastar()
+    ).to_datastar(DETROIT)
     signals = single_signals(
         post_signals(client, "/results/record/assessment", payload)
     )
@@ -215,13 +281,13 @@ def test_record_assessment_without_completed_on_stamps_now(
     assert doc["record_type"] == "assessment"
     assert doc["slug"] == ASSESSMENT_SLUG
     assert doc["assessment_record"]["push_up"] == 30
-    assert doc["completed_on"].astimezone(DETROIT) == NOW
+    assert doc["completed_on"] == NOW
 
 
 def test_record_assessment_persists_row_modification(
     client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
 ) -> None:
-    payload = make_assessment_data(ASSESSMENT_SLUG).to_datastar()
+    payload = make_assessment_data(ASSESSMENT_SLUG).to_datastar(DETROIT)
     payload["assessmentData"]["assessmentRecord"]["rowModification"] = (
         "More Upright Regression"
     )
@@ -231,12 +297,15 @@ def test_record_assessment_persists_row_modification(
     assert doc["assessment_record"]["row_modification"] == "More Upright Regression"
 
 
-def test_record_assessment_preserves_existing_completed_on(
+def test_record_assessment_preserves_stored_completed_on_and_ignores_client(
     client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
 ) -> None:
+    insert_record(
+        seeded_db, make_assessment_data(ASSESSMENT_SLUG, completed_on=EARLIER)
+    )
     payload = make_assessment_data(
-        ASSESSMENT_SLUG, completed_on=EARLIER, push_up=12
-    ).to_datastar()
+        ASSESSMENT_SLUG, completed_on=NOW, push_up=12
+    ).to_datastar(DETROIT)
     signals = single_signals(
         post_signals(client, "/results/record/assessment", payload)
     )
@@ -244,7 +313,33 @@ def test_record_assessment_preserves_existing_completed_on(
     assert data["completedOn"] == EARLIER_TEXT
     assert data["uiData"]["recordSavedText"] == f"Last saved {NOW_TEXT}"
     (doc,) = _records(seeded_db)
-    assert doc["completed_on"].astimezone(DETROIT) == EARLIER
+    assert doc["completed_on"] == EARLIER
+
+
+def test_record_assessment_repeated_saves_do_not_drift(
+    client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
+) -> None:
+    payload = make_assessment_data(ASSESSMENT_SLUG, push_up=5).to_datastar(DETROIT)
+    for _ in range(3):
+        signals = single_signals(
+            post_signals(client, "/results/record/assessment", payload)
+        )
+        payload = {"assessmentData": signals["assessmentData"]}
+        (doc,) = _records(seeded_db)
+        assert doc["completed_on"] == NOW
+
+
+def test_record_assessment_uses_overridden_display_tz(
+    client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None, tokyo_tz: None
+) -> None:
+    payload = make_assessment_data(ASSESSMENT_SLUG).to_datastar(TOKYO)
+    signals = single_signals(
+        post_signals(client, "/results/record/assessment", payload)
+    )
+    tokyo_text = NOW.astimezone(TOKYO).strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    data = signals["assessmentData"]
+    assert data["completedOn"] == tokyo_text
+    assert data["uiData"]["recordSavedText"] == f"Last saved {tokyo_text}"
 
 
 # -- clear assessment ---------------------------------------------------------
@@ -258,7 +353,7 @@ def test_clear_assessment_deletes_record_and_resets_signals(
     insert_record(seeded_db, make_workout_data(WORKOUT_SLUG, completed=True))
 
     signals = single_signals(
-        post_signals(client, "/results/clear/assessment", saved.to_datastar())
+        post_signals(client, "/results/clear/assessment", saved.to_datastar(DETROIT))
     )
 
     data = signals["assessmentData"]
@@ -278,7 +373,7 @@ def test_clear_assessment_deletes_record_and_resets_signals(
 def test_record_then_view_training_page(client: TestClient) -> None:
     payload = make_workout_data(
         WORKOUT_SLUG, completed=True, notes="round trip note"
-    ).to_datastar()
+    ).to_datastar(DETROIT)
     post_signals(client, "/results/record/training", payload)
     assert "round trip note" in client.get(f"/training/{WORKOUT_SLUG}/").text
     post_signals(client, "/results/clear/training", payload)

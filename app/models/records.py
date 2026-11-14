@@ -10,6 +10,8 @@ from pydantic import (
     ConfigDict,
     Field,
     PlainSerializer,
+    SerializationInfo,
+    ValidationInfo,
     field_validator,
 )
 
@@ -51,14 +53,25 @@ def deep_dict_merge[K](base: Mapping[K, Any], other: Mapping[K, Any]) -> dict[K,
 
 
 # Create validators and serializers for datetime classes
-def date_from_str_or_dt(value):
+DISPLAY_FMT = "%-m/%-d/%Y, %-I:%M:%S %p"
+PARSE_FMT = "%m/%d/%Y, %I:%M:%S %p"
+
+
+def _tz(info: ValidationInfo | SerializationInfo) -> ZoneInfo:
+    """Display timezone from the validation/serialization context.
+
+    Falls back to UTC (not the app's display zone) so a missing tz shows up as an
+    obviously wrong time instead of being accidentally right.
+    """
+    return (info.context or {}).get("tz", ZoneInfo("UTC"))
+
+
+def date_from_str_or_dt(value: Any, info: ValidationInfo) -> Any:
     if isinstance(value, str):
         if value == "":
             return None
         try:
-            return datetime.strptime(value, "%m/%d/%Y, %I:%M:%S %p").replace(
-                tzinfo=ZoneInfo("America/Detroit")
-            )
+            return datetime.strptime(value, PARSE_FMT).replace(tzinfo=_tz(info))
         except ValueError:
             raise ValueError(
                 f"Invalid date format: {value}. Expected format: 'MM/DD/YYYY, HH:MM:SS AM/PM'"
@@ -66,12 +79,14 @@ def date_from_str_or_dt(value):
     return value
 
 
-def serialize_dt(value: datetime | None, info) -> datetime | str | None:
+def serialize_dt(
+    value: datetime | None, info: SerializationInfo
+) -> datetime | str | None:
     if value is None:
         return None
     if info.context and info.context.get("db"):
         return value
-    return value.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    return value.astimezone(_tz(info)).strftime(DISPLAY_FMT)
 
 
 class BaseModel(pydanticBaseModel):
@@ -134,16 +149,16 @@ class WorkoutData(BaseModel):
         ..., alias="mission", description="Mission data for the workout"
     )
 
-    def to_datastar(self) -> dict[str, Any]:
-        results_data = self.model_dump(by_alias=True)
+    def to_datastar(self, tz: ZoneInfo) -> dict[str, Any]:
+        results_data = self.model_dump(by_alias=True, context={"tz": tz})
         results_data["id"] = results_data.pop("_id")
         return {"workoutData": results_data}
 
     @classmethod
-    def from_datastar(cls, signals: dict[str, Any]) -> "WorkoutData":
+    def from_datastar(cls, signals: dict[str, Any], tz: ZoneInfo) -> "WorkoutData":
         if "workoutData" not in signals:
             raise ValueError("No workoutData found in the request signals.")
-        return WorkoutData(**signals["workoutData"])
+        return cls.model_validate(signals["workoutData"], context={"tz": tz})
 
     @classmethod
     def create_default(cls, slug: str) -> dict[str, Any]:
@@ -278,16 +293,16 @@ class AssessmentData(BaseModel):
         description="Assessment record data for the assessment",
     )
 
-    def to_datastar(self) -> dict[str, Any]:
-        results_data = self.model_dump(by_alias=True)
+    def to_datastar(self, tz: ZoneInfo) -> dict[str, Any]:
+        results_data = self.model_dump(by_alias=True, context={"tz": tz})
         results_data["id"] = results_data.pop("_id")
         return {"assessmentData": results_data}
 
     @classmethod
-    def from_datastar(cls, signals: dict[str, Any]) -> "AssessmentData":
+    def from_datastar(cls, signals: dict[str, Any], tz: ZoneInfo) -> "AssessmentData":
         if "assessmentData" not in signals:
             raise ValueError("No assessmentData found in the request signals.")
-        return AssessmentData(**signals["assessmentData"])
+        return cls.model_validate(signals["assessmentData"], context={"tz": tz})
 
     @classmethod
     def create_default(cls, slug: str) -> dict[str, Any]:

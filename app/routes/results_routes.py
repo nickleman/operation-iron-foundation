@@ -1,13 +1,13 @@
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import UTC, datetime
 
 from datastar_py.fastapi import DatastarResponse, ReadSignals, ServerSentEventGenerator
 from fastapi import APIRouter, Request  # , Depends, HTTPException
 from fastapi.responses import StreamingResponse
 
 from app.database import get_database
+from app.dependencies import DisplayTZ
 
-from ..models.records import AssessmentData, WorkoutData
+from ..models.records import DISPLAY_FMT, AssessmentData, WorkoutData
 from ..services import records_services
 
 results_router = APIRouter(
@@ -17,7 +17,7 @@ results_router = APIRouter(
 
 
 @results_router.post("/record/training", response_class=StreamingResponse)
-async def record_training_results(signals: ReadSignals):
+async def record_training_results(signals: ReadSignals, tz: DisplayTZ):
     if signals is None or "workoutData" not in signals:
         return DatastarResponse(
             ServerSentEventGenerator.patch_signals(
@@ -25,15 +25,16 @@ async def record_training_results(signals: ReadSignals):
             )
         )
 
-    workout_data = WorkoutData.from_datastar(signals)
+    workout_data = WorkoutData.from_datastar(signals, tz)
 
-    current_datetime = datetime.now(ZoneInfo("America/Detroit"))
+    now = datetime.now(UTC)
+    db = get_database()
+    # Never trust the client's completedOn: keep the stored value, else stamp now.
+    existing = await records_services.get_workout_data_by_slug(db, workout_data.slug)
     workout_data.completed_on = (
-        current_datetime
-        if workout_data.completed_on is None
-        else workout_data.completed_on
+        existing.completed_on if existing and existing.completed_on else now
     )
-    current_time = current_datetime.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    current_time = now.astimezone(tz).strftime(DISPLAY_FMT)
 
     # Datastar routes require an SSE response, so yield an empty signal update or event
     workout_data.ui_data.data_saved = True
@@ -43,16 +44,15 @@ async def record_training_results(signals: ReadSignals):
     )
 
     # Save the workout data to the database
-    db = get_database()
     await records_services.save_workout_data(db, workout_data)
 
     return DatastarResponse(
-        ServerSentEventGenerator.patch_signals(workout_data.to_datastar())
+        ServerSentEventGenerator.patch_signals(workout_data.to_datastar(tz))
     )
 
 
 @results_router.post("/clear/training", response_class=StreamingResponse)
-async def clear_training_results(signals: ReadSignals):
+async def clear_training_results(signals: ReadSignals, tz: DisplayTZ):
     if signals is None or "workoutData" not in signals:
         return DatastarResponse(
             ServerSentEventGenerator.patch_signals(
@@ -60,7 +60,7 @@ async def clear_training_results(signals: ReadSignals):
             )
         )
 
-    orig_workout_data = WorkoutData.from_datastar(signals)
+    orig_workout_data = WorkoutData.from_datastar(signals, tz)
 
     slug = orig_workout_data.slug
 
@@ -85,7 +85,9 @@ async def clear_training_results(signals: ReadSignals):
 
 
 @results_router.post("/record/assessment", response_class=StreamingResponse)
-async def record_asessment_results(request: Request, signals: ReadSignals):
+async def record_asessment_results(
+    request: Request, signals: ReadSignals, tz: DisplayTZ
+):
     if signals is None or "assessmentData" not in signals:
         return DatastarResponse(
             ServerSentEventGenerator.patch_signals(
@@ -93,15 +95,18 @@ async def record_asessment_results(request: Request, signals: ReadSignals):
             )
         )
 
-    assessment_data = AssessmentData.from_datastar(signals)
+    assessment_data = AssessmentData.from_datastar(signals, tz)
 
-    current_datetime = datetime.now(ZoneInfo("America/Detroit"))
-    assessment_data.completed_on = (
-        current_datetime
-        if assessment_data.completed_on is None
-        else assessment_data.completed_on
+    now = datetime.now(UTC)
+    db = get_database()
+    # Never trust the client's completedOn: keep the stored value, else stamp now.
+    existing = await records_services.get_assessment_data_by_slug(
+        db, assessment_data.slug
     )
-    current_time = current_datetime.strftime("%-m/%-d/%Y, %-I:%M:%S %p")
+    assessment_data.completed_on = (
+        existing.completed_on if existing and existing.completed_on else now
+    )
+    current_time = now.astimezone(tz).strftime(DISPLAY_FMT)
 
     # Datastar routes require an SSE response, so yield an empty signal update or event
     assessment_data.ui_data.data_saved = True
@@ -109,16 +114,15 @@ async def record_asessment_results(request: Request, signals: ReadSignals):
     assessment_data.ui_data.record_saved_text = f"Last saved {current_time}"
 
     # Save the workout data to the database
-    db = get_database()
     await records_services.save_assessment_data(db, assessment_data)
 
     return DatastarResponse(
-        ServerSentEventGenerator.patch_signals(assessment_data.to_datastar())
+        ServerSentEventGenerator.patch_signals(assessment_data.to_datastar(tz))
     )
 
 
 @results_router.post("/clear/assessment", response_class=StreamingResponse)
-async def clear_asessment_results(signals: ReadSignals):
+async def clear_asessment_results(signals: ReadSignals, tz: DisplayTZ):
     if signals is None or "assessmentData" not in signals:
         return DatastarResponse(
             ServerSentEventGenerator.patch_signals(
@@ -126,7 +130,7 @@ async def clear_asessment_results(signals: ReadSignals):
             )
         )
 
-    orig_assessment_data = AssessmentData.from_datastar(signals)
+    orig_assessment_data = AssessmentData.from_datastar(signals, tz)
 
     slug = orig_assessment_data.slug
 
