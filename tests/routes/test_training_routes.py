@@ -37,7 +37,7 @@ def test_slug_route_is_registered_after_static_routes() -> None:
 # --- Added route integration tests -----------------------------------------
 
 import re
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -56,7 +56,7 @@ DETROIT = ZoneInfo("America/Detroit")
 
 
 @contextmanager
-def display_tz(tz: ZoneInfo) -> Iterator[None]:
+def display_tz(tz: ZoneInfo) -> Generator[None]:
     """Override the display-timezone dependency for the duration of the block."""
 
     async def _override() -> ZoneInfo:

@@ -237,8 +237,8 @@ def test_helpers_build_and_insert_records(fake_db: FakeAsyncDatabase) -> None:
     insert_record(fake_db, a)
     sync = fake_db.sync["records"]
     assert sync.count_documents({}) == 2
-    assert sync.find_one({"record_type": "workout"})["slug"] == "w-1"  # type: ignore[index]
-    assert sync.find_one({"record_type": "assessment"})["slug"] == "a-1"  # type: ignore[index]
+    assert sync.find_one({"record_type": "workout"})["slug"] == "w-1"
+    assert sync.find_one({"record_type": "assessment"})["slug"] == "a-1"
 
 
 # --- phase_pipeline ------------------------------------------------------

@@ -19,7 +19,7 @@ def _ex(
     return AssessmentExercise(
         exercise=name,
         resultType=rtype,
-        durationSeconds=seconds,  # type: ignore[arg-type]
+        durationSeconds=seconds,
     )
 
 
@@ -61,7 +61,7 @@ def test_result_type_enum_values() -> None:
 )
 def test_assessment_exercise_validation(kwargs: dict[str, object]) -> None:
     with pytest.raises(ValidationError):
-        AssessmentExercise(**kwargs)  # type: ignore[arg-type]
+        AssessmentExercise.model_validate(kwargs)
 
 
 @pytest.fixture
@@ -69,7 +69,7 @@ def assessment() -> Assessment:
     return Assessment(
         id="baseline",
         name="Baseline",
-        exercises=[_ex("Max Push-Up"), _ex("Max Air Squat")],  # type: ignore[arg-type]
+        exercises=[_ex("Max Push-Up"), _ex("Max Air Squat")],
     )
 
 

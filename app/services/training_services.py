@@ -146,7 +146,7 @@ async def get_phase(db, phase_number: int) -> Phase | None:
     return Phase(**phase_dict) if phase_dict else None
 
 
-async def get_phase_with_workouts(db, phase_number: int) -> Phase | None:
+async def get_phase_with_workouts(db, phase_number: int) -> PhaseWithWorkouts | None:
     """
     Get specific phase information from the database.
     Args:

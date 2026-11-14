@@ -8,11 +8,14 @@ per-collection override registered with
 """
 
 from collections.abc import Callable, Iterable, Iterator, Sequence
-from typing import Any
+from typing import TYPE_CHECKING, Any, cast
 
 import mongomock
 from mongomock.collection import Collection
 from mongomock.database import Database
+
+if TYPE_CHECKING:
+    from pymongo.asynchronous.database import AsyncDatabase
 
 Document = dict[str, Any]
 Pipeline = list[dict[str, Any]]
@@ -122,6 +125,16 @@ class FakeAsyncDatabase:
         """
         self._overrides[collection] = override
 
+    @property
+    def as_async(self) -> "AsyncDatabase[Any]":
+        """This fake typed as ``AsyncDatabase`` for passing to app code.
+
+        The fake mirrors the async API surface the app uses (see module docstring)
+        but is not an ``AsyncDatabase`` subclass, so the one cast lives here
+        rather than at every call site. ``.sync`` stays available on the fake.
+        """
+        return cast("AsyncDatabase[Any]", self)
+
     def __getitem__(self, name: str) -> FakeAsyncCollection:
         if name not in self._collections:
             self._collections[name] = FakeAsyncCollection(
@@ -149,7 +162,10 @@ class FakeAsyncMongoClient:
 
     def __getitem__(self, name: str) -> FakeAsyncDatabase:
         if name not in self._databases:
-            self._databases[name] = FakeAsyncDatabase(self.sync[name])
+            self._databases[name] = FakeAsyncDatabase(
+                # mongomock's client is typed as returning a pymongo Database
+                cast(Database, self.sync[name])
+            )
         return self._databases[name]
 
     async def close(self) -> None:

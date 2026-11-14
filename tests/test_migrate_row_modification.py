@@ -162,7 +162,7 @@ def _seed(db: FakeAsyncDatabase) -> None:
 async def test_dry_run_reports_and_writes_nothing(fake_db: FakeAsyncDatabase) -> None:
     _seed(fake_db)
     before = list(fake_db.sync.records.find())
-    report = await mig.migrate(fake_db, apply=False)  # type: ignore[arg-type]
+    report = await mig.migrate(fake_db.as_async, apply=False)
     assert list(fake_db.sync.records.find()) == before
     assert not report.applied
     assert report.scanned == 7
@@ -181,7 +181,7 @@ async def test_dry_run_reports_and_writes_nothing(fake_db: FakeAsyncDatabase) ->
 
 async def test_apply_writes_and_second_run_is_noop(fake_db: FakeAsyncDatabase) -> None:
     _seed(fake_db)
-    report = await mig.migrate(fake_db, apply=True)  # type: ignore[arg-type]
+    report = await mig.migrate(fake_db.as_async, apply=True)
     assert report.applied
     assert mig.format_report(report).startswith("APPLIED")
 
@@ -202,7 +202,7 @@ async def test_apply_writes_and_second_run_is_noop(fake_db: FakeAsyncDatabase) -
     assert legacy is not None
     assert legacy["ui_data"] == {"data_saved": True}
 
-    again = await mig.migrate(fake_db, apply=True)  # type: ignore[arg-type]
+    again = await mig.migrate(fake_db.as_async, apply=True)
     assert again.pending == 0
     assert again.unknown == [("bad", "incline")]
     assert again.conflicts == []
@@ -219,7 +219,7 @@ async def test_migrated_legacy_doc_validates_as_model(
             "ui_data": {},
         }
     )
-    await mig.migrate(fake_db, apply=True)  # type: ignore[arg-type]
+    await mig.migrate(fake_db.as_async, apply=True)
     doc = fake_db.sync.records.find_one({"slug": "legacy"})
     assert doc is not None
     record = AssessmentData.model_validate(

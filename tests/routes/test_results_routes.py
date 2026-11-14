@@ -35,7 +35,7 @@ ASSESSMENT_SLUG = "phase-1-assessment"
 
 class _FrozenDatetime(datetime):
     @classmethod
-    def now(cls, tz: Any = None) -> "_FrozenDatetime":  # type: ignore[override]
+    def now(cls, tz: Any = None) -> "_FrozenDatetime":
         return cls.fromtimestamp(NOW.timestamp(), tz)
 
 

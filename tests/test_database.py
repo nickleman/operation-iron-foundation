@@ -69,14 +69,17 @@ async def test_close_without_client_is_noop() -> None:
     assert database._client is None
 
 
-async def test_close_closes_underlying_client() -> None:
+async def test_close_closes_underlying_client(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     closed: list[bool] = []
 
     class _Client:
         async def close(self) -> None:
             closed.append(True)
 
-    database._client = _Client()  # type: ignore[assignment]
+    # a bare stub is enough: close_db() only awaits ``close()``
+    monkeypatch.setattr(database, "_client", _Client())
     await database.close_db()
     assert closed == [True]
     assert database._client is None

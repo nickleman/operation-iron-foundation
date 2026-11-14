@@ -3,13 +3,13 @@
 import copy
 import json
 from datetime import datetime
-from typing import Any
+from typing import Annotated, Any
 from zoneinfo import ZoneInfo
 
 import bson
 import pytest
 from bson import ObjectId
-from pydantic import ValidationError
+from pydantic import BaseModel, BeforeValidator, PlainSerializer, ValidationError
 
 from app.models.records import (
     AssessmentData,
@@ -26,11 +26,28 @@ from app.models.records import (
 DETROIT = ZoneInfo("America/Detroit")
 
 
-class _Info:
-    """Minimal stand-in for pydantic's ``SerializationInfo``."""
+class _Stamped(BaseModel):
+    """Tiny model wearing the same validator/serializer pair as ``WorkoutData``.
 
-    def __init__(self, context: dict[str, Any] | None) -> None:
-        self.context = context
+    Lets the tests drive ``serialize_dt`` / ``date_from_str_or_dt`` through real
+    pydantic ``context`` plumbing instead of a hand-built info object.
+    """
+
+    # Same layout as the models: ``| None`` inside the Annotated, so the
+    # validator's ``"" -> None`` result is accepted.
+    at: Annotated[
+        datetime | None,
+        PlainSerializer(serialize_dt),
+        BeforeValidator(date_from_str_or_dt),
+    ] = None
+
+
+def _dump(value: datetime | None, context: dict[str, Any] | None) -> Any:
+    return _Stamped.model_construct(at=value).model_dump(context=context)["at"]
+
+
+def _parse(value: Any, context: dict[str, Any] | None = None) -> datetime | None:
+    return _Stamped.model_validate({"at": value}, context=context).at
 
 
 # --------------------------------------------------------------------------- #
@@ -115,50 +132,51 @@ EXPECTED_TEXT = {
 def test_serialize_utc_datetime_as_local_wall_clock(
     tz: ZoneInfo, instant: datetime
 ) -> None:
-    text = serialize_dt(instant, _Info({"tz": tz}))
+    text = _dump(instant, {"tz": tz})
     assert text == EXPECTED_TEXT[(tz.key, instant)]
 
 
 @pytest.mark.parametrize("tz", TZS)
 def test_parse_string_with_tz_context_yields_right_instant(tz: ZoneInfo) -> None:
-    parsed = date_from_str_or_dt("3/5/2025, 1:02:03 PM", _Info({"tz": tz}))
+    parsed = _parse("3/5/2025, 1:02:03 PM", {"tz": tz})
+    assert parsed is not None
     assert parsed == datetime(2025, 3, 5, 13, 2, 3, tzinfo=tz)
     assert parsed.utcoffset() == datetime(2025, 3, 5, 13, 2, 3, tzinfo=tz).utcoffset()
 
 
 def test_date_parses_string_as_context_tz() -> None:
-    parsed = date_from_str_or_dt("3/5/2025, 1:02:03 PM", _Info({"tz": DETROIT}))
+    parsed = _parse("3/5/2025, 1:02:03 PM", {"tz": DETROIT})
     assert parsed == datetime(2025, 3, 5, 18, 2, 3, tzinfo=UTC_TZ)
 
 
 def test_date_empty_string_is_none() -> None:
-    assert date_from_str_or_dt("", _Info(None)) is None
+    assert _parse("") is None
 
 
 def test_date_bad_format_raises_with_hint() -> None:
     with pytest.raises(ValueError, match="Invalid date format: 2025-03-05"):
-        date_from_str_or_dt("2025-03-05", _Info(None))
+        _parse("2025-03-05")
 
 
 @pytest.mark.parametrize("value", [datetime(2025, 1, 1), None])
 def test_date_non_string_passthrough(value: datetime | None) -> None:
-    assert date_from_str_or_dt(value, _Info(None)) is value
+    assert _parse(value) == value
 
 
 def test_serialize_none() -> None:
-    assert serialize_dt(None, _Info({"db": True})) is None
+    assert _dump(None, {"db": True}) is None
 
 
 def test_serialize_db_context_keeps_datetime() -> None:
     value = datetime(2025, 3, 5, 13, 2, 3, tzinfo=UTC_TZ)
-    assert serialize_dt(value, _Info({"db": True, "tz": TOKYO})) is value
+    assert _dump(value, {"db": True, "tz": TOKYO}) == value
 
 
 @pytest.mark.parametrize("context", [None, {}, {"db": False}, {"other": 1}])
 def test_serialize_without_tz_context_falls_back_to_utc(
     context: dict[str, Any] | None,
 ) -> None:
-    assert serialize_dt(INSTANT, _Info(context)) == "3/5/2025, 6:02:03 PM"
+    assert _dump(INSTANT, context) == "3/5/2025, 6:02:03 PM"
 
 
 @pytest.mark.parametrize("tz", TZS)
@@ -177,13 +195,28 @@ def test_assessment_datastar_round_trip_preserves_instant(tz: ZoneInfo) -> None:
     assert restored.completed_on == DST_INSTANT
 
 
+@pytest.mark.parametrize(
+    ("model", "key"),
+    [(WorkoutData, "workoutData"), (AssessmentData, "assessmentData")],
+)
+@pytest.mark.parametrize("value", ["", None])
+def test_from_datastar_blank_completed_on_is_none(
+    model: type[WorkoutData] | type[AssessmentData], key: str, value: str | None
+) -> None:
+    # Regression: ``| None`` used to sit outside the Annotated, so the parser's
+    # ``"" -> None`` result was re-checked as a datetime and rejected.
+    signals = model.create_default("s")
+    signals[key]["completedOn"] = value
+    assert model.from_datastar(signals, DETROIT).completed_on is None
+
+
 @pytest.mark.parametrize("tz", TZS)
 def test_serialize_string_round_trips_through_parser(tz: ZoneInfo) -> None:
     original = datetime(2025, 11, 20, 0, 5, 9, tzinfo=tz)
-    info = _Info({"tz": tz})
-    text = serialize_dt(original, info)
+    context = {"tz": tz}
+    text = _dump(original, context)
     assert isinstance(text, str)
-    assert date_from_str_or_dt(text, info) == original
+    assert _parse(text, context) == original
 
 
 # --------------------------------------------------------------------------- #
@@ -201,7 +234,7 @@ def test_ui_data_defaults() -> None:
 
 
 def test_mission_data_defaults_and_aliases() -> None:
-    m = MissionData(pushUps=5, airSquats=6, checkBoxes={"a": True})  # type: ignore[call-arg]
+    m = MissionData(pushUps=5, airSquats=6, checkBoxes={"a": True})
     assert (m.push_ups, m.air_squats, m.plank) == (5, 6, None)
     assert m.check_boxes == {"a": True}
     assert m.completed is False
@@ -209,7 +242,7 @@ def test_mission_data_defaults_and_aliases() -> None:
 
 @pytest.mark.parametrize("field", ["pushUps", "airSquats", "plank"])
 def test_mission_empty_string_becomes_none(field: str) -> None:
-    m = MissionData(**{field: ""})
+    m = MissionData.model_validate({field: ""})
     assert m.push_ups is None
     assert m.air_squats is None
     assert m.plank is None
@@ -217,7 +250,7 @@ def test_mission_empty_string_becomes_none(field: str) -> None:
 
 def test_mission_non_numeric_string_rejected() -> None:
     with pytest.raises(ValidationError):
-        MissionData(pushUps="lots")  # type: ignore[arg-type]
+        MissionData(pushUps="lots")
 
 
 # --------------------------------------------------------------------------- #
@@ -332,7 +365,7 @@ def test_assessment_record_empty_string_to_none(field: str) -> None:
 
 
 def test_assessment_record_numeric_strings_coerced() -> None:
-    assert AssessmentRecord(pushUp="30").push_up == 30  # type: ignore[arg-type]
+    assert AssessmentRecord(pushUp="30").push_up == 30
 
 
 def test_assessment_record_defaults() -> None:
@@ -352,7 +385,7 @@ def test_assessment_record_defaults() -> None:
     ],
 )
 def test_assessment_record_getitem(key: str, expected: int | None) -> None:
-    assert AssessmentRecord(pushUp=30)[key] == expected  # type: ignore[arg-type]
+    assert AssessmentRecord(pushUp=30)[key] == expected
 
 
 # --------------------------------------------------------------------------- #
@@ -423,7 +456,7 @@ def test_row_modification_values_and_labels() -> None:
 def test_row_modification_is_case_insensitive(
     raw: str, expected: RowModification
 ) -> None:
-    rec = AssessmentRecord(rowModification=raw)  # type: ignore[arg-type]
+    rec = AssessmentRecord(rowModification=raw)
     assert rec.row_modification is expected
 
 

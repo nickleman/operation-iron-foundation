@@ -20,7 +20,8 @@ no MongoDB server required (real-Mongo tests are a later, additive layer).
   with a narrowly scoped filter plus a comment explaining why it can't be fixed.
 - Python 3.13-compatible test code (the Debian 13 deploy target; 3.12+ syntax is fine, 3.14-only
   features are not). Type hints everywhere.
-  `ruff format` + `ruff check` clean.
+  `ruff format` + `ruff check` clean, and `uvx ty check app tests` clean (no ignores except a
+  rule-specific `# ty: ignore[rule]` with a reason, for deliberately invalid input).
 
 ## 2. Layout
 
@@ -135,6 +136,7 @@ exclude_also = ['if __name__ == "__main__":']
 ```
 
 Run: `uv run pytest --cov` (`--cov-report=term-missing`).
+Standard checks: `uvx ruff format --check`, `uvx ruff check`, `uvx ty check app tests`, `uv run pytest --cov`.
 
 ## 7. Later: real-MongoDB layer
 

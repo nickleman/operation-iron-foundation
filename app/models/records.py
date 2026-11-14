@@ -129,14 +129,11 @@ class MissionData(BaseModel):
 class WorkoutData(BaseModel):
     id: PyObjectId | None = Field(None, alias="_id")
     slug: str = Field(..., description="Slug for the workout")
-    completed_on: (
-        Annotated[
-            datetime,
-            PlainSerializer(serialize_dt),
-            BeforeValidator(date_from_str_or_dt),
-        ]
-        | None
-    ) = Field(
+    completed_on: Annotated[
+        datetime | None,
+        PlainSerializer(serialize_dt),
+        BeforeValidator(date_from_str_or_dt),
+    ] = Field(
         None,
         alias="completedOn",
         description="Date and time when the workout was completed",
@@ -272,14 +269,11 @@ class AssessmentData(BaseModel):
     record_type: Literal["assessment"] = Field(
         "assessment", description="Type of record, should be 'assessment'"
     )
-    completed_on: (
-        Annotated[
-            datetime,
-            PlainSerializer(serialize_dt),
-            BeforeValidator(date_from_str_or_dt),
-        ]
-        | None
-    ) = Field(
+    completed_on: Annotated[
+        datetime | None,
+        PlainSerializer(serialize_dt),
+        BeforeValidator(date_from_str_or_dt),
+    ] = Field(
         None,
         alias="completedOn",
         description="Date and time when the assessment was completed",

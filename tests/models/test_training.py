@@ -45,11 +45,11 @@ def _workout_payload(**overrides: Any) -> dict[str, Any]:
 
 
 def test_scaling_info_defaults_to_none() -> None:
-    assert ExercisePrescription(exercise="push-up", type="fixed").scaling_info is None  # type: ignore[arg-type]
+    assert ExercisePrescription(exercise="push-up", type="fixed").scaling_info is None
 
 
 def test_scaling_info_set_and_clear() -> None:
-    p = ExercisePrescription(exercise="push-up", type="scaled")  # type: ignore[arg-type]
+    p = ExercisePrescription(exercise="push-up", type="scaled")
     p.scaling_info = "80% of 30"
     assert p.scaling_info == "80% of 30"
     p.scaling_info = None
@@ -57,15 +57,15 @@ def test_scaling_info_set_and_clear() -> None:
 
 
 def test_scaling_info_not_serialized() -> None:
-    p = ExercisePrescription(exercise="push-up", type="scaled")  # type: ignore[arg-type]
+    p = ExercisePrescription(exercise="push-up", type="scaled")
     p.scaling_info = "x"
     assert "scaling_info" not in p.model_dump()
     assert "_scaling_info" not in p.model_dump()
 
 
 def test_scaling_info_is_per_instance() -> None:
-    a = ExercisePrescription(exercise="a", type="fixed")  # type: ignore[arg-type]
-    b = ExercisePrescription(exercise="b", type="fixed")  # type: ignore[arg-type]
+    a = ExercisePrescription(exercise="a", type="fixed")
+    b = ExercisePrescription(exercise="b", type="fixed")
     a.scaling_info = "only a"
     assert b.scaling_info is None
 
@@ -78,7 +78,7 @@ def test_prescription_basis_aliases_and_defaults() -> None:
         exercise="push-up",
         percent=50,
         min=5,
-    )  # type: ignore[call-arg]
+    )
     assert basis.assessment_id == "baseline"
     assert basis.prefer_assessment_id == "retest"
     assert basis.round == 1
@@ -99,23 +99,23 @@ def test_prescription_basis_rejects_non_positive(field: str) -> None:
 
 
 def test_prescription_rest_may_be_zero_but_sets_may_not() -> None:
-    assert ExercisePrescription(exercise="e", type="fixed", rest=0).rest == 0  # type: ignore[arg-type]
+    assert ExercisePrescription(exercise="e", type="fixed", rest=0).rest == 0
     with pytest.raises(ValidationError):
-        ExercisePrescription(exercise="e", type="fixed", sets=0)  # type: ignore[arg-type]
+        ExercisePrescription(exercise="e", type="fixed", sets=0)
 
 
 def test_prescription_rejects_unknown_type_and_unit() -> None:
     with pytest.raises(ValidationError):
-        ExercisePrescription(exercise="e", type="bogus")  # type: ignore[arg-type]
+        ExercisePrescription(exercise="e", type="bogus")
     with pytest.raises(ValidationError):
-        ExercisePrescription(exercise="e", type="fixed", unit="miles")  # type: ignore[arg-type]
+        ExercisePrescription(exercise="e", type="fixed", unit="miles")
 
 
 def test_block_alias_and_exercises_required() -> None:
     block = WorkoutBlock(
         name="b",
-        restBetweenRounds=30,  # type: ignore[call-arg]
-        exercises=[ExercisePrescription(exercise="e", type="fixed")],  # type: ignore[arg-type]
+        restBetweenRounds=30,
+        exercises=[ExercisePrescription(exercise="e", type="fixed")],
     )
     assert block.rest_between_rounds == 30
     with pytest.raises(ValidationError):
@@ -124,7 +124,7 @@ def test_block_alias_and_exercises_required() -> None:
 
 def test_warmup_recovery_and_supplemental_validation() -> None:
     assert WarmupActivity(name="Jog", reps=10).reps == 10
-    assert RecoveryActivity(name="Stretch", unit="minutes", duration=2).duration == 2  # type: ignore[arg-type]
+    assert RecoveryActivity(name="Stretch", unit="minutes", duration=2).duration == 2
     with pytest.raises(ValidationError):
         WarmupActivity(name="Jog", reps=0)
     with pytest.raises(ValidationError):
@@ -171,10 +171,12 @@ def test_workout_requires_id_unlike_create() -> None:
 
 def test_phase_models() -> None:
     payload = {"phase": 1, "title": "Foundation", "description": "Start"}
-    assert PhaseCreate(**payload).title == "Foundation"
-    assert Phase(**payload, _id="507f1f77bcf86cd799439011").phase == 1  # type: ignore[call-arg]
+    assert PhaseCreate.model_validate(payload).title == "Foundation"
+    assert (
+        Phase.model_validate({**payload, "_id": "507f1f77bcf86cd799439011"}).phase == 1
+    )
     with pytest.raises(ValidationError):
-        PhaseCreate(**{**payload, "phase": 0})
+        PhaseCreate.model_validate({**payload, "phase": 0})
 
 
 def test_all_seed_phases_validate() -> None:

@@ -15,7 +15,7 @@ class _Holder(BaseModel):
 
 def test_objectid_is_coerced_to_str() -> None:
     oid = ObjectId()
-    assert _Holder(oid=oid).oid == str(oid)  # type: ignore[arg-type]
+    assert _Holder(oid=oid).oid == str(oid)
 
 
 def test_valid_hex_string_passes_through() -> None:

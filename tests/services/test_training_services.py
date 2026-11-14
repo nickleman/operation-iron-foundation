@@ -126,6 +126,7 @@ async def test_get_all_workouts_in_phase(
 async def test_get_workout_by_slug_found(seeded_db: FakeAsyncDatabase) -> None:
     slug = seed_workouts(seeded_db, 2)[3].slug
     workout = await training_services.get_workout_by_slug(seeded_db, slug)
+    assert workout is not None
     assert workout.slug == slug
 
 
@@ -362,7 +363,7 @@ async def adjusted(
     if assessment_id is not None:
         exercise["basis"]["assessmentId"] = assessment_id
     workout = make_workout(exercises=[exercise])
-    result = await training_services.adjust_workout_from_basis(db, workout)
+    result = await training_services.adjust_workout_from_basis(db.as_async, workout)
     assert result is workout
     return first_exercise(result)
 
@@ -371,7 +372,7 @@ async def test_adjust_without_basis_is_untouched(fake_db: FakeAsyncDatabase) -> 
     workout = make_workout(
         exercises=[{"exercise": "push-up", "type": "fixed", "target": 12}]
     )
-    await training_services.adjust_workout_from_basis(fake_db, workout)
+    await training_services.adjust_workout_from_basis(fake_db.as_async, workout)
     ex = first_exercise(workout)
     assert (ex.target, ex.type, ex.scaling_info) == (12, PrescriptionType.fixed, None)
 
@@ -396,7 +397,7 @@ async def test_adjust_preferred_only(fake_db: FakeAsyncDatabase) -> None:
     put(fake_db, PREFERRED, push_up=40)
     exercise = basis_exercise(percent=50, preferAssessmentId=PREFERRED)
     workout = make_workout(exercises=[exercise])
-    await training_services.adjust_workout_from_basis(fake_db, workout)
+    await training_services.adjust_workout_from_basis(fake_db.as_async, workout)
     ex = first_exercise(workout)
     assert (ex.target, ex.type) == (20, PrescriptionType.scaled)
     assert ex.scaling_info == " · scaled from your push-up result (40)"
@@ -506,7 +507,7 @@ async def test_adjust_cache_one_lookup_for_shared_assessment_ids(
     )
     # Second block, same ids again.
     workout.blocks.append(workout.blocks[0].model_copy(deep=True))
-    await training_services.adjust_workout_from_basis(fake_db, workout)
+    await training_services.adjust_workout_from_basis(fake_db.as_async, workout)
 
     assert lookup_spy.calls == [(ALTERNATE,)]
     first, second = workout.blocks[0].exercises
@@ -523,7 +524,7 @@ async def test_adjust_cache_remembers_missing_assessment(
             basis_exercise("air-squat", min=3, assessmentId=ALTERNATE),
         ]
     )
-    await training_services.adjust_workout_from_basis(fake_db, workout)
+    await training_services.adjust_workout_from_basis(fake_db.as_async, workout)
     assert len(lookup_spy.calls) == 1
     assert [e.target for e in workout.blocks[0].exercises] == [2, 3]
 
@@ -544,7 +545,7 @@ async def test_adjust_cache_is_keyed_by_assessment_ids(
             ),
         ]
     )
-    await training_services.adjust_workout_from_basis(fake_db, workout)
+    await training_services.adjust_workout_from_basis(fake_db.as_async, workout)
     assert lookup_spy.calls == [(ALTERNATE,), (PREFERRED, ALTERNATE)]
     assert [e.target for e in workout.blocks[0].exercises] == [15, 30]
 
@@ -568,10 +569,13 @@ async def test_adjust_seed_workout_end_to_end(seeded_db: FakeAsyncDatabase) -> N
 
     async def run() -> ExercisePrescription:
         w = await training_services.get_workout_by_slug(seeded_db, slug)
-        await training_services.adjust_workout_from_basis(seeded_db, w)
+        assert w is not None
+        await training_services.adjust_workout_from_basis(seeded_db.as_async, w)
         return basis_ex(w)
 
-    probe = basis_ex(await training_services.get_workout_by_slug(seeded_db, slug))
+    probe_workout = await training_services.get_workout_by_slug(seeded_db, slug)
+    assert probe_workout is not None
+    probe = basis_ex(probe_workout)
     assert probe.basis is not None
     basis = probe.basis
     assert basis.assessment_id is not None

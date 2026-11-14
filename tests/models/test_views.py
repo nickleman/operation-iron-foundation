@@ -102,6 +102,6 @@ def test_phase_rejects_out_of_range(extra: dict[str, Any]) -> None:
 
 def test_week_requires_positive_number_and_workouts() -> None:
     with pytest.raises(ValidationError):
-        WeekWorkouts(week=0, workouts=[_workout()])  # type: ignore[list-item]
+        WeekWorkouts(week=0, workouts=[_workout()])
     with pytest.raises(ValidationError):
         WeekWorkouts(week=1, workouts=[])
