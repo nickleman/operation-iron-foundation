@@ -129,27 +129,10 @@ async def test_get_workout_by_slug_found(seeded_db: FakeAsyncDatabase) -> None:
     assert workout.slug == slug
 
 
-async def test_get_workout_by_slug_unknown_currently_raises_type_error(
+async def test_get_workout_by_slug_unknown_returns_none(
     seeded_db: FakeAsyncDatabase,
 ) -> None:
-    """Documents current behaviour: ``Workout(**None)`` blows up."""
-    with pytest.raises(TypeError):
-        await training_services.get_workout_by_slug(seeded_db, "nope")
-
-
-@pytest.mark.xfail(
-    strict=True,
-    reason="BUG: get_workout_by_slug is typed -> Workout but an unknown slug "
-    "crashes with an opaque TypeError (Workout(**None)) instead of a clear error",
-)
-async def test_get_workout_by_slug_unknown_gives_clear_outcome(
-    seeded_db: FakeAsyncDatabase,
-) -> None:
-    try:
-        result = await training_services.get_workout_by_slug(seeded_db, "nope")
-    except LookupError:
-        return
-    assert result is None
+    assert await training_services.get_workout_by_slug(seeded_db, "nope") is None
 
 
 async def test_get_workout_by_slug_with_exercises_collects_block_and_supplemental(

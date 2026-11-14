@@ -35,14 +35,17 @@ async def get_all_workouts_in_phase(db, phase_number: int):
     return workouts
 
 
-async def get_workout_by_slug(db, slug: str) -> Workout:
+async def get_workout_by_slug(db, slug: str) -> Workout | None:
     """
     Get {slug} workout from the database.
     Args:
         db: The database session.
         slug: The slug of the workout to retrieve
     """
-    return Workout(**(await db["workouts"].find_one({"slug": slug})))
+    response = await db["workouts"].find_one({"slug": slug})
+    if response is None:
+        return None
+    return Workout(**response)
 
 
 async def get_workout_by_slug_with_exercises(
