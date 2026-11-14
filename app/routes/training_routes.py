@@ -27,6 +27,41 @@ async def read_training_index(request: Request):
     )
 
 
+@training_router.get("/progress/", response_class=HTMLResponse)
+async def read_training_progress(request: Request):
+    """Training progress page"""
+    bests = training_services.load_training_bests()
+    return templates.TemplateResponse(
+        request,
+        "training/progress.jinja",
+        {
+            "title": "Training Progress",
+            "description": "Track your training progress and performance.",
+            "section": "Training Record",
+            "pushUpBest": bests["pushUpBest"],
+            "airSquatBest": bests["airSquatBest"],
+            "plankBest": bests["plankBest"],
+        },
+    )
+
+
+@training_router.get("/history/", response_class=HTMLResponse)
+async def read_training_history(request: Request):
+    """Training history page"""
+    history = training_services.load_training_history()
+    return templates.TemplateResponse(
+        request,
+        "training/history.jinja",
+        {
+            "title": "Training History",
+            "description": "Review completed training sessions and recorded results.",
+            "section": "Training Record",
+            "history": history,
+        },
+    )
+
+
+# NOTE: keep the catch-all /{slug}/ route last so it doesn't shadow static paths.
 @training_router.get("/{slug}/", response_class=HTMLResponse)
 async def read_training_detail(request: Request, slug: str):
     """Individual training detail page"""
@@ -118,39 +153,3 @@ async def read_training_phase(request: Request, phase_number: int):
             "phase": phase,
         },
     )
-
-
-@training_router.get("/progress/", response_class=HTMLResponse)
-async def read_training_progress(request: Request):
-    """Training progress page"""
-    bests = training_services.load_training_bests()
-    return templates.TemplateResponse(
-        request,
-        "training/progress.jinja",
-        {
-            "title": "Training Progress",
-            "description": "Track your training progress and performance.",
-            "section": "Training Record",
-            "pushUpBest": bests["pushUpBest"],
-            "airSquatBest": bests["airSquatBest"],
-            "plankBest": bests["plankBest"],
-        },
-    )
-
-
-@training_router.get("/history/", response_class=HTMLResponse)
-async def read_training_history(request: Request):
-    """Training history page"""
-    history = training_services.load_training_history()
-    return templates.TemplateResponse(
-        request,
-        "training/history.jinja",
-        {
-            "title": "Training History",
-            "description": "Review completed training sessions and recorded results.",
-            "section": "Training Record",
-            "history": history,
-        },
-    )
-
-
