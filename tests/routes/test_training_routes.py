@@ -53,6 +53,10 @@ DETROIT = ZoneInfo("America/Detroit")
 PHASE_1 = load_seed_json("phase-1")
 PHASE_1_FIRST = PHASE_1[0]["slug"]
 PHASE_1_ASSESSMENT = next(w for w in PHASE_1 if w["type"] == "assessment")
+# Only assessments that include inverted rows render the row-modification select.
+PHASE_2_ASSESSMENT = next(
+    w for w in load_seed_json("phase-2") if w["type"] == "assessment"
+)
 
 
 def _training_links(html: str) -> list[str]:
@@ -182,6 +186,36 @@ def test_detail_assessment_workout_with_saved_assessment(
     assert response.status_code == 200
     assert "assessment note" in response.text
     assert '"pushUp": 33' in response.text
+
+
+def test_detail_assessment_renders_row_modification_options_from_enum(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    from app.models.records import RowModification
+
+    response = client.get(f"/training/{PHASE_2_ASSESSMENT['slug']}/")
+    html = response.text
+    assert 'data-bind="assessmentData.assessmentRecord.rowModification"' in html
+    for member in RowModification:
+        assert re.search(
+            rf'<option value="{member.value}">\s*{member.label}\s*</option>', html
+        )
+
+
+def test_detail_assessment_with_saved_row_modification(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    from app.models.records import RowModification
+
+    insert_record(
+        seeded_db,
+        make_assessment_data(
+            PHASE_2_ASSESSMENT["assessmentId"],
+            row_modification=RowModification.MORE_UPRIGHT,
+        ),
+    )
+    response = client.get(f"/training/{PHASE_2_ASSESSMENT['slug']}/")
+    assert '"rowModification": "More Upright Regression"' in response.text
 
 
 def test_detail_regular_workout_has_no_assessment_data(client: TestClient) -> None:

@@ -192,4 +192,6 @@ def test_all_loader_modules_are_covered() -> None:
     ]
     on_disk = {p.stem for p in (REPO_ROOT / "app" / "scripts").glob("*.py")}
     on_disk.discard("__init__")
+    # One-off data migrations are tested in tests/test_migrate_row_modification.py.
+    on_disk.discard("migrate_row_modification")
     assert on_disk == {m.__name__.rsplit(".", 1)[1] for m in modules}

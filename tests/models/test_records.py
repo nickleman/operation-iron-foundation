@@ -1,10 +1,12 @@
 """Tests for ``app.models.records``."""
 
 import copy
+import json
 from datetime import datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import bson
 import pytest
 from bson import ObjectId
 from pydantic import ValidationError
@@ -13,6 +15,7 @@ from app.models.records import (
     AssessmentData,
     AssessmentRecord,
     MissionData,
+    RowModification,
     UiData,
     WorkoutData,
     date_from_str_or_dt,
@@ -263,7 +266,7 @@ def test_workout_bad_completed_on_rejected() -> None:
 )
 def test_assessment_record_empty_string_to_none(field: str) -> None:
     rec = AssessmentRecord(**{field: ""})
-    assert rec.model_dump(exclude={"row_modifiction", "notes"}) == dict.fromkeys(
+    assert rec.model_dump(exclude={"row_modification", "notes"}) == dict.fromkeys(
         ["push_up", "air_squat", "wall_sit", "plank", "inverted_row",
          "capacity_rounds", "capacity_reps"],
         None,
@@ -276,7 +279,7 @@ def test_assessment_record_numeric_strings_coerced() -> None:
 
 def test_assessment_record_defaults() -> None:
     rec = AssessmentRecord()
-    assert rec.row_modifiction == "standard"
+    assert rec.row_modification is RowModification.STANDARD
     assert rec.notes == ""
 
 
@@ -314,14 +317,77 @@ def test_assessment_create_default_shape() -> None:
     assert data.ui_data.completion_text == ""
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="BUG: create_default uses key 'rowModification' but the field alias is "
-    "'rowModifiction', so the default is silently dropped",
-)
 def test_assessment_create_default_row_modification_is_applied() -> None:
     data = AssessmentData(**AssessmentData.create_default("baseline")["assessmentData"])
-    assert data.assessment_record.row_modifiction == "Standard"
+    assert data.assessment_record.row_modification is RowModification.STANDARD
+
+
+def test_assessment_row_modification_alias_round_trips() -> None:
+    data = _assessment(rowModification="More Upright Regression")
+    signals = data.to_datastar()
+    assert (
+        signals["assessmentData"]["assessmentRecord"]["rowModification"]
+        == "More Upright Regression"
+    )
+    restored = AssessmentData.from_datastar(signals)
+    assert restored.assessment_record.row_modification == "More Upright Regression"
+
+
+@pytest.mark.parametrize("member", list(RowModification))
+def test_assessment_row_modification_datastar_round_trip_each_value(
+    member: RowModification,
+) -> None:
+    signals = _assessment(rowModification=member.value).to_datastar()
+    value = signals["assessmentData"]["assessmentRecord"]["rowModification"]
+    assert type(value) is str or type(value) is RowModification
+    assert value == member.value
+    restored = AssessmentData.from_datastar(signals)
+    assert restored.assessment_record.row_modification is member
+
+
+def test_row_modification_values_and_labels() -> None:
+    assert [(m.value, m.label) for m in RowModification] == [
+        ("Standard", "Standard body position"),
+        ("More Upright Regression", "More upright regression"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("standard", RowModification.STANDARD),
+        ("STANDARD", RowModification.STANDARD),
+        (" more upright regression ", RowModification.MORE_UPRIGHT),
+        ("More Upright Regression", RowModification.MORE_UPRIGHT),
+        (RowModification.MORE_UPRIGHT, RowModification.MORE_UPRIGHT),
+    ],
+)
+def test_row_modification_is_case_insensitive(
+    raw: str, expected: RowModification
+) -> None:
+    rec = AssessmentRecord(rowModification=raw)  # type: ignore[arg-type]
+    assert rec.row_modification is expected
+
+
+@pytest.mark.parametrize("raw", ["incline", "", None, 3])
+def test_row_modification_unknown_value_raises(raw: Any) -> None:
+    with pytest.raises(ValidationError):
+        AssessmentRecord(rowModification=raw)
+
+
+def test_row_modification_dumps_plain_str_to_db_and_datastar() -> None:
+    data = _assessment(rowModification="More Upright Regression")
+    db_value = data.model_dump(context={"db": True})["assessment_record"][
+        "row_modification"
+    ]
+    datastar_value = data.to_datastar()["assessmentData"]["assessmentRecord"][
+        "rowModification"
+    ]
+    for value in (db_value, datastar_value):
+        assert value == "More Upright Regression"
+    # Must be BSON/JSON friendly: encodes as a plain string.
+    assert bson.encode({"v": db_value}) == bson.encode({"v": "More Upright Regression"})
+    assert json.dumps(datastar_value) == '"More Upright Regression"'
 
 
 def test_assessment_slug_alias_is_assessment_id() -> None:
@@ -389,11 +455,11 @@ def test_assessment_merge_returns_new_instance_and_keeps_inputs() -> None:
 
 
 def test_assessment_merge_non_none_defaults_override_other() -> None:
-    # row_modifiction/notes default to non-None values, so self always wins them.
+    # row_modification/notes default to non-None values, so self always wins them.
     mine = _assessment()
-    other = _assessment(rowModifiction="incline", notes="hi")
+    other = _assessment(rowModification="More Upright Regression", notes="hi")
     merged = mine.merge(other)
-    assert merged.assessment_record.row_modifiction == "standard"
+    assert merged.assessment_record.row_modification is RowModification.STANDARD
     assert merged.assessment_record.notes == ""
 
 

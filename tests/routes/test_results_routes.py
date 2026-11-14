@@ -218,6 +218,19 @@ def test_record_assessment_without_completed_on_stamps_now(
     assert doc["completed_on"].astimezone(DETROIT) == NOW
 
 
+def test_record_assessment_persists_row_modification(
+    client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
+) -> None:
+    payload = make_assessment_data(ASSESSMENT_SLUG).to_datastar()
+    payload["assessmentData"]["assessmentRecord"]["rowModification"] = (
+        "More Upright Regression"
+    )
+    post_signals(client, "/results/record/assessment", payload)
+
+    (doc,) = _records(seeded_db)
+    assert doc["assessment_record"]["row_modification"] == "More Upright Regression"
+
+
 def test_record_assessment_preserves_existing_completed_on(
     client: TestClient, seeded_db: FakeAsyncDatabase, frozen_now: None
 ) -> None:

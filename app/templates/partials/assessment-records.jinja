@@ -47,12 +47,11 @@
                     placeholder="Clean repetitions" />
                 <select id="assessment-row-modification" data-bind="assessmentData.assessmentRecord.rowModification"
                     class="mt-2 w-full rounded-md border border-(--iron-border) bg-white px-3 py-2 text-sm text-(--iron-ink)">
-                    <option value="Standard">
-                        Standard body position
+                    {% for option in RowModification %}
+                    <option value="{{ option.value }}">
+                        {{ option.label }}
                     </option>
-                    <option value="More Upright Regression">
-                        More upright regression
-                    </option>
+                    {% endfor %}
                 </select>
             </label>
             {% endif %}

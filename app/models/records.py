@@ -1,5 +1,6 @@
 from collections.abc import Mapping
 from datetime import datetime
+from enum import StrEnum
 from typing import Annotated, Any, Literal, TypeVar
 from zoneinfo import ZoneInfo
 
@@ -17,7 +18,8 @@ from app.models.base import PyObjectId
 # Create a helper funciton for nested dictionary merging
 K = TypeVar("K")
 
-def deep_dict_merge[K](base:Mapping[K, Any], other:Mapping[K, Any]) -> dict[K, Any]:
+
+def deep_dict_merge[K](base: Mapping[K, Any], other: Mapping[K, Any]) -> dict[K, Any]:
     """Recursively merge two dicts, letting ``other`` override ``base``.
 
     A value in ``other`` replaces the value in ``base`` for the same key,
@@ -167,6 +169,24 @@ class WorkoutData(BaseModel):
         }
 
 
+class RowModification(StrEnum):
+    """Body-position variation used for inverted rows (stored as the value)."""
+
+    STANDARD = "Standard"
+    MORE_UPRIGHT = "More Upright Regression"
+
+    @property
+    def label(self) -> str:
+        """Human-readable text for the assessment form's ``<option>``."""
+        return _ROW_MODIFICATION_LABELS[self]
+
+
+_ROW_MODIFICATION_LABELS: dict[RowModification, str] = {
+    RowModification.STANDARD: "Standard body position",
+    RowModification.MORE_UPRIGHT: "More upright regression",
+}
+
+
 class AssessmentRecord(BaseModel):
     push_up: int | None = Field(
         None, alias="pushUp", description="Number of push-ups completed"
@@ -183,9 +203,9 @@ class AssessmentRecord(BaseModel):
     inverted_row: int | None = Field(
         None, alias="invertedRow", description="Number of inverted rows completed"
     )
-    row_modifiction: str = Field(
-        "standard",
-        alias="rowModifiction",
+    row_modification: RowModification = Field(
+        RowModification.STANDARD,
+        alias="rowModification",
         description="Type of modification used for inverted rows",
     )
     capacity_rounds: int | None = Field(
@@ -201,6 +221,16 @@ class AssessmentRecord(BaseModel):
     notes: str = Field(
         "", alias="notes", description="Additional notes for the mission"
     )
+
+    @field_validator("row_modification", mode="before")
+    @classmethod
+    def normalise_row_modification(cls, value: Any) -> Any:
+        """Match enum values case-insensitively; unknown values fail validation."""
+        if isinstance(value, str):
+            for member in RowModification:
+                if member.value.lower() == value.strip().lower():
+                    return member
+        return value
 
     @field_validator(
         "push_up",
@@ -267,7 +297,7 @@ class AssessmentData(BaseModel):
                 "assessmentRecord": {
                     "pushUp": "",
                     "invertedRow": "",
-                    "rowModification": "Standard",
+                    "rowModification": RowModification.STANDARD.value,
                     "airSquat": "",
                     "plank": "",
                     "wallSit": "",
