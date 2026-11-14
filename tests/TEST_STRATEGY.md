@@ -18,7 +18,8 @@ no MongoDB server required (real-Mongo tests are a later, additive layer).
   clearly wrong, add the test as `@pytest.mark.xfail(strict=True, reason="BUG: ...")` and list it.
 - **Warnings are errors** (`filterwarnings = ["error"]`). A third-party warning may be ignored only
   with a narrowly scoped filter plus a comment explaining why it can't be fixed.
-- Python 3.11-compatible test code (no PEP 695 generics, no `type` statements). Type hints everywhere.
+- Python 3.13-compatible test code (the Debian 13 deploy target; 3.12+ syntax is fine, 3.14-only
+  features are not). Type hints everywhere.
   `ruff format` + `ruff check` clean.
 
 ## 2. Layout
