@@ -1,0 +1,7 @@
+{#- "3 × 10 reps", "3 × 8–12 reps", plus " · 2 × 10 lb dumbbells" when loaded. -#}
+{%- macro target_text(prescription) -%}
+{%- set reps = prescription.target ~ ("–" ~ prescription.target_max if prescription.target_max else "") -%}
+{%- set unit = prescription.unit or "" -%}
+{%- set text = ((prescription.sets or 1) ~ " × " ~ reps ~ " " ~ unit) | trim -%}
+{{ text ~ (" · " ~ prescription.load.label if prescription.load else "") }}
+{%- endmacro -%}

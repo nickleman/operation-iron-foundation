@@ -1,3 +1,4 @@
+{% import "macros/prescription.jinja" as prescription_macros %}
 <section class="border border-khaki-400 bg-white">
     <div class="border-b border-khaki-400 bg-khaki-100 px-5 py-4 md:px-6">
         <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
@@ -25,9 +26,7 @@
         {% elif prescription.type == "timed" %}
         {% set target = prescription.instruction | default("Maximum clean hold") %}
         {% elif prescription.target is defined and prescription.target is not none %}
-        {% set sets = prescription.sets | default(1) %}
-        {% set unit = prescription.unit | default("") %}
-        {% set target = (sets ~ " × " ~ prescription.target ~ " " ~ unit) | trim %}
+        {% set target = prescription_macros.target_text(prescription) %}
         {% else %}
         {% set target = None %}
         {% endif %}

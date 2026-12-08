@@ -24,11 +24,12 @@
        Illustration
        ================================================================ -->
 
+{% if exercise.illustration %}
 <section class="mx-auto max-w-5xl px-6 md:px-10">
     <figure class="exercise-illustration">
         <div class="overflow-hidden border border-khaki-400 bg-white shadow-sm print:shadow-none">
-            <img src=/static/{{exercise.illustration.src}} alt={{exercise.illustration.alt}} loading="lazy" decoding="async"
-                class="mx-auto block max-h-162.5 w-full object-contain" />
+            <img src="/static/{{ exercise.illustration.src.lstrip('/') }}" alt="{{ exercise.illustration.alt }}"
+                loading="lazy" decoding="async" class="mx-auto block max-h-162.5 w-full object-contain" />
         </div>
 
         <figcaption
@@ -41,7 +42,9 @@
             </span>
             {% endif %}
         </figcaption>
+    </figure>
 </section>
+{% endif %}
 
 <!--   ================================================================
        Metadata

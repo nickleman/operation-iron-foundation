@@ -37,14 +37,17 @@ def test_slug_route_is_registered_after_static_routes() -> None:
 # --- Added route integration tests -----------------------------------------
 
 import re
+import copy
 from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import datetime
+from typing import Any
 from zoneinfo import ZoneInfo
 
 from app.dependencies import get_display_tz
 from app.main import app as fastapi_app
 from tests.fakes.mongo import FakeAsyncDatabase
+from app.models.training import WorkoutCreate
 from tests.helpers import (
     insert_record,
     load_seed_json,
@@ -445,3 +448,77 @@ def test_phase_unknown_renders_404_page_with_status_200(client: TestClient) -> N
 
 def test_phase_non_integer_is_validation_error(client: TestClient) -> None:
     assert client.get("/training/phase/abc").status_code == 422
+
+
+# -- rep ranges and loads -----------------------------------------------------
+
+
+def _insert_custom_workout(
+    db: FakeAsyncDatabase,
+    block_exercises: list[dict[str, Any]],
+    supplemental_exercises: list[dict[str, Any]] | None = None,
+) -> str:
+    """Insert a Phase 3-shaped workout with the given prescriptions; return its slug."""
+    raw = copy.deepcopy(load_seed_json("phase-3")[0])
+    raw.update(slug="custom-load-test", week=9, day=1)
+    raw["blocks"] = [{"name": "Test Block", "exercises": block_exercises}]
+    if supplemental_exercises is not None:
+        raw["supplemental"]["exercises"] = supplemental_exercises
+    db.sync["workouts"].insert_one(WorkoutCreate(**raw).model_dump())
+    return raw["slug"]
+
+
+def _fixed(**fields: Any) -> dict[str, Any]:
+    return {"exercise": "push-up", "type": "fixed", "unit": "reps", **fields}
+
+
+def test_block_renders_unchanged_target_without_range_or_load(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    slug = _insert_custom_workout(seeded_db, [_fixed(sets=3, target=10)])
+    html = client.get(f"/training/{slug}/").text
+    assert "3 × 10 reps" in html
+    assert "3 × 10–" not in html
+    assert " lb " not in html
+
+
+def test_block_renders_range_and_load(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    load = {"implement": "dumbbell", "weight": 10, "count": 2}
+    slug = _insert_custom_workout(
+        seeded_db, [_fixed(sets=3, target=8, targetMax=12, load=load)]
+    )
+    html = client.get(f"/training/{slug}/").text
+    assert "3 × 8–12 reps · 2 × 10 lb dumbbells" in html
+
+
+def test_block_renders_range_without_load(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    slug = _insert_custom_workout(seeded_db, [_fixed(sets=3, target=8, targetMax=12)])
+    html = client.get(f"/training/{slug}/").text
+    assert "3 × 8–12 reps" in html
+    assert " lb " not in html
+
+
+def test_block_renders_load_without_range(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    load = {"implement": "kettlebell", "weight": 10}
+    slug = _insert_custom_workout(seeded_db, [_fixed(sets=1, target=3, load=load)])
+    html = client.get(f"/training/{slug}/").text
+    assert "1 × 3 reps · 10 lb kettlebell" in html
+
+
+def test_supplemental_renders_range_and_load(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    load = {"implement": "dumbbell", "weight": 10, "count": 2}
+    slug = _insert_custom_workout(
+        seeded_db,
+        [_fixed(sets=1, target=5)],
+        [{**_fixed(sets=3, target=8, targetMax=12, load=load), "type": "optional"}],
+    )
+    html = client.get(f"/training/{slug}/").text
+    assert "3 × 8–12 reps · 2 × 10 lb dumbbells" in html

@@ -2,8 +2,13 @@
 
 import re
 
+import copy
+
 from fastapi.testclient import TestClient
 
+from app.models.exercise import ExerciseCreate
+from app.scripts.load_exercises_to_db import modify_exercises
+from tests.fakes.mongo import FakeAsyncDatabase
 from tests.helpers import load_seed_json
 
 EXERCISES = load_seed_json("exercises")
@@ -60,3 +65,25 @@ def test_detail_unknown_slug_renders_404_page_with_status_200(
     # Current behaviour: the 404 template is returned with HTTP 200.
     assert response.status_code == 200
     assert "Page Not Found" in response.text
+
+
+def test_exercise_without_illustration_renders(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    raw = copy.deepcopy(FIRST)
+    raw.pop("illustration", None)
+    raw.update(slug="no-picture", number=999, name="No Picture Exercise")
+    modify_exercises([raw])
+    seeded_db.sync["exercises"].insert_one(ExerciseCreate(**raw).model_dump())
+    response = client.get("/exercise/no-picture/")
+    assert response.status_code == 200
+    assert "No Picture Exercise" in response.text
+    assert "exercise-illustration" not in response.text
+
+
+def test_exercise_illustration_attributes_are_quoted(client: TestClient) -> None:
+    html = client.get(f"/exercise/{FIRST['slug']}/").text
+    img = re.search(r"<img[^>]*>", html)
+    assert img is not None
+    assert 'src="' in img.group(0)
+    assert 'alt="' in img.group(0)

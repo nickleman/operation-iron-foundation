@@ -1,3 +1,4 @@
+{% import "macros/prescription.jinja" as prescription_macros %}
 <section class="border-2 border-dashed border-iron-700 bg-khaki-100 p-5 md:p-6">
     <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
@@ -33,7 +34,7 @@
         <!--       exercise?.name ?? prescription.exercise; -->
         {% set name = exercise.name if exercise else prescription.exercise %}
         {% set detail_parts = [
-        prescription.sets ~ " × " ~ prescription.target ~ " " ~ prescription.unit if prescription.sets and
+        prescription_macros.target_text(prescription) if prescription.sets and
         prescription.target and prescription.unit else None,
         prescription.rest ~ " sec" if prescription.rest else None,
         prescription.note if prescription.note else None
