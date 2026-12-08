@@ -10,6 +10,7 @@ from app.models.training import (
     Phase,
     PhaseCreate,
     PrescriptionBasis,
+    PrescriptionLoad,
     RecoveryActivity,
     SupplementalSession,
     WarmupActivity,
@@ -192,3 +193,67 @@ def test_all_seed_workouts_validate(phase: int) -> None:
     assert raw
     for item in raw:
         assert WorkoutCreate(**item).phase == phase
+
+
+# -- load and rep range ---------------------------------------------------------
+
+
+def test_load_label_singular_and_plural() -> None:
+    assert (
+        PrescriptionLoad(implement="kettlebell", weight=15).label == "15 lb kettlebell"
+    )
+    assert (
+        PrescriptionLoad(implement="dumbbell", weight=10, count=2).label
+        == "2 × 10 lb dumbbells"
+    )
+
+
+def test_prescription_range_and_load_by_alias() -> None:
+    p = ExercisePrescription.model_validate(
+        {
+            "exercise": "arnold-press",
+            "type": "fixed",
+            "sets": 3,
+            "target": 8,
+            "targetMax": 12,
+            "unit": "reps",
+            "load": {"implement": "kettlebell", "weight": 10},
+        }
+    )
+    assert (p.target, p.target_max) == (8, 12)
+    assert p.load is not None
+    assert p.load.count == 1
+
+
+def test_prescription_new_fields_default_none() -> None:
+    p = ExercisePrescription.model_validate(
+        {"exercise": "push-up", "type": "fixed", "target": 5}
+    )
+    assert p.target_max is None
+    assert p.load is None
+
+
+@pytest.mark.parametrize(("target", "target_max"), [(12, 12), (12, 8), (None, 12)])
+def test_prescription_rejects_bad_range(target: int | None, target_max: int) -> None:
+    with pytest.raises(ValidationError):
+        ExercisePrescription.model_validate(
+            {
+                "exercise": "x",
+                "type": "fixed",
+                "target": target,
+                "targetMax": target_max,
+            }
+        )
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"implement": "barbell", "weight": 10},
+        {"implement": "dumbbell", "weight": 0},
+        {"implement": "dumbbell", "weight": 10, "count": 0},
+    ],
+)
+def test_load_rejects_unknown_implement_and_non_positive(bad: dict[str, Any]) -> None:
+    with pytest.raises(ValidationError):
+        PrescriptionLoad.model_validate(bad)

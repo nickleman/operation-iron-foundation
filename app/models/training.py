@@ -1,7 +1,8 @@
 from enum import StrEnum
+from typing import Self
 
 from pydantic import BaseModel as pydanticBaseModel
-from pydantic import ConfigDict, Field
+from pydantic import ConfigDict, Field, model_validator
 
 from app.models.base import PyObjectId
 
@@ -78,6 +79,26 @@ class PrescriptionBasis(BaseModel):
     )
 
 
+class LoadImplement(StrEnum):
+    kettlebell = "kettlebell"
+    dumbbell = "dumbbell"
+
+
+class PrescriptionLoad(BaseModel):
+    """External load for a prescription: which implement, how heavy, how many."""
+
+    implement: LoadImplement = Field(..., description="Kettlebell or dumbbell")
+    weight: int = Field(..., gt=0, description="Weight of one implement in lb")
+    count: int = Field(1, gt=0, description="How many of the implement are used")
+
+    @property
+    def label(self) -> str:
+        """``"15 lb kettlebell"`` or ``"2 × 10 lb dumbbells"``."""
+        if self.count == 1:
+            return f"{self.weight} lb {self.implement}"
+        return f"{self.count} × {self.weight} lb {self.implement}s"
+
+
 class ExercisePrescription(BaseModel):
     exercise: str = Field(
         ..., min_length=1, max_length=100, description="Exercise slug"
@@ -88,6 +109,12 @@ class ExercisePrescription(BaseModel):
     sets: int | None = Field(None, gt=0, description="Number of sets")
     target: int | None = Field(
         None, gt=0, description="Target, used when no basis exists"
+    )
+    target_max: int | None = Field(
+        None,
+        gt=0,
+        alias="targetMax",
+        description="Top of a target range; target is then the bottom",
     )
     unit: ExerciseUnit | None = Field(None, description="Units of activity")
 
@@ -108,7 +135,20 @@ class ExercisePrescription(BaseModel):
         None, description="Information for deriveing the target"
     )
 
+    load: PrescriptionLoad | None = Field(
+        None, description="External load (implement and weight), if any"
+    )
+
     _scaling_info: str | None = None
+
+    @model_validator(mode="after")
+    def _check_target_range(self) -> Self:
+        if self.target_max is not None:
+            if self.target is None:
+                raise ValueError("targetMax requires target")
+            if self.target_max <= self.target:
+                raise ValueError("targetMax must be greater than target")
+        return self
 
     @property
     def scaling_info(self) -> str | None:
