@@ -106,6 +106,70 @@ def test_history_renders_with_empty_history(client: TestClient) -> None:
     assert response.status_code == 200
 
 
+def test_history_shows_workout_details_and_local_date(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    workout = PHASE_1[0]
+    insert_record(
+        seeded_db,
+        make_workout_data(
+            workout["slug"],
+            completed=True,
+            completed_on=datetime(2026, 1, 5, 22, 0, tzinfo=DETROIT),
+        ),
+    )
+    with display_tz(DETROIT):
+        detroit = client.get("/training/history/").text
+    with display_tz(ZoneInfo("UTC")):
+        utc = client.get("/training/history/").text
+    assert workout["title"] in detroit
+    assert (
+        f"Phase {workout['phase']} · Week {workout['week']} ·\n"
+        f"                            Day {workout['day']}"
+    ) in detroit
+    assert "1/5/2026" in detroit
+    assert "1/6/2026" in utc
+    assert "1 Recorded Session" in detroit
+
+
+def test_history_never_completed_record_renders(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(seeded_db, make_workout_data(PHASE_1_FIRST))
+    response = client.get("/training/history/")
+    assert response.status_code == 200
+    assert "Not completed" in response.text
+
+
+def test_history_escapes_user_entered_text(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(
+        seeded_db,
+        make_workout_data(
+            PHASE_1_FIRST,
+            notes="<script>alert('x')</script>",
+            effort="<b>hard</b>",
+        ),
+    )
+    response = client.get("/training/history/")
+    assert "<script>alert" not in response.text
+    assert "&lt;script&gt;alert(&#39;x&#39;)&lt;/script&gt;" in response.text
+    assert "<b>hard</b>" not in response.text
+    assert "&lt;b&gt;hard&lt;/b&gt;" in response.text
+
+
+def test_history_record_without_workout_falls_back_to_slug(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    insert_record(seeded_db, make_workout_data("retired-workout"))
+    response = client.get("/training/history/")
+    assert response.status_code == 200
+    assert "retired-workout" in response.text
+    assert "None" not in response.text
+    assert "Phase " not in response.text
+
+
 # -- /training/{slug}/ --------------------------------------------------------
 
 

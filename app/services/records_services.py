@@ -2,9 +2,33 @@ from collections.abc import Iterable
 
 from pymongo.asynchronous.database import AsyncDatabase
 
-from ..models.records import AssessmentData, WorkoutData
+from ..models.records import AssessmentData, TrainingHistory, WorkoutData
 
 RECORDS_COLLECTION = "records"
+WORKOUTS_COLLECTION = "workouts"
+
+# Every workout record joined to its workout's title, phase, week and day,
+# newest completion first (never-completed records sort last). A record whose
+# slug matches no workout is kept; the joined fields are simply absent.
+TRAINING_HISTORY_PIPELINE: list[dict] = [
+    {"$match": {"record_type": "workout"}},
+    {
+        "$lookup": {
+            "from": WORKOUTS_COLLECTION,
+            "localField": "slug",
+            "foreignField": "slug",
+            "as": "workout",
+        }
+    },
+    {
+        "$set": {
+            field: {"$arrayElemAt": [f"$workout.{field}", 0]}
+            for field in ("title", "phase", "week", "day")
+        }
+    },
+    {"$project": {"workout": 0}},
+    {"$sort": {"completed_on": -1, "_id": -1}},
+]
 
 
 async def get_workout_data_by_slug(db: AsyncDatabase, slug: str) -> WorkoutData | None:
@@ -32,6 +56,18 @@ async def save_workout_data(db: AsyncDatabase, workout_data: WorkoutData) -> Non
 async def clear_workout_data(db: AsyncDatabase, slug: str) -> None:
     filter_criteria = {"slug": slug, "record_type": "workout"}
     await db[RECORDS_COLLECTION].delete_one(filter_criteria)
+
+
+async def get_training_history(db: AsyncDatabase) -> list[TrainingHistory]:
+    """
+    Get every workout record with its workout's title, phase, week and day,
+    newest completion first. Records with no matching workout have those
+    fields set to None.
+    Args:
+        db: The database session.
+    """
+    cursor = await db[RECORDS_COLLECTION].aggregate(TRAINING_HISTORY_PIPELINE)
+    return [TrainingHistory(**doc) async for doc in cursor]
 
 
 async def get_workout_data_by_slugs(db, slugs: list[str]) -> dict[str, WorkoutData]:

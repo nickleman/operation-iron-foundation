@@ -47,9 +47,10 @@ async def read_training_progress(request: Request):
 
 
 @training_router.get("/history/", response_class=HTMLResponse)
-async def read_training_history(request: Request):
+async def read_training_history(request: Request, tz: DisplayTZ):
     """Training history page"""
-    history = training_services.load_training_history()
+    db = get_database()
+    history = await records_services.get_training_history(db)
     return templates.TemplateResponse(
         request,
         "training/history.jinja",
@@ -58,6 +59,7 @@ async def read_training_history(request: Request):
             "description": "Review completed training sessions and recorded results.",
             "section": "Training Record",
             "history": history,
+            "tz": tz,
         },
     )
 

@@ -394,6 +394,9 @@ html {
   .cursor-pointer {
     cursor: pointer;
   }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .flex-col {
     flex-direction: column;
   }
@@ -475,6 +478,9 @@ html {
     border-top-width: calc(1px * var(--tw-divide-y-reverse));
     border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
   }
+  :where(.divide-\[var\(--iron-border\)\] > :not(:last-child)) {
+    border-color: var(--iron-border);
+  }
   :where(.divide-khaki-300 > :not(:last-child)) {
     border-color: var(--color-khaki-300);
   }
@@ -547,6 +553,12 @@ html {
   .border-\(--iron-olive\) {
     border-color: var(--iron-olive);
   }
+  .border-\[var\(--iron-border\)\] {
+    border-color: var(--iron-border);
+  }
+  .border-\[var\(--iron-olive\)\] {
+    border-color: var(--iron-olive);
+  }
   .border-field-blue {
     border-color: var(--color-field-blue);
   }
@@ -600,6 +612,12 @@ html {
   }
   .bg-\[\#fce9e9\] {
     background-color: #fce9e9;
+  }
+  .bg-\[var\(--iron-olive\)\] {
+    background-color: var(--iron-olive);
+  }
+  .bg-\[var\(--iron-paper\)\] {
+    background-color: var(--iron-paper);
   }
   .bg-iron-700 {
     background-color: var(--color-iron-700);
@@ -825,6 +843,10 @@ html {
     --tw-tracking: 0.12em;
     letter-spacing: 0.12em;
   }
+  .tracking-\[0\.14em\] {
+    --tw-tracking: 0.14em;
+    letter-spacing: 0.14em;
+  }
   .tracking-\[0\.16em\] {
     --tw-tracking: 0.16em;
     letter-spacing: 0.16em;
@@ -852,6 +874,12 @@ html {
   }
   .text-\[\#2f5d3a\] {
     color: #2f5d3a;
+  }
+  .text-\[var\(--iron-ink\)\] {
+    color: var(--iron-ink);
+  }
+  .text-\[var\(--iron-muted\)\] {
+    color: var(--iron-muted);
   }
   .text-field-green {
     color: var(--color-field-green);
@@ -953,6 +981,9 @@ html {
     .hover\:bg-khaki-100:hover {
       background-color: var(--color-khaki-100);
     }
+    .hover\:text-\[var\(--iron-olive\)\]:hover {
+      color: var(--iron-olive);
+    }
     .hover\:text-iron-700:hover {
       color: var(--color-iron-700);
     }
@@ -1035,6 +1066,9 @@ html {
     }
     .md\:items-end {
       align-items: flex-end;
+    }
+    .md\:items-start {
+      align-items: flex-start;
     }
     .md\:justify-between {
       justify-content: space-between;

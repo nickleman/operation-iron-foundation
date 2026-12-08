@@ -4,10 +4,17 @@ from typing import Any, cast
 from zoneinfo import ZoneInfo
 
 from fastapi.templating import Jinja2Templates
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from app.models.records import RowModification
 
-templates = Jinja2Templates(directory="app/templates")
+# Starlette's default only autoescapes .html/.htm/.xml; our templates are .jinja.
+templates = Jinja2Templates(
+    env=Environment(
+        loader=FileSystemLoader("app/templates"),
+        autoescape=select_autoescape(["html", "htm", "xml", "jinja"]),
+    )
+)
 
 # Jinja leaves Environment.globals unannotated, so type checkers infer its value
 # type from the DEFAULT_NAMESPACE literal and reject anything else. It accepts Any.

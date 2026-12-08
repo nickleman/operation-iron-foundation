@@ -181,6 +181,15 @@ class WorkoutData(BaseModel):
         }
 
 
+class TrainingHistory(WorkoutData):
+    """A workout record plus fields joined from its workout (None if unmatched)."""
+
+    title: str | None = None
+    phase: int | None = None
+    week: int | None = None
+    day: int | None = None
+
+
 class RowModification(StrEnum):
     """Body-position variation used for inverted rows (stored as the value)."""
 

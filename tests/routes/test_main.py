@@ -1,8 +1,10 @@
 """Tests for ``app.main``: the home page and the lifespan."""
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app as fastapi_app
+from tests.helpers import load_seed_json
 
 
 def test_home_page_renders(client: TestClient) -> None:
@@ -29,3 +31,31 @@ def test_static_files_mounted(client: TestClient) -> None:
 def test_unknown_path_is_framework_404(client: TestClient) -> None:
     response = client.get("/no/such/page")
     assert response.status_code == 404
+
+
+def test_jinja_templates_autoescape() -> None:
+    # Starlette only autoescapes .html/.htm/.xml by default; ours are .jinja.
+    from app.resources import templates
+
+    autoescape = templates.env.autoescape
+    assert callable(autoescape) and autoescape("page.jinja") is True
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/",
+        "/exercise/",
+        f"/exercise/{load_seed_json('exercises')[0]['slug']}/",
+        "/training/",
+        "/training/phase/1",
+        "/training/history/",
+        "/training/progress/",
+        f"/training/{load_seed_json('phase-1')[0]['slug']}/",
+    ],
+)
+def test_pages_have_no_double_escaped_markup(client: TestClient, url: str) -> None:
+    # Template markup (partials, mission-brief content) must not be escaped.
+    response = client.get(url)
+    assert response.status_code == 200
+    assert "&lt;" not in response.text

@@ -1,48 +1,144 @@
 {% extends "layouts/base.jinja" %}
 
 {% block content %}
-    <div class="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
-        <header class="mb-10">
-            <div
-                class="text-xs font-bold uppercase tracking-[0.16em]
-             text-(--iron-olive)"
-            >
-                Training Record
+<div class="mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
+    <header class="mb-10">
+        <div class="text-xs font-bold uppercase tracking-[0.16em]
+             text-(--iron-olive)">
+            Training Record
+        </div>
+
+        <h1 class="mt-2 text-3xl font-bold uppercase tracking-wide
+             text-(--iron-ink)">
+            Training History
+        </h1>
+
+        <p class="mt-3 max-w-2xl text-sm leading-6
+             text-(--iron-muted)">
+            Review completed sessions and assessment recorded training
+            results. Use the record to identify trends rather than chase
+            isolated numbers.
+        </p>
+    </header>
+
+    <div class="overflow-hidden rounded-xl border
+                    border-[var(--iron-border)]
+                    bg-[var(--iron-paper)]">
+
+        <div class="border-b border-[var(--iron-border)]
+                      bg-[var(--iron-olive)] px-5 py-4">
+            <div class="text-xs font-bold uppercase tracking-[0.14em]
+                        text-white/70">
+                Session Log
             </div>
 
-            <h1
-                class="mt-2 text-3xl font-bold uppercase tracking-wide
-             text-(--iron-ink)"
-            >
-                Training History
-            </h1>
-
-            <p
-                class="mt-3 max-w-2xl text-sm leading-6
-             text-(--iron-muted)"
-            >
-                Review completed training sessions and recorded results.
-            </p>
-        </header>
-
-        <div class="overflow-hidden border border-khaki-400 bg-white">
-            <div
-                class="border-b border-iron-700 bg-iron-900 px-5 py-4
-             text-khaki-100 md:px-6"
-            >
-                <p class="field-label text-khaki-300">Training History</p>
-
-                <h2 class="mt-1 text-2xl uppercase">Completed Sessions</h2>
-            </div>
-
-            <div class="divide-y divide-khaki-300">
-                <div class="px-5 py-4 md:px-6 md:py-6">
-                    <p class="field-label text-khaki-300">No training history</p>
-                    <p class="mt-2 text-muted">
-                        Your training history will appear here once you complete workouts.
-                    </p>
-                </div>
+            <div class="mt-1 text-lg font-bold uppercase
+                        tracking-wide text-white">
+                {{ history|length }} Recorded Session{{ "" if history|length == 1 else "s"}}
             </div>
         </div>
+
+        <div class="divide-y divide-[var(--iron-border)]">
+            {% for entry in history %}
+
+            {% set slug = entry.slug | urlencode %}
+            {% set title = entry.title or entry.slug %}
+
+            <article class="px-5 py-5 md:px-6">
+                <div class="flex flex-col gap-4
+                              md:flex-row md:items-start
+                              md:justify-between">
+
+                    <div>
+                        {% if entry.phase %}
+                        <div class="text-xs font-bold uppercase
+                                    tracking-[0.12em]
+                                    text-[var(--iron-muted)]">
+                            Phase {{entry.phase}} · Week {{entry.week}} ·
+                            Day {{entry.day}}
+                        </div>
+                        {% endif %}
+
+                        <h2 class="mt-1 text-base font-bold
+                                   text-[var(--iron-ink)]">
+                            <a href="/training/{{slug}}/" class="transition hover:text-[var(--iron-olive)]">
+                                {{title}}
+                            </a>
+                        </h2>
+
+                        <div class="mt-1 text-sm
+                                    text-[var(--iron-muted)]">
+                            {% if entry.completed_on %}
+                            {{ entry.completed_on | localtime(tz, '%-m/%-d/%Y') }}
+                            {% else %}
+                            Not completed
+                            {% endif %}
+                        </div>
+                        {% if entry.mission_data.effort %}
+                        <div class="mt-1 text-sm
+                                       text-[var(--iron-muted)]">
+                            Effort: {{ entry.mission_data.effort }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3
+                                text-center">
+
+                        <div>
+                            <div class="text-[0.65rem] font-bold
+                                    uppercase tracking-wider
+                                    text-[var(--iron-muted)]">
+                                Push-Ups
+                            </div>
+                            <div class="mt-1 font-bold
+                                    text-[var(--iron-ink)]">
+                                {{entry.mission_data.push_ups if
+                                entry.mission_data.push_ups else "—"}}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="text-[0.65rem] font-bold
+                                    uppercase tracking-wider
+                                    text-[var(--iron-muted)]">
+                                Plank
+                            </div>
+                            <div class="mt-1 font-bold
+                                    text-[var(--iron-ink)]">
+                                {{entry.mission_data.plank if
+                                entry.mission_data.plank else "—"}}
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="text-[0.65rem] font-bold
+                                    uppercase tracking-wider
+                                    text-[var(--iron-muted)]">
+                                Squats
+                            </div>
+                            <div class="mt-1 font-bold
+                                    text-[var(--iron-ink)]">
+                                {{entry.mission_data.air_squats
+                                if entry.mission_data.air_squats else "—"}}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                {% if entry.mission_data.notes %}
+                <div class="mt-4 border-l-2
+                                   border-[var(--iron-olive)]
+                                   pl-3 text-sm leading-6
+                                   text-[var(--iron-muted)]">
+                    {{ entry.mission_data.notes }}
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
     </div>
+
+</div>
 {% endblock %}
