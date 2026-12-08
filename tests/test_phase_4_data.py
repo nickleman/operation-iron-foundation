@@ -165,3 +165,88 @@ def test_turkish_get_up_first_appearance_unloaded() -> None:
     ]
     assert tgu, "turkish-get-up never appears"
     assert tgu[0].get("load") is None
+
+
+# -- whole-phase rules ----------------------------------------------------------
+
+TRAINER_SLUGS = {
+    "lateral-lunge",
+    "bulgarian-split-squat",
+    "russian-twist",
+    "side-heel-tap",
+    "arnold-press",
+    "split-squat-curl",
+    "squat-press",
+    "turkish-get-up",
+    "triceps-extension",
+    "front-raise",
+    "lateral-raise",
+    "floor-fly",
+    "pullover",
+    "plank-shoulder-tap",
+    "plank-to-side-plank",
+    "side-plank-hip-tap",
+    "side-plank-reach-under",
+    "single-leg-deadlift",
+    "yates-row",
+}
+
+
+def test_phase_complete_30_workouts() -> None:
+    assert len(PHASE_4) == 30
+    assert {(w["week"], w["day"]) for w in PHASE_4} == {
+        (week, day) for week in range(1, 7) for day in range(1, 6)
+    }
+
+
+def test_every_trainer_exercise_used() -> None:
+    used = {p["exercise"] for w in PHASE_4 for p in _all_prescriptions(w)}
+    assert TRAINER_SLUGS <= used, sorted(TRAINER_SLUGS - used)
+
+
+def _percents(weeks: range) -> dict[tuple[str, int], list[float]]:
+    out: dict[tuple[str, int], list[float]] = {}
+    for w in PHASE_4:
+        if w["week"] not in weeks or w["type"] != "training":
+            continue
+        for p in _block_prescriptions(w):
+            if p.get("basis"):
+                out.setdefault((p["exercise"], w["day"]), []).append(
+                    p["basis"]["percent"]
+                )
+    return out
+
+
+def test_back_half_percent_not_lower() -> None:
+    # Weeks 4-5 build on the checkpoint; week 6 tapers before the assessments.
+    front, back = _percents(range(1, 4)), _percents(range(4, 6))
+    assert back, "no scaled prescriptions in weeks 4-5"
+    for key, percents in back.items():
+        assert min(percents) >= max(front[key]), key
+
+
+def test_loaded_volume_progresses() -> None:
+    volume: dict[tuple[str, int], list[tuple[int, int]]] = {}
+    for w in PHASE_4:
+        if w["week"] > 5 or w["type"] != "training":
+            continue
+        for block in w["blocks"]:
+            for p in block["exercises"]:
+                if p.get("load"):
+                    total = p["sets"] * (block.get("rounds") or 1)
+                    volume.setdefault((p["exercise"], w["day"]), []).append(
+                        (w["week"], total)
+                    )
+    assert volume
+    for key, series in volume.items():
+        totals = [total for _, total in sorted(series)]
+        assert totals == sorted(totals), (key, series)
+
+
+def test_week_6_tapers() -> None:
+    for day in (1, 2):
+        w5, w6 = (
+            next(w for w in PHASE_4 if (w["week"], w["day"]) == (week, day))
+            for week in (5, 6)
+        )
+        assert w6["blocks"][0]["rounds"] < w5["blocks"][0]["rounds"]

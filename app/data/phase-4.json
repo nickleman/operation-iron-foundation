@@ -2203,5 +2203,2342 @@
             "Weeks 4 to 6 scale from these results."
         ],
         "notes": "Record every result. The bodyweight targets in weeks 4 to 6 are calculated from them."
+    },
+    {
+        "slug": "phase-4-week-4-day-1",
+        "phase": 4,
+        "week": 4,
+        "day": 1,
+        "title": "Strength-Endurance IV",
+        "mission": "Re-based on your checkpoint: four circuit rounds and an extra loaded set on each exercise.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Full Body Strength-Endurance",
+                "rounds": 4,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "push-up",
+                            "percent": 50,
+                            "min": 3
+                        },
+                        "note": "Stop before technical failure."
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "air-squat",
+                            "percent": 32,
+                            "min": 8
+                        }
+                    },
+                    {
+                        "exercise": "inverted-row",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 3,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "inverted-row",
+                            "percent": 50,
+                            "min": 3
+                        },
+                        "note": "Use only a stable load-bearing support."
+                    },
+                    {
+                        "exercise": "plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "plank",
+                            "percent": 45,
+                            "min": 20,
+                            "round": 5
+                        }
+                    }
+                ],
+                "note": "Bodyweight targets are calculated from your recorded Phase 4 checkpoint. Keep a repeatable pace."
+            },
+            {
+                "name": "Loaded Strength",
+                "exercises": [
+                    {
+                        "exercise": "yates-row",
+                        "type": "fixed",
+                        "sets": 4,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 20,
+                            "count": 2
+                        },
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "arnold-press",
+                        "type": "fixed",
+                        "sets": 4,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 10,
+                            "count": 1
+                        },
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "lateral-raise",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "front-raise",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Targets now come from your checkpoint, so they may jump.",
+            "The extra set is where progress happens; keep its form identical to the first.",
+            "Rest the full prescribed time between loaded sets."
+        ],
+        "notes": "Loaded weights are suggested starting points. Progress them yourself using the rep range."
+    },
+    {
+        "slug": "phase-4-week-4-day-2",
+        "phase": 4,
+        "week": 4,
+        "day": 2,
+        "title": "Lower Body + Durability IV",
+        "mission": "Load every single-leg movement and raise lower-body volume, re-based on your checkpoint.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Lower Body Circuit",
+                "rounds": 4,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "air-squat",
+                            "percent": 32,
+                            "min": 8
+                        }
+                    },
+                    {
+                        "exercise": "hip-hinge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 12,
+                        "unit": "reps",
+                        "rest": 30
+                    },
+                    {
+                        "exercise": "calf-raise",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 20,
+                        "unit": "reps",
+                        "rest": 30
+                    },
+                    {
+                        "exercise": "wall-sit",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-capacity",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "wall-sit",
+                            "percent": 60,
+                            "min": 20,
+                            "round": 5
+                        }
+                    }
+                ],
+                "note": "Air squat and wall sit targets are calculated from your recorded assessments."
+            },
+            {
+                "name": "Single-Leg Strength",
+                "exercises": [
+                    {
+                        "exercise": "bulgarian-split-squat",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 5,
+                        "targetMax": 8,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Per leg. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "single-leg-deadlift",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 20,
+                            "count": 1
+                        },
+                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Every single-leg exercise is loaded now. Keep the tempo controlled.",
+            "Lateral lunges with the kettlebell at the chest keep the torso upright.",
+            "Targets in the circuit come from your checkpoint."
+        ]
+    },
+    {
+        "slug": "phase-4-week-4-day-3",
+        "phase": 4,
+        "week": 4,
+        "day": 3,
+        "title": "Recovery & Mobility IV",
+        "mission": "Recover from the loaded training days while keeping the trunk and hips moving easily.",
+        "type": "recovery",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "Easy Walking",
+                "duration": 5,
+                "unit": "minutes"
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Easy Movement",
+                "rounds": 2,
+                "restBetweenRounds": 30,
+                "exercises": [
+                    {
+                        "exercise": "bird-dog",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side. Move slowly."
+                    },
+                    {
+                        "exercise": "dead-bug",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side. Stop before fatigue changes control."
+                    },
+                    {
+                        "exercise": "hip-hinge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps",
+                        "note": "Easy repetitions for pattern practice."
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps"
+                    },
+                    {
+                        "exercise": "side-plank-reach-under",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side, slow and easy."
+                    }
+                ],
+                "note": "Keep this session easy. Recovery is the training objective today."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 10,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 3,
+                "unit": "minutes"
+            }
+        ],
+        "supplemental": {
+            "name": "Recovery Walk",
+            "duration": 10,
+            "description": "Optional easy walking at a conversational pace. Do not turn this into conditioning work.",
+            "exercises": []
+        },
+        "coachTips": [
+            "You should finish this session feeling better, not more fatigued.",
+            "Loaded training makes recovery days more important, not less.",
+            "If soreness is high, walk and skip the movement circuit."
+        ]
+    },
+    {
+        "slug": "phase-4-week-4-day-4",
+        "phase": 4,
+        "week": 4,
+        "day": 4,
+        "title": "Upper Body + Trunk Durability IV",
+        "mission": "Re-based upper-body circuit with an extra round of trunk work.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Upper Body Strength-Endurance",
+                "rounds": 4,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "push-up",
+                            "percent": 50,
+                            "min": 3
+                        }
+                    },
+                    {
+                        "exercise": "inverted-row",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 3,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "inverted-row",
+                            "percent": 50,
+                            "min": 3
+                        },
+                        "note": "Use only a stable load-bearing support."
+                    },
+                    {
+                        "exercise": "plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "plank",
+                            "percent": 45,
+                            "min": 20,
+                            "round": 5
+                        }
+                    },
+                    {
+                        "exercise": "side-plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 20,
+                        "unit": "seconds",
+                        "note": "Per side."
+                    }
+                ],
+                "note": "Bodyweight targets are calculated from your recorded assessments."
+            },
+            {
+                "name": "Loaded Upper Body",
+                "exercises": [
+                    {
+                        "exercise": "floor-fly",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "triceps-extension",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "pullover",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            },
+            {
+                "name": "Trunk Durability",
+                "rounds": 3,
+                "restBetweenRounds": 45,
+                "exercises": [
+                    {
+                        "exercise": "plank-shoulder-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "targetMax": 16,
+                        "unit": "reps",
+                        "note": "Count both sides. Keep the hips still; foot taps are an alternative."
+                    },
+                    {
+                        "exercise": "side-plank-hip-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "note": "Per side. Bend the knees if form slips."
+                    }
+                ],
+                "note": "Controlled repetitions; stop each set when the hips start to move."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Circuit targets now come from your checkpoint.",
+            "Three trunk rounds this week; keep them controlled.",
+            "If a loaded exercise stalls, stay at that weight until every set reaches the top of the range."
+        ]
+    },
+    {
+        "slug": "phase-4-week-4-day-5",
+        "phase": 4,
+        "week": 4,
+        "day": 5,
+        "title": "Work Capacity III",
+        "mission": "Switch to the Phase 4 assessment circuit and lengthen it to ten minutes.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Work Capacity",
+                "duration": 10,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 0
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 0
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Three per side."
+                    },
+                    {
+                        "exercise": "squat-thrust",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Step the feet rather than hopping if needed."
+                    },
+                    {
+                        "exercise": "plank-shoulder-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Five per side."
+                    }
+                ],
+                "note": "For 10 minutes, repeat 5 push-ups, 10 air squats, 6 lateral lunges, 5 squat thrusts and 10 plank shoulder taps. Pace sustainable quality work rather than sprinting. This is the Phase 4 assessment circuit."
+            },
+            {
+                "name": "Loaded Conditioning",
+                "exercises": [
+                    {
+                        "exercise": "squat-press",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Let the legs start the press. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "split-squat-curl",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Per leg. Finish the squat before curling. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            },
+            {
+                "name": "Trunk Finisher",
+                "rounds": 2,
+                "restBetweenRounds": 45,
+                "exercises": [
+                    {
+                        "exercise": "russian-twist",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "targetMax": 16,
+                        "unit": "reps",
+                        "note": "Count both sides. Hold the kettlebell close to the chest.",
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 10
+                        }
+                    },
+                    {
+                        "exercise": "side-heel-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 12,
+                        "targetMax": 20,
+                        "unit": "reps",
+                        "note": "Count both sides. Keep the shoulders off the floor."
+                    }
+                ]
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "supplemental": {
+            "name": "Turkish Get-Up Practice",
+            "duration": 10,
+            "description": "Optional low-fatigue skill practice. Move slowly through each step and stop well before fatigue.",
+            "exercises": [
+                {
+                    "exercise": "turkish-get-up",
+                    "type": "optional",
+                    "sets": 2,
+                    "target": 2,
+                    "unit": "reps",
+                    "rest": 60,
+                    "note": "One per side per set. Use the 10 lb kettlebell once the unloaded version is smooth.",
+                    "load": {
+                        "implement": "kettlebell",
+                        "weight": 10
+                    }
+                }
+            ]
+        },
+        "coachTips": [
+            "The circuit now matches the Phase 4 assessment; learn its rhythm.",
+            "Shoulder taps in a circuit still need still hips.",
+            "Russian twists are loaded from this week."
+        ],
+        "notes": "Work-capacity sessions progress 8, 9, 10 and 11 minutes, building toward the 12-minute Phase 4 assessment circuit."
+    },
+    {
+        "slug": "phase-4-week-5-day-1",
+        "phase": 4,
+        "week": 5,
+        "day": 1,
+        "title": "Strength-Endurance V",
+        "mission": "Peak Strength-Endurance volume of the phase. Hold technique as the work accumulates.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Full Body Strength-Endurance",
+                "rounds": 4,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "push-up",
+                            "percent": 55,
+                            "min": 3
+                        },
+                        "note": "Stop before technical failure."
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "air-squat",
+                            "percent": 36,
+                            "min": 8
+                        }
+                    },
+                    {
+                        "exercise": "inverted-row",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 3,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "inverted-row",
+                            "percent": 55,
+                            "min": 3
+                        },
+                        "note": "Use only a stable load-bearing support."
+                    },
+                    {
+                        "exercise": "plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "plank",
+                            "percent": 50,
+                            "min": 20,
+                            "round": 5
+                        }
+                    }
+                ],
+                "note": "Bodyweight targets are calculated from your recorded Phase 4 checkpoint. Keep a repeatable pace."
+            },
+            {
+                "name": "Loaded Strength",
+                "exercises": [
+                    {
+                        "exercise": "yates-row",
+                        "type": "fixed",
+                        "sets": 4,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 20,
+                            "count": 2
+                        },
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "arnold-press",
+                        "type": "fixed",
+                        "sets": 4,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 10,
+                            "count": 1
+                        },
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "lateral-raise",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "front-raise",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Highest volume of the phase. If form slips, drop a weight rather than a set.",
+            "Record your weights; they are your Phase 4 loaded baseline.",
+            "Sleep and food matter most this week."
+        ],
+        "notes": "Loaded weights are suggested starting points. Progress them yourself using the rep range."
+    },
+    {
+        "slug": "phase-4-week-5-day-2",
+        "phase": 4,
+        "week": 5,
+        "day": 2,
+        "title": "Lower Body + Durability V",
+        "mission": "Peak lower-body volume of the phase.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Lower Body Circuit",
+                "rounds": 4,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "air-squat",
+                            "percent": 36,
+                            "min": 8
+                        }
+                    },
+                    {
+                        "exercise": "hip-hinge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 12,
+                        "unit": "reps",
+                        "rest": 30
+                    },
+                    {
+                        "exercise": "calf-raise",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 22,
+                        "unit": "reps",
+                        "rest": 30
+                    },
+                    {
+                        "exercise": "wall-sit",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-capacity",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "wall-sit",
+                            "percent": 65,
+                            "min": 20,
+                            "round": 5
+                        }
+                    }
+                ],
+                "note": "Air squat and wall sit targets are calculated from your recorded assessments."
+            },
+            {
+                "name": "Single-Leg Strength",
+                "exercises": [
+                    {
+                        "exercise": "bulgarian-split-squat",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 5,
+                        "targetMax": 8,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Per leg. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "single-leg-deadlift",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 20,
+                            "count": 1
+                        },
+                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Highest lower-body volume. Rest fully between loaded sets.",
+            "If grip limits the split squat, hold one heavier kettlebell at the chest instead.",
+            "Record your weights for future phases."
+        ]
+    },
+    {
+        "slug": "phase-4-week-5-day-3",
+        "phase": 4,
+        "week": 5,
+        "day": 3,
+        "title": "Recovery & Mobility V",
+        "mission": "Recover from the loaded training days while keeping the trunk and hips moving easily.",
+        "type": "recovery",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "Easy Walking",
+                "duration": 5,
+                "unit": "minutes"
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Easy Movement",
+                "rounds": 2,
+                "restBetweenRounds": 30,
+                "exercises": [
+                    {
+                        "exercise": "bird-dog",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side. Move slowly."
+                    },
+                    {
+                        "exercise": "dead-bug",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side. Stop before fatigue changes control."
+                    },
+                    {
+                        "exercise": "hip-hinge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps",
+                        "note": "Easy repetitions for pattern practice."
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps"
+                    },
+                    {
+                        "exercise": "plank-to-side-plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side, pausing in each position."
+                    }
+                ],
+                "note": "Keep this session easy. Recovery is the training objective today."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 10,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 3,
+                "unit": "minutes"
+            }
+        ],
+        "supplemental": {
+            "name": "Recovery Walk",
+            "duration": 10,
+            "description": "Optional easy walking at a conversational pace. Do not turn this into conditioning work.",
+            "exercises": []
+        },
+        "coachTips": [
+            "You should finish this session feeling better, not more fatigued.",
+            "Loaded training makes recovery days more important, not less.",
+            "If soreness is high, walk and skip the movement circuit."
+        ]
+    },
+    {
+        "slug": "phase-4-week-5-day-4",
+        "phase": 4,
+        "week": 5,
+        "day": 4,
+        "title": "Upper Body + Trunk Durability V",
+        "mission": "Peak upper-body and trunk volume of the phase.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Upper Body Strength-Endurance",
+                "rounds": 4,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "push-up",
+                            "percent": 55,
+                            "min": 3
+                        }
+                    },
+                    {
+                        "exercise": "inverted-row",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 3,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "inverted-row",
+                            "percent": 55,
+                            "min": 3
+                        },
+                        "note": "Use only a stable load-bearing support."
+                    },
+                    {
+                        "exercise": "plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "plank",
+                            "percent": 50,
+                            "min": 20,
+                            "round": 5
+                        }
+                    },
+                    {
+                        "exercise": "side-plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 20,
+                        "unit": "seconds",
+                        "note": "Per side."
+                    }
+                ],
+                "note": "Bodyweight targets are calculated from your recorded assessments."
+            },
+            {
+                "name": "Loaded Upper Body",
+                "exercises": [
+                    {
+                        "exercise": "floor-fly",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "triceps-extension",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "pullover",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            },
+            {
+                "name": "Trunk Durability",
+                "rounds": 3,
+                "restBetweenRounds": 45,
+                "exercises": [
+                    {
+                        "exercise": "plank-shoulder-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "targetMax": 16,
+                        "unit": "reps",
+                        "note": "Count both sides. Keep the hips still; foot taps are an alternative."
+                    },
+                    {
+                        "exercise": "side-plank-hip-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "note": "Per side. Bend the knees if form slips."
+                    }
+                ],
+                "note": "Controlled repetitions; stop each set when the hips start to move."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Highest volume of the phase. Drop a weight rather than lose form.",
+            "Rest the full prescribed time.",
+            "Note your final weights; they become your loaded baseline."
+        ]
+    },
+    {
+        "slug": "phase-4-week-5-day-5",
+        "phase": 4,
+        "week": 5,
+        "day": 5,
+        "title": "Work Capacity IV",
+        "mission": "Eleven minutes of the assessment circuit: one minute short of the test.",
+        "type": "training",
+        "duration": 40,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Work Capacity",
+                "duration": 11,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 0
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 0
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Three per side."
+                    },
+                    {
+                        "exercise": "squat-thrust",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Step the feet rather than hopping if needed."
+                    },
+                    {
+                        "exercise": "plank-shoulder-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Five per side."
+                    }
+                ],
+                "note": "For 11 minutes, repeat 5 push-ups, 10 air squats, 6 lateral lunges, 5 squat thrusts and 10 plank shoulder taps. Pace sustainable quality work rather than sprinting. This is the Phase 4 assessment circuit."
+            },
+            {
+                "name": "Loaded Conditioning",
+                "exercises": [
+                    {
+                        "exercise": "squat-press",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Let the legs start the press. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "split-squat-curl",
+                        "type": "fixed",
+                        "sets": 3,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Per leg. Finish the squat before curling. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            },
+            {
+                "name": "Trunk Finisher",
+                "rounds": 2,
+                "restBetweenRounds": 45,
+                "exercises": [
+                    {
+                        "exercise": "russian-twist",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "targetMax": 16,
+                        "unit": "reps",
+                        "note": "Count both sides. Hold the kettlebell close to the chest.",
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 10
+                        }
+                    },
+                    {
+                        "exercise": "side-heel-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 12,
+                        "targetMax": 20,
+                        "unit": "reps",
+                        "note": "Count both sides. Keep the shoulders off the floor."
+                    }
+                ]
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "supplemental": {
+            "name": "Turkish Get-Up Practice",
+            "duration": 10,
+            "description": "Optional low-fatigue skill practice. Move slowly through each step and stop well before fatigue.",
+            "exercises": [
+                {
+                    "exercise": "turkish-get-up",
+                    "type": "optional",
+                    "sets": 2,
+                    "target": 2,
+                    "unit": "reps",
+                    "rest": 60,
+                    "note": "One per side per set. Use the 10 lb kettlebell once the unloaded version is smooth.",
+                    "load": {
+                        "implement": "kettlebell",
+                        "weight": 10
+                    }
+                }
+            ]
+        },
+        "coachTips": [
+            "Eleven minutes at assessment pace. Note your rounds.",
+            "Slow down before form breaks, not after.",
+            "The assessment is next week; this is your rehearsal."
+        ],
+        "notes": "Work-capacity sessions progress 8, 9, 10 and 11 minutes, building toward the 12-minute Phase 4 assessment circuit."
+    },
+    {
+        "slug": "phase-4-week-6-day-1",
+        "phase": 4,
+        "week": 6,
+        "day": 1,
+        "title": "Strength-Endurance VI",
+        "mission": "Taper before the assessments: reduced rounds and sets so you arrive fresh.",
+        "type": "training",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Full Body Strength-Endurance",
+                "rounds": 2,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "push-up",
+                            "percent": 30,
+                            "min": 3
+                        },
+                        "note": "Stop before technical failure."
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "air-squat",
+                            "percent": 20,
+                            "min": 8
+                        }
+                    },
+                    {
+                        "exercise": "inverted-row",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 3,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "inverted-row",
+                            "percent": 30,
+                            "min": 3
+                        },
+                        "note": "Use only a stable load-bearing support."
+                    },
+                    {
+                        "exercise": "plank",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "plank",
+                            "percent": 28,
+                            "min": 20,
+                            "round": 5
+                        }
+                    }
+                ],
+                "note": "Bodyweight targets are calculated from your recorded Phase 4 checkpoint. Keep a repeatable pace."
+            },
+            {
+                "name": "Loaded Strength",
+                "exercises": [
+                    {
+                        "exercise": "yates-row",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 20,
+                            "count": 2
+                        },
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "arnold-press",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 10,
+                            "count": 1
+                        },
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "lateral-raise",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "front-raise",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 8,
+                        "targetMax": 12,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Lighter on purpose. Leave every set with reps to spare.",
+            "Do not test maximums today; save them for the assessments.",
+            "Use the same weights as last week, but only the prescribed sets."
+        ],
+        "notes": "Loaded weights are suggested starting points. Progress them yourself using the rep range."
+    },
+    {
+        "slug": "phase-4-week-6-day-2",
+        "phase": 4,
+        "week": 6,
+        "day": 2,
+        "title": "Lower Body + Durability VI",
+        "mission": "Taper: fewer rounds and sets ahead of the assessments.",
+        "type": "training",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 2,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 10
+            },
+            {
+                "name": "Standing Hip Hinge",
+                "reps": 8
+            },
+            {
+                "name": "Inchworm",
+                "reps": 4,
+                "note": "Walk the hands out to a plank and back."
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Lower Body Circuit",
+                "rounds": 2,
+                "restBetweenRounds": 60,
+                "exercises": [
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 30,
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-strength",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "air-squat",
+                            "percent": 20,
+                            "min": 8
+                        }
+                    },
+                    {
+                        "exercise": "hip-hinge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps",
+                        "rest": 30
+                    },
+                    {
+                        "exercise": "calf-raise",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 12,
+                        "unit": "reps",
+                        "rest": 30
+                    },
+                    {
+                        "exercise": "wall-sit",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 25,
+                        "unit": "seconds",
+                        "basis": {
+                            "source": "assessment",
+                            "assessmentId": "phase-3-assessment-capacity",
+                            "preferAssessmentId": "phase-4-checkpoint",
+                            "exercise": "wall-sit",
+                            "percent": 40,
+                            "min": 20,
+                            "round": 5
+                        }
+                    }
+                ],
+                "note": "Air squat and wall sit targets are calculated from your recorded assessments."
+            },
+            {
+                "name": "Single-Leg Strength",
+                "exercises": [
+                    {
+                        "exercise": "bulgarian-split-squat",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 5,
+                        "targetMax": 8,
+                        "unit": "reps",
+                        "rest": 75,
+                        "load": {
+                            "implement": "dumbbell",
+                            "weight": 10,
+                            "count": 2
+                        },
+                        "note": "Per leg. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 15,
+                            "count": 1
+                        },
+                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to."
+                    },
+                    {
+                        "exercise": "single-leg-deadlift",
+                        "type": "fixed",
+                        "sets": 2,
+                        "target": 6,
+                        "targetMax": 10,
+                        "unit": "reps",
+                        "rest": 60,
+                        "load": {
+                            "implement": "kettlebell",
+                            "weight": 20,
+                            "count": 1
+                        },
+                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to."
+                    }
+                ],
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Lighter on purpose. Nothing today should feel like a test.",
+            "The air squat assessment is days away; keep your legs fresh.",
+            "Finish feeling like you could do more."
+        ]
+    },
+    {
+        "slug": "phase-4-week-6-day-3",
+        "phase": 4,
+        "week": 6,
+        "day": 3,
+        "title": "Recovery & Mobility VI",
+        "mission": "Recover from the loaded training days while keeping the trunk and hips moving easily.",
+        "type": "recovery",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "Easy Walking",
+                "duration": 5,
+                "unit": "minutes"
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Easy Movement",
+                "rounds": 2,
+                "restBetweenRounds": 30,
+                "exercises": [
+                    {
+                        "exercise": "bird-dog",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side. Move slowly."
+                    },
+                    {
+                        "exercise": "dead-bug",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side. Stop before fatigue changes control."
+                    },
+                    {
+                        "exercise": "hip-hinge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps",
+                        "note": "Easy repetitions for pattern practice."
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 8,
+                        "unit": "reps"
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "note": "Three per side, as a gentle hip-mobility drill."
+                    }
+                ],
+                "note": "Keep this session easy. Recovery is the training objective today."
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 10,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 3,
+                "unit": "minutes"
+            }
+        ],
+        "supplemental": {
+            "name": "Recovery Walk",
+            "duration": 10,
+            "description": "Optional easy walking at a conversational pace. Do not turn this into conditioning work.",
+            "exercises": []
+        },
+        "coachTips": [
+            "You should finish this session feeling better, not more fatigued.",
+            "Loaded training makes recovery days more important, not less.",
+            "If soreness is high, walk and skip the movement circuit."
+        ]
+    },
+    {
+        "slug": "phase-4-week-6-day-4",
+        "phase": 4,
+        "week": 6,
+        "day": 4,
+        "title": "Phase 4 Assessment — Strength",
+        "mission": "Measure your bodyweight strength at the end of Phase 4 using the same tests as Phase 3.",
+        "type": "assessment",
+        "assessmentId": "phase-4-assessment-strength",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 8
+            },
+            {
+                "name": "Incline Push-Up",
+                "reps": 5
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Push-Up Assessment",
+                "rounds": 1,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "maximum",
+                        "instruction": "Maximum clean repetitions",
+                        "rest": 120,
+                        "note": "Stop when another technically sound repetition is no longer available."
+                    }
+                ]
+            },
+            {
+                "name": "Inverted Row Assessment",
+                "rounds": 1,
+                "exercises": [
+                    {
+                        "exercise": "inverted-row",
+                        "type": "maximum",
+                        "instruction": "Maximum clean repetitions",
+                        "rest": 120,
+                        "note": "Use only a stable load-bearing support. Record the body position used. Stop when pulling control or body alignment breaks down."
+                    }
+                ]
+            },
+            {
+                "name": "Air Squat Assessment",
+                "duration": 2,
+                "rounds": 1,
+                "exercises": [
+                    {
+                        "exercise": "air-squat",
+                        "type": "maximum",
+                        "instruction": "Maximum clean repetitions in 2 minutes",
+                        "rest": 120,
+                        "note": "Use a controlled, repeatable depth. Brief pauses are allowed. Stop if movement quality breaks down."
+                    }
+                ]
+            },
+            {
+                "name": "Plank Assessment",
+                "rounds": 1,
+                "exercises": [
+                    {
+                        "exercise": "plank",
+                        "type": "maximum",
+                        "instruction": "Maximum clean hold",
+                        "rest": 120,
+                        "note": "End the hold when body alignment can no longer be maintained."
+                    }
+                ]
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Rest fully between tests.",
+            "Use the same standards and body positions as your Phase 3 assessment so the results compare.",
+            "These results set the starting point for the next phase."
+        ],
+        "notes": "Compare these results with your Phase 3 assessment to see the effect of Phase 4."
+    },
+    {
+        "slug": "phase-4-week-6-day-5",
+        "phase": 4,
+        "week": 6,
+        "day": 5,
+        "title": "Phase 4 Assessment — Capacity",
+        "mission": "Complete the twelve-minute Phase 4 work-capacity circuit and a maximum wall sit.",
+        "type": "assessment",
+        "assessmentId": "phase-4-assessment-capacity",
+        "duration": 30,
+        "warmup": [
+            {
+                "name": "March in Place",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Arm Circles",
+                "duration": 30,
+                "unit": "seconds"
+            },
+            {
+                "name": "Air Squat",
+                "reps": 8
+            },
+            {
+                "name": "Incline Push-Up",
+                "reps": 5
+            }
+        ],
+        "blocks": [
+            {
+                "name": "Work-Capacity Assessment",
+                "duration": 12,
+                "exercises": [
+                    {
+                        "exercise": "push-up",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 0
+                    },
+                    {
+                        "exercise": "air-squat",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 0
+                    },
+                    {
+                        "exercise": "lateral-lunge",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 6,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Three per side."
+                    },
+                    {
+                        "exercise": "squat-thrust",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 5,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Step the feet rather than hopping if needed."
+                    },
+                    {
+                        "exercise": "plank-shoulder-tap",
+                        "type": "fixed",
+                        "sets": 1,
+                        "target": 10,
+                        "unit": "reps",
+                        "rest": 0,
+                        "note": "Five per side."
+                    }
+                ],
+                "note": "For twelve minutes, repeat 5 push-ups, 10 air squats, 6 lateral lunges, 5 squat thrusts and 10 plank shoulder taps. Pace sustainable quality work rather than sprinting."
+            },
+            {
+                "name": "Wall Sit Assessment",
+                "rounds": 1,
+                "exercises": [
+                    {
+                        "exercise": "wall-sit",
+                        "type": "maximum",
+                        "instruction": "Maximum clean hold",
+                        "rest": 120,
+                        "note": "End the hold when position begins to slide."
+                    }
+                ]
+            }
+        ],
+        "recovery": [
+            {
+                "name": "Easy Walking",
+                "duration": 3,
+                "unit": "minutes"
+            },
+            {
+                "name": "Controlled Breathing",
+                "duration": 2,
+                "unit": "minutes",
+                "note": "Allow breathing and effort to settle gradually."
+            }
+        ],
+        "coachTips": [
+            "Start at the pace you rehearsed last week, not faster.",
+            "Record completed rounds plus any extra repetitions after the last full round.",
+            "Rest fully before the wall sit."
+        ],
+        "notes": "This circuit adds lateral lunges and plank shoulder taps, so compare rounds with your Phase 4 practice sessions rather than with Phase 3."
     }
 ]
