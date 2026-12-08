@@ -36,8 +36,8 @@ def test_slug_route_is_registered_after_static_routes() -> None:
 
 # --- Added route integration tests -----------------------------------------
 
-import re
 import copy
+import re
 from collections.abc import Generator
 from contextlib import contextmanager
 from datetime import datetime
@@ -46,8 +46,8 @@ from zoneinfo import ZoneInfo
 
 from app.dependencies import get_display_tz
 from app.main import app as fastapi_app
-from tests.fakes.mongo import FakeAsyncDatabase
 from app.models.training import WorkoutCreate
+from tests.fakes.mongo import FakeAsyncDatabase
 from tests.helpers import (
     insert_record,
     load_seed_json,

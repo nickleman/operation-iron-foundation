@@ -1,8 +1,7 @@
 """Route tests for ``/exercise/``."""
 
-import re
-
 import copy
+import re
 
 from fastapi.testclient import TestClient
 
