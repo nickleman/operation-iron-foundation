@@ -36,7 +36,7 @@
         "blocks": [
             {
                 "name": "Full Body Strength-Endurance",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -69,22 +69,6 @@
                             "percent": 25,
                             "min": 8
                         }
-                    },
-                    {
-                        "exercise": "inverted-row",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 3,
-                        "unit": "reps",
-                        "rest": 30,
-                        "basis": {
-                            "source": "assessment",
-                            "assessmentId": "phase-3-assessment-strength",
-                            "exercise": "inverted-row",
-                            "percent": 40,
-                            "min": 3
-                        },
-                        "note": "Use only a stable load-bearing support."
                     },
                     {
                         "exercise": "plank",
@@ -120,7 +104,7 @@
                             "weight": 20,
                             "count": 2
                         },
-                        "note": "New movement. Underhand grip, torso about 30 degrees from upright."
+                        "note": "New movement. Underhand grip, torso about 30 degrees from upright. Next: past 12 with the 20s, row the 25 lb kettlebell one arm at a time."
                     },
                     {
                         "exercise": "arnold-press",
@@ -135,10 +119,10 @@
                             "weight": 10,
                             "count": 1
                         },
-                        "note": "New movement. Per arm, one arm at a time."
+                        "note": "New movement. Per arm, one arm at a time. Next: the next kettlebell up (15 lb, then 20 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -198,7 +182,7 @@
         "blocks": [
             {
                 "name": "Lower Body Circuit",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -284,7 +268,7 @@
                         "note": "New movement. Per leg, bodyweight. Fingertips on a wall if balance limits you."
                     }
                 ],
-                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -432,7 +416,7 @@
         "blocks": [
             {
                 "name": "Upper Body Strength-Endurance",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -480,14 +464,6 @@
                             "min": 20,
                             "round": 5
                         }
-                    },
-                    {
-                        "exercise": "side-plank",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 20,
-                        "unit": "seconds",
-                        "note": "Per side."
                     }
                 ],
                 "note": "Bodyweight targets are calculated from your recorded assessments."
@@ -508,7 +484,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "New movement. Lying on the floor; touch the floor softly with the upper arms."
+                        "note": "New movement. Lying on the floor; touch the floor softly with the upper arms. Next: stay on the 10s; pause 2 seconds at the bottom and lower over 3 seconds."
                     },
                     {
                         "exercise": "triceps-extension",
@@ -523,10 +499,10 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "New movement. Hold the kettlebell by the horns. Elbows point forward."
+                        "note": "New movement. Hold the kettlebell by the horns. Elbows point forward. Next: the next kettlebell up (20 lb, then 25 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Durability",
@@ -711,7 +687,7 @@
         "title": "Strength-Endurance II",
         "mission": "Raise the bodyweight targets and add lateral raises to the loaded work.",
         "type": "training",
-        "duration": 35,
+        "duration": 40,
         "warmup": [
             {
                 "name": "March in Place",
@@ -740,7 +716,7 @@
         "blocks": [
             {
                 "name": "Full Body Strength-Endurance",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -773,22 +749,6 @@
                             "percent": 28,
                             "min": 8
                         }
-                    },
-                    {
-                        "exercise": "inverted-row",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 3,
-                        "unit": "reps",
-                        "rest": 30,
-                        "basis": {
-                            "source": "assessment",
-                            "assessmentId": "phase-3-assessment-strength",
-                            "exercise": "inverted-row",
-                            "percent": 44,
-                            "min": 3
-                        },
-                        "note": "Use only a stable load-bearing support."
                     },
                     {
                         "exercise": "plank",
@@ -824,7 +784,7 @@
                             "weight": 20,
                             "count": 2
                         },
-                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to. Next: past 12 with the 20s, row the 25 lb kettlebell one arm at a time."
                     },
                     {
                         "exercise": "arnold-press",
@@ -839,7 +799,7 @@
                             "weight": 10,
                             "count": 1
                         },
-                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (15 lb, then 20 lb)."
                     },
                     {
                         "exercise": "lateral-raise",
@@ -854,10 +814,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "New movement. Strict and light; partial range or one arm at a time if the 10s are too heavy."
+                        "note": "New movement. Strict and light; partial range or one arm at a time if the 10s are too heavy. Next: stay on the 10s; add a 2-second pause at the top and a 3-second lowering."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -874,7 +834,7 @@
             }
         ],
         "coachTips": [
-            "Check your notes: if you hit 12 on every set last week, move up one weight.",
+            "Check your notes: if you hit 12 on every set last week, take that exercise's next step.",
             "Lateral raises use the lightest weight you own; that is normal.",
             "Keep the circuit pace steady rather than racing it."
         ],
@@ -917,7 +877,7 @@
         "blocks": [
             {
                 "name": "Lower Body Circuit",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -1003,7 +963,7 @@
                         "note": "Per leg, bodyweight. Fingertips on a wall if balance limits you."
                     }
                 ],
-                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -1122,7 +1082,7 @@
         "title": "Upper Body + Trunk Durability II",
         "mission": "Introduce pullovers and side plank hip taps while progressing the bodyweight targets.",
         "type": "training",
-        "duration": 35,
+        "duration": 40,
         "warmup": [
             {
                 "name": "March in Place",
@@ -1151,7 +1111,7 @@
         "blocks": [
             {
                 "name": "Upper Body Strength-Endurance",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -1199,14 +1159,6 @@
                             "min": 20,
                             "round": 5
                         }
-                    },
-                    {
-                        "exercise": "side-plank",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 20,
-                        "unit": "seconds",
-                        "note": "Per side."
                     }
                 ],
                 "note": "Bodyweight targets are calculated from your recorded assessments."
@@ -1227,7 +1179,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to. Next: stay on the 10s; pause 2 seconds at the bottom and lower over 3 seconds."
                     },
                     {
                         "exercise": "triceps-extension",
@@ -1242,7 +1194,7 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to."
+                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "pullover",
@@ -1257,10 +1209,10 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "New movement. Lying on the floor; keep the ribs down."
+                        "note": "New movement. Lying on the floor; keep the ribs down. Next: the next kettlebell up (20 lb, then 25 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Durability",
@@ -1305,7 +1257,7 @@
         "coachTips": [
             "Pullovers train the lats; feel them working as you pull the weight back over your chest.",
             "Hip taps: lift from the side of the waist, not just the hip.",
-            "Move up a weight on any exercise where you hit 12 on every set last week."
+            "Take the next step on any exercise where you hit 12 on every set last week."
         ]
     },
     {
@@ -1400,7 +1352,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "New movement. Let the legs start the press."
+                        "note": "New movement. Let the legs start the press. Next: one 20 lb kettlebell held by the horns at the chest, then the 25 lb."
                     },
                     {
                         "exercise": "split-squat-curl",
@@ -1415,10 +1367,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "New movement. Per leg. Finish the squat before curling."
+                        "note": "New movement. Per leg. Finish the squat before curling. Next: stay on the 10s; lower each curl over 3 seconds."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Finisher",
@@ -1488,9 +1440,9 @@
         "week": 3,
         "day": 1,
         "title": "Strength-Endurance III",
-        "mission": "Consolidate before the checkpoint: slightly easier bodyweight targets, full loaded work, and front raises added.",
+        "mission": "Consolidate before the checkpoint: slightly easier bodyweight targets, with front raises in place of lateral raises.",
         "type": "training",
-        "duration": 35,
+        "duration": 40,
         "warmup": [
             {
                 "name": "March in Place",
@@ -1519,7 +1471,7 @@
         "blocks": [
             {
                 "name": "Full Body Strength-Endurance",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -1552,22 +1504,6 @@
                             "percent": 26,
                             "min": 8
                         }
-                    },
-                    {
-                        "exercise": "inverted-row",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 3,
-                        "unit": "reps",
-                        "rest": 30,
-                        "basis": {
-                            "source": "assessment",
-                            "assessmentId": "phase-3-assessment-strength",
-                            "exercise": "inverted-row",
-                            "percent": 42,
-                            "min": 3
-                        },
-                        "note": "Use only a stable load-bearing support."
                     },
                     {
                         "exercise": "plank",
@@ -1603,7 +1539,7 @@
                             "weight": 20,
                             "count": 2
                         },
-                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to. Next: past 12 with the 20s, row the 25 lb kettlebell one arm at a time."
                     },
                     {
                         "exercise": "arnold-press",
@@ -1618,22 +1554,7 @@
                             "weight": 10,
                             "count": 1
                         },
-                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
-                    },
-                    {
-                        "exercise": "lateral-raise",
-                        "type": "fixed",
-                        "sets": 2,
-                        "target": 8,
-                        "targetMax": 12,
-                        "unit": "reps",
-                        "rest": 60,
-                        "load": {
-                            "implement": "dumbbell",
-                            "weight": 10,
-                            "count": 2
-                        },
-                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (15 lb, then 20 lb)."
                     },
                     {
                         "exercise": "front-raise",
@@ -1648,10 +1569,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "New movement. Raise to shoulder height only. Alternate arms if needed."
+                        "note": "New movement. Raise to shoulder height only. Alternate arms if needed. Next: stay on the 10s; add a 2-second pause at the top and a 3-second lowering."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -1669,7 +1590,7 @@
         ],
         "coachTips": [
             "This week is a slight step back on bodyweight targets; use it to sharpen form.",
-            "Front raises and lateral raises can be done back to back with the same dumbbells.",
+            "Front and lateral raises alternate weeks, so the shoulders get variety without extra time.",
             "The checkpoint at the end of the week re-bases the second half of the phase."
         ],
         "notes": "Loaded weights are suggested starting points. Progress them yourself using the rep range."
@@ -1682,7 +1603,7 @@
         "title": "Lower Body + Durability III",
         "mission": "First loaded week for Bulgarian split squats and single-leg deadlifts. Keep the load modest.",
         "type": "training",
-        "duration": 35,
+        "duration": 40,
         "warmup": [
             {
                 "name": "March in Place",
@@ -1711,7 +1632,7 @@
         "blocks": [
             {
                 "name": "Lower Body Circuit",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -1779,7 +1700,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Per leg. First loaded week: the 10 lb pair, moving to the 20s when you reach 8 on every set."
+                        "note": "Per leg. First loaded week: the 10 lb pair, moving to the 20s when you reach 8 on every set. Next: the 20 lb dumbbell pair, then the 25 lb kettlebell held at the chest."
                     },
                     {
                         "exercise": "lateral-lunge",
@@ -1804,10 +1725,10 @@
                             "weight": 20,
                             "count": 1
                         },
-                        "note": "First loaded week. Per leg; hold the kettlebell opposite the standing leg."
+                        "note": "First loaded week. Per leg; hold the kettlebell opposite the standing leg. Next: the next kettlebell up (25 lb, then 35 lb)."
                     }
                 ],
-                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -1926,7 +1847,7 @@
         "title": "Upper Body + Trunk Durability III",
         "mission": "Consolidate upper-body and trunk work before the checkpoint.",
         "type": "training",
-        "duration": 35,
+        "duration": 40,
         "warmup": [
             {
                 "name": "March in Place",
@@ -1955,7 +1876,7 @@
         "blocks": [
             {
                 "name": "Upper Body Strength-Endurance",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -2003,14 +1924,6 @@
                             "min": 20,
                             "round": 5
                         }
-                    },
-                    {
-                        "exercise": "side-plank",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 20,
-                        "unit": "seconds",
-                        "note": "Per side."
                     }
                 ],
                 "note": "Bodyweight targets are calculated from your recorded assessments."
@@ -2031,7 +1944,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to. Next: stay on the 10s; pause 2 seconds at the bottom and lower over 3 seconds."
                     },
                     {
                         "exercise": "triceps-extension",
@@ -2046,7 +1959,7 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to."
+                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "pullover",
@@ -2061,10 +1974,10 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Durability",
@@ -2210,7 +2123,7 @@
         "week": 4,
         "day": 1,
         "title": "Strength-Endurance IV",
-        "mission": "Re-based on your checkpoint: four circuit rounds and an extra loaded set on each exercise.",
+        "mission": "Re-based on your checkpoint, with an extra set of Yates rows.",
         "type": "training",
         "duration": 40,
         "warmup": [
@@ -2241,7 +2154,7 @@
         "blocks": [
             {
                 "name": "Full Body Strength-Endurance",
-                "rounds": 4,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -2278,23 +2191,6 @@
                         }
                     },
                     {
-                        "exercise": "inverted-row",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 3,
-                        "unit": "reps",
-                        "rest": 30,
-                        "basis": {
-                            "source": "assessment",
-                            "assessmentId": "phase-3-assessment-strength",
-                            "preferAssessmentId": "phase-4-checkpoint",
-                            "exercise": "inverted-row",
-                            "percent": 50,
-                            "min": 3
-                        },
-                        "note": "Use only a stable load-bearing support."
-                    },
-                    {
                         "exercise": "plank",
                         "type": "fixed",
                         "sets": 1,
@@ -2329,12 +2225,12 @@
                             "weight": 20,
                             "count": 2
                         },
-                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to. Next: past 12 with the 20s, row the 25 lb kettlebell one arm at a time."
                     },
                     {
                         "exercise": "arnold-press",
                         "type": "fixed",
-                        "sets": 4,
+                        "sets": 3,
                         "target": 8,
                         "targetMax": 12,
                         "unit": "reps",
@@ -2344,12 +2240,12 @@
                             "weight": 10,
                             "count": 1
                         },
-                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (15 lb, then 20 lb)."
                     },
                     {
                         "exercise": "lateral-raise",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 8,
                         "targetMax": 12,
                         "unit": "reps",
@@ -2359,25 +2255,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
-                    },
-                    {
-                        "exercise": "front-raise",
-                        "type": "fixed",
-                        "sets": 3,
-                        "target": 8,
-                        "targetMax": 12,
-                        "unit": "reps",
-                        "rest": 60,
-                        "load": {
-                            "implement": "dumbbell",
-                            "weight": 10,
-                            "count": 2
-                        },
-                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to."
+                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to. Next: stay on the 10s; add a 2-second pause at the top and a 3-second lowering."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -2395,7 +2276,7 @@
         ],
         "coachTips": [
             "Targets now come from your checkpoint, so they may jump.",
-            "The extra set is where progress happens; keep its form identical to the first.",
+            "The fourth set of Yates rows should look identical to the first.",
             "Rest the full prescribed time between loaded sets."
         ],
         "notes": "Loaded weights are suggested starting points. Progress them yourself using the rep range."
@@ -2437,7 +2318,7 @@
         "blocks": [
             {
                 "name": "Lower Body Circuit",
-                "rounds": 4,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -2507,12 +2388,12 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Per leg. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg. Use this weight, or the weight you have progressed to. Next: the 20 lb dumbbell pair, then the 25 lb kettlebell held at the chest."
                     },
                     {
                         "exercise": "lateral-lunge",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 6,
                         "targetMax": 10,
                         "unit": "reps",
@@ -2522,12 +2403,12 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to."
+                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "single-leg-deadlift",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 6,
                         "targetMax": 10,
                         "unit": "reps",
@@ -2537,10 +2418,10 @@
                             "weight": 20,
                             "count": 1
                         },
-                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (25 lb, then 35 lb)."
                     }
                 ],
-                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -2657,7 +2538,7 @@
         "week": 4,
         "day": 4,
         "title": "Upper Body + Trunk Durability IV",
-        "mission": "Re-based upper-body circuit with an extra round of trunk work.",
+        "mission": "Re-based upper-body circuit with an extra set of triceps extensions.",
         "type": "training",
         "duration": 40,
         "warmup": [
@@ -2688,7 +2569,7 @@
         "blocks": [
             {
                 "name": "Upper Body Strength-Endurance",
-                "rounds": 4,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -2739,14 +2620,6 @@
                             "min": 20,
                             "round": 5
                         }
-                    },
-                    {
-                        "exercise": "side-plank",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 20,
-                        "unit": "seconds",
-                        "note": "Per side."
                     }
                 ],
                 "note": "Bodyweight targets are calculated from your recorded assessments."
@@ -2767,7 +2640,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to. Next: stay on the 10s; pause 2 seconds at the bottom and lower over 3 seconds."
                     },
                     {
                         "exercise": "triceps-extension",
@@ -2782,12 +2655,12 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to."
+                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "pullover",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 8,
                         "targetMax": 12,
                         "unit": "reps",
@@ -2797,14 +2670,14 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Durability",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 45,
                 "exercises": [
                     {
@@ -2844,7 +2717,7 @@
         ],
         "coachTips": [
             "Circuit targets now come from your checkpoint.",
-            "Three trunk rounds this week; keep them controlled.",
+            "Keep the trunk rounds as controlled as in week 1.",
             "If a loaded exercise stalls, stay at that weight until every set reaches the top of the range."
         ]
     },
@@ -2949,7 +2822,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Let the legs start the press. Use this weight, or the weight you have progressed to."
+                        "note": "Let the legs start the press. Use this weight, or the weight you have progressed to. Next: one 20 lb kettlebell held by the horns at the chest, then the 25 lb."
                     },
                     {
                         "exercise": "split-squat-curl",
@@ -2964,10 +2837,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Per leg. Finish the squat before curling. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg. Finish the squat before curling. Use this weight, or the weight you have progressed to. Next: stay on the 10s; lower each curl over 3 seconds."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Finisher",
@@ -2981,7 +2854,7 @@
                         "target": 10,
                         "targetMax": 16,
                         "unit": "reps",
-                        "note": "Count both sides. Hold the kettlebell close to the chest.",
+                        "note": "Count both sides. Hold the kettlebell close to the chest. Next: the 15 lb kettlebell.",
                         "load": {
                             "implement": "kettlebell",
                             "weight": 10
@@ -3024,7 +2897,7 @@
                     "target": 2,
                     "unit": "reps",
                     "rest": 60,
-                    "note": "One per side per set. Use the 10 lb kettlebell once the unloaded version is smooth.",
+                    "note": "One per side per set. Use the 10 lb kettlebell once the unloaded version is smooth. Next: the 15 lb kettlebell once every step is smooth.",
                     "load": {
                         "implement": "kettlebell",
                         "weight": 10
@@ -3076,7 +2949,7 @@
         "blocks": [
             {
                 "name": "Full Body Strength-Endurance",
-                "rounds": 4,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -3113,23 +2986,6 @@
                         }
                     },
                     {
-                        "exercise": "inverted-row",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 3,
-                        "unit": "reps",
-                        "rest": 30,
-                        "basis": {
-                            "source": "assessment",
-                            "assessmentId": "phase-3-assessment-strength",
-                            "preferAssessmentId": "phase-4-checkpoint",
-                            "exercise": "inverted-row",
-                            "percent": 55,
-                            "min": 3
-                        },
-                        "note": "Use only a stable load-bearing support."
-                    },
-                    {
                         "exercise": "plank",
                         "type": "fixed",
                         "sets": 1,
@@ -3164,12 +3020,12 @@
                             "weight": 20,
                             "count": 2
                         },
-                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to. Next: past 12 with the 20s, row the 25 lb kettlebell one arm at a time."
                     },
                     {
                         "exercise": "arnold-press",
                         "type": "fixed",
-                        "sets": 4,
+                        "sets": 3,
                         "target": 8,
                         "targetMax": 12,
                         "unit": "reps",
@@ -3179,27 +3035,12 @@
                             "weight": 10,
                             "count": 1
                         },
-                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
-                    },
-                    {
-                        "exercise": "lateral-raise",
-                        "type": "fixed",
-                        "sets": 3,
-                        "target": 8,
-                        "targetMax": 12,
-                        "unit": "reps",
-                        "rest": 60,
-                        "load": {
-                            "implement": "dumbbell",
-                            "weight": 10,
-                            "count": 2
-                        },
-                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (15 lb, then 20 lb)."
                     },
                     {
                         "exercise": "front-raise",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 8,
                         "targetMax": 12,
                         "unit": "reps",
@@ -3209,10 +3050,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to."
+                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to. Next: stay on the 10s; add a 2-second pause at the top and a 3-second lowering."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -3272,7 +3113,7 @@
         "blocks": [
             {
                 "name": "Lower Body Circuit",
-                "rounds": 4,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -3342,12 +3183,12 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Per leg. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg. Use this weight, or the weight you have progressed to. Next: the 20 lb dumbbell pair, then the 25 lb kettlebell held at the chest."
                     },
                     {
                         "exercise": "lateral-lunge",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 6,
                         "targetMax": 10,
                         "unit": "reps",
@@ -3357,12 +3198,12 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to."
+                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "single-leg-deadlift",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 6,
                         "targetMax": 10,
                         "unit": "reps",
@@ -3372,10 +3213,10 @@
                             "weight": 20,
                             "count": 1
                         },
-                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (25 lb, then 35 lb)."
                     }
                 ],
-                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -3523,7 +3364,7 @@
         "blocks": [
             {
                 "name": "Upper Body Strength-Endurance",
-                "rounds": 4,
+                "rounds": 2,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -3574,14 +3415,6 @@
                             "min": 20,
                             "round": 5
                         }
-                    },
-                    {
-                        "exercise": "side-plank",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 20,
-                        "unit": "seconds",
-                        "note": "Per side."
                     }
                 ],
                 "note": "Bodyweight targets are calculated from your recorded assessments."
@@ -3602,7 +3435,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; touch the floor softly with the upper arms. Use this weight, or the weight you have progressed to. Next: stay on the 10s; pause 2 seconds at the bottom and lower over 3 seconds."
                     },
                     {
                         "exercise": "triceps-extension",
@@ -3617,12 +3450,12 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to."
+                        "note": "Hold the kettlebell by the horns. Elbows point forward. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "pullover",
                         "type": "fixed",
-                        "sets": 3,
+                        "sets": 2,
                         "target": 8,
                         "targetMax": 12,
                         "unit": "reps",
@@ -3632,14 +3465,14 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to."
+                        "note": "Lying on the floor; keep the ribs down. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Durability",
-                "rounds": 3,
+                "rounds": 2,
                 "restBetweenRounds": 45,
                 "exercises": [
                     {
@@ -3784,7 +3617,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Let the legs start the press. Use this weight, or the weight you have progressed to."
+                        "note": "Let the legs start the press. Use this weight, or the weight you have progressed to. Next: one 20 lb kettlebell held by the horns at the chest, then the 25 lb."
                     },
                     {
                         "exercise": "split-squat-curl",
@@ -3799,10 +3632,10 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Per leg. Finish the squat before curling. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg. Finish the squat before curling. Use this weight, or the weight you have progressed to. Next: stay on the 10s; lower each curl over 3 seconds."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             },
             {
                 "name": "Trunk Finisher",
@@ -3816,7 +3649,7 @@
                         "target": 10,
                         "targetMax": 16,
                         "unit": "reps",
-                        "note": "Count both sides. Hold the kettlebell close to the chest.",
+                        "note": "Count both sides. Hold the kettlebell close to the chest. Next: the 15 lb kettlebell.",
                         "load": {
                             "implement": "kettlebell",
                             "weight": 10
@@ -3859,7 +3692,7 @@
                     "target": 2,
                     "unit": "reps",
                     "rest": 60,
-                    "note": "One per side per set. Use the 10 lb kettlebell once the unloaded version is smooth.",
+                    "note": "One per side per set. Use the 10 lb kettlebell once the unloaded version is smooth. Next: the 15 lb kettlebell once every step is smooth.",
                     "load": {
                         "implement": "kettlebell",
                         "weight": 10
@@ -3911,7 +3744,7 @@
         "blocks": [
             {
                 "name": "Full Body Strength-Endurance",
-                "rounds": 2,
+                "rounds": 1,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -3948,23 +3781,6 @@
                         }
                     },
                     {
-                        "exercise": "inverted-row",
-                        "type": "fixed",
-                        "sets": 1,
-                        "target": 3,
-                        "unit": "reps",
-                        "rest": 30,
-                        "basis": {
-                            "source": "assessment",
-                            "assessmentId": "phase-3-assessment-strength",
-                            "preferAssessmentId": "phase-4-checkpoint",
-                            "exercise": "inverted-row",
-                            "percent": 30,
-                            "min": 3
-                        },
-                        "note": "Use only a stable load-bearing support."
-                    },
-                    {
                         "exercise": "plank",
                         "type": "fixed",
                         "sets": 1,
@@ -3999,7 +3815,7 @@
                             "weight": 20,
                             "count": 2
                         },
-                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to."
+                        "note": "Underhand grip, torso about 30 degrees from upright. Use this weight, or the weight you have progressed to. Next: past 12 with the 20s, row the 25 lb kettlebell one arm at a time."
                     },
                     {
                         "exercise": "arnold-press",
@@ -4014,40 +3830,10 @@
                             "weight": 10,
                             "count": 1
                         },
-                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to."
-                    },
-                    {
-                        "exercise": "lateral-raise",
-                        "type": "fixed",
-                        "sets": 2,
-                        "target": 8,
-                        "targetMax": 12,
-                        "unit": "reps",
-                        "rest": 60,
-                        "load": {
-                            "implement": "dumbbell",
-                            "weight": 10,
-                            "count": 2
-                        },
-                        "note": "Strict and light; partial range or one arm at a time if the 10s are too heavy. Use this weight, or the weight you have progressed to."
-                    },
-                    {
-                        "exercise": "front-raise",
-                        "type": "fixed",
-                        "sets": 2,
-                        "target": 8,
-                        "targetMax": 12,
-                        "unit": "reps",
-                        "rest": 60,
-                        "load": {
-                            "implement": "dumbbell",
-                            "weight": 10,
-                            "count": 2
-                        },
-                        "note": "Raise to shoulder height only. Alternate arms if needed. Use this weight, or the weight you have progressed to."
+                        "note": "Per arm, one arm at a time. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (15 lb, then 20 lb)."
                     }
                 ],
-                "note": "Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [
@@ -4107,7 +3893,7 @@
         "blocks": [
             {
                 "name": "Lower Body Circuit",
-                "rounds": 2,
+                "rounds": 1,
                 "restBetweenRounds": 60,
                 "exercises": [
                     {
@@ -4177,7 +3963,7 @@
                             "weight": 10,
                             "count": 2
                         },
-                        "note": "Per leg. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg. Use this weight, or the weight you have progressed to. Next: the 20 lb dumbbell pair, then the 25 lb kettlebell held at the chest."
                     },
                     {
                         "exercise": "lateral-lunge",
@@ -4192,7 +3978,7 @@
                             "weight": 15,
                             "count": 1
                         },
-                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to."
+                        "note": "Per side, holding the kettlebell at the chest. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (20 lb, then 25 lb)."
                     },
                     {
                         "exercise": "single-leg-deadlift",
@@ -4207,10 +3993,10 @@
                             "weight": 20,
                             "count": 1
                         },
-                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to."
+                        "note": "Per leg; hold the kettlebell opposite the standing leg. Use this weight, or the weight you have progressed to. Next: the next kettlebell up (25 lb, then 35 lb)."
                     }
                 ],
-                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, move up one weight next session."
+                "note": "Complete all sets of one exercise before moving on. Double progression: when every set reaches the top of the range with clean form, take the next step named in that exercise's note at the next session."
             }
         ],
         "recovery": [

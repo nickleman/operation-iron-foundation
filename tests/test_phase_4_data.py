@@ -250,3 +250,92 @@ def test_week_6_tapers() -> None:
             for week in (5, 6)
         )
         assert w6["blocks"][0]["rounds"] < w5["blocks"][0]["rounds"]
+
+
+# -- session length and progression wording (final-review fixes) ------------------
+
+REP_SECONDS = 3
+TRANSITION_SECONDS = 15
+WARMUP_AND_COOLDOWN_MINUTES = 10
+# Scaled bodyweight targets render from assessment results; assume a mid-range
+# result so the estimate reflects a real session, not the authored minimum.
+SCALED_ESTIMATE = {"reps": 15, "seconds": 60}
+
+
+def _work_seconds(p: Prescription) -> int:
+    if p.get("basis"):
+        amount = SCALED_ESTIMATE[p["unit"]]
+    else:
+        amount = p.get("targetMax") or p["target"]
+    seconds = amount if p["unit"] == "seconds" else amount * REP_SECONDS
+    note = p.get("note", "")
+    if any(side in note for side in ("Per arm", "Per leg", "Per side")):
+        seconds *= 2
+    return seconds
+
+
+def estimate_minutes(w: Workout) -> float:
+    """Rough session length: warm-up and cool-down, then every block."""
+    total = WARMUP_AND_COOLDOWN_MINUTES * 60
+    for block in w["blocks"]:
+        if block.get("duration"):
+            total += block["duration"] * 60
+            continue
+        exercises = block["exercises"]
+        if block.get("rounds"):
+            per_round = sum(
+                _work_seconds(p) + (p.get("rest") or 0) + TRANSITION_SECONDS
+                for p in exercises
+            )
+            rounds = block["rounds"]
+            total += rounds * per_round + (rounds - 1) * block.get(
+                "restBetweenRounds", 0
+            )
+        else:
+            for p in exercises:
+                total += p.get("sets", 1) * (_work_seconds(p) + (p.get("rest") or 0))
+                total += TRANSITION_SECONDS
+    return total / 60
+
+
+@pytest.mark.parametrize(
+    "w", [w for w in PHASE_4 if w["type"] == "training"], ids=lambda w: w["slug"]
+)
+def test_estimated_session_fits_40_minutes(w: Workout) -> None:
+    assert estimate_minutes(w) <= 40, round(estimate_minutes(w), 1)
+
+
+@pytest.mark.parametrize(
+    "w", [w for w in PHASE_4 if w["type"] == "training"], ids=lambda w: w["slug"]
+)
+def test_duration_is_honest(w: Workout) -> None:
+    assert w["duration"] >= estimate_minutes(w) - 2.5, (
+        w["duration"],
+        round(estimate_minutes(w), 1),
+    )
+
+
+@pytest.mark.parametrize("w", PHASE_4, ids=lambda w: w["slug"])
+def test_loaded_prescriptions_name_their_next_step(w: Workout) -> None:
+    for p in _all_prescriptions(w):
+        if p.get("load"):
+            assert "Next:" in p.get("note", ""), (w["slug"], p["exercise"])
+
+
+@pytest.mark.parametrize("w", PHASE_4, ids=lambda w: w["slug"])
+def test_light_dumbbell_lifts_never_jump_to_the_20s(w: Workout) -> None:
+    # 10 lb -> 20 lb doubles the load; these progress by tempo or kettlebell instead.
+    for p in _all_prescriptions(w):
+        if p["exercise"] in {
+            "lateral-raise",
+            "front-raise",
+            "floor-fly",
+            "split-squat-curl",
+        }:
+            assert "20 lb" not in p.get("note", ""), (w["slug"], p["exercise"])
+
+
+@pytest.mark.parametrize("w", PHASE_4, ids=lambda w: w["slug"])
+def test_no_block_says_move_up_one_weight(w: Workout) -> None:
+    for block in w["blocks"]:
+        assert "move up one weight" not in (block.get("note") or ""), w["slug"]
