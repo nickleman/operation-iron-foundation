@@ -18,6 +18,7 @@ from tests.fakes.mongo import FakeAsyncDatabase
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "app" / "data"
 RECORDS = "records"
+PHASE_NUMBERS = (1, 2, 3, 4)
 
 
 def load_seed_json(name: str) -> list[dict[str, Any]]:
@@ -30,7 +31,7 @@ def seed_database(db: FakeAsyncDatabase) -> None:
     """Load the production seed data into ``db`` exactly as ``app/scripts`` does.
 
     Collections: ``exercises``, ``assessments``, ``phases``, ``workouts``
-    (phase-1..3). Documents are ``model_dump()`` output of the same models the
+    (phase-1..4). Documents are ``model_dump()`` output of the same models the
     loader scripts use. No ``records`` are created.
     """
     raw_exercises = load_seed_json("exercises")
@@ -46,7 +47,7 @@ def seed_database(db: FakeAsyncDatabase) -> None:
     )
     workouts = [
         WorkoutCreate(**w).model_dump()
-        for n in (1, 2, 3)
+        for n in PHASE_NUMBERS
         for w in load_seed_json(f"phase-{n}")
     ]
     db.sync["workouts"].insert_many(workouts)

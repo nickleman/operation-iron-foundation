@@ -22,6 +22,7 @@ from app.models.training import (
 from app.services import records_services, training_services
 from tests.fakes.mongo import FakeAsyncDatabase
 from tests.helpers import (
+    PHASE_NUMBERS,
     insert_record,
     load_seed_json,
     make_assessment_data,
@@ -109,7 +110,7 @@ def complete(db: FakeAsyncDatabase, workout: Workout, done: bool = True) -> None
 
 async def test_get_all_workouts(seeded_db: FakeAsyncDatabase) -> None:
     workouts = await training_services.get_all_workouts(seeded_db)
-    expected = sum(len(load_seed_json(f"phase-{n}")) for n in (1, 2, 3))
+    expected = sum(len(load_seed_json(f"phase-{n}")) for n in PHASE_NUMBERS)
     assert len(workouts) == expected
     assert all(isinstance(w, Workout) for w in workouts)
 

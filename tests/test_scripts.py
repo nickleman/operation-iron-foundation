@@ -20,7 +20,7 @@ from app.scripts import (
     load_workouts_to_db,
 )
 from tests.fakes.mongo import FakeAsyncDatabase
-from tests.helpers import DATA_DIR, load_seed_json
+from tests.helpers import DATA_DIR, PHASE_NUMBERS, load_seed_json
 
 REPO_ROOT = DATA_DIR.parent.parent
 
@@ -79,15 +79,15 @@ async def test_save_phases_inserts_all_seed_phases(
     assert f"Inserted {len(seed)} phases" in capsys.readouterr().out
 
 
-async def test_save_workouts_inserts_all_three_phases(
+async def test_save_workouts_inserts_all_phases(
     fake_db: FakeAsyncDatabase,
     stub_connection: list[str],
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     await load_workouts_to_db.save_workouts_to_db()
-    expected = sum(len(load_seed_json(f"phase-{n}")) for n in (1, 2, 3))
+    expected = sum(len(load_seed_json(f"phase-{n}")) for n in PHASE_NUMBERS)
     assert fake_db.sync.workouts.count_documents({}) == expected
-    for n in (1, 2, 3):
+    for n in PHASE_NUMBERS:
         assert fake_db.sync.workouts.count_documents({"phase": n}) == len(
             load_seed_json(f"phase-{n}")
         )
@@ -167,7 +167,9 @@ def test_load_workouts_missing_file_returns_empty_list(tmp_path: Path) -> None:
 
 def test_load_all_workouts_concatenates_phases() -> None:
     slugs = [w["slug"] for w in load_workouts_to_db.load_all_workouts()]
-    assert slugs == [w["slug"] for n in (1, 2, 3) for w in load_seed_json(f"phase-{n}")]
+    assert slugs == [
+        w["slug"] for n in PHASE_NUMBERS for w in load_seed_json(f"phase-{n}")
+    ]
 
 
 def test_load_exercises_missing_file_returns_empty_list(

@@ -37,6 +37,7 @@ def test_slug_route_is_registered_after_static_routes() -> None:
 # --- Added route integration tests -----------------------------------------
 
 import copy
+import math
 import re
 from collections.abc import Generator
 from contextlib import contextmanager
@@ -522,3 +523,50 @@ def test_supplemental_renders_range_and_load(
     )
     html = client.get(f"/training/{slug}/").text
     assert "3 × 8–12 reps · 2 × 10 lb dumbbells" in html
+
+
+# -- Phase 4 --------------------------------------------------------------------
+
+PHASE_4_FIRST = "phase-4-week-1-day-1"
+
+
+def _phase_4_first_push_up() -> dict[str, Any]:
+    raw = next(w for w in load_seed_json("phase-4") if w["slug"] == PHASE_4_FIRST)
+    return next(
+        ex
+        for block in raw["blocks"]
+        for ex in block["exercises"]
+        if ex["exercise"] == "push-up" and ex.get("basis")
+    )
+
+
+def test_phase_4_page_lists_weeks(client: TestClient) -> None:
+    first = next(w for w in load_seed_json("phase-4") if w["slug"] == PHASE_4_FIRST)
+    response = client.get("/training/phase/4")
+    assert response.status_code == 200
+    assert first["title"] in response.text
+    assert f"/training/{PHASE_4_FIRST}/" in response.text
+
+
+def test_phase_4_workout_falls_back_to_min_without_assessment(
+    client: TestClient,
+) -> None:
+    push_up = _phase_4_first_push_up()
+    response = client.get(f"/training/{PHASE_4_FIRST}/")
+    assert response.status_code == 200
+    assert "scaled from your push-up result" not in response.text
+    expected = f"{push_up.get('sets') or 1} × {push_up['basis']['min']} reps"
+    assert f'data-authored="{expected}"' in response.text
+
+
+def test_phase_4_workout_scales_from_phase_3_assessment(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    push_up = _phase_4_first_push_up()
+    basis = push_up["basis"]
+    insert_record(seeded_db, make_assessment_data(basis["assessmentId"], push_up=40))
+    response = client.get(f"/training/{PHASE_4_FIRST}/")
+    assert response.status_code == 200
+    target = max(math.floor(40 * basis["percent"] / 100 + 0.5), basis["min"])
+    assert "scaled from your push-up result (40)" in response.text
+    assert f"{push_up.get('sets') or 1} × {target} reps" in response.text

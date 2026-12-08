@@ -19,6 +19,7 @@ from tests.fakes.mongo import (
 )
 from tests.fakes.phase_pipeline import phase_with_workouts, phases_aggregate_override
 from tests.helpers import (
+    PHASE_NUMBERS,
     insert_record,
     load_seed_json,
     make_assessment_data,
@@ -219,7 +220,7 @@ def test_seeded_db_collections(seeded_db: FakeAsyncDatabase) -> None:
     sync = seeded_db.sync
     assert sync["phases"].count_documents({}) == len(load_seed_json("phases"))
     assert sync["workouts"].count_documents({}) == sum(
-        len(load_seed_json(f"phase-{n}")) for n in (1, 2, 3)
+        len(load_seed_json(f"phase-{n}")) for n in PHASE_NUMBERS
     )
     assert sync["assessments"].count_documents({}) == len(load_seed_json("assessments"))
     assert sync["exercises"].count_documents({}) == len(load_seed_json("exercises"))

@@ -15,11 +15,11 @@ def load_workouts(data_path: str) -> list[dict]:
     return []
 
 
+PHASE_FILES = tuple(f"app/data/phase-{n}.json" for n in (1, 2, 3, 4))
+
+
 def load_all_workouts() -> list[dict]:
-    workouts = load_workouts("app/data/phase-1.json")
-    workouts.extend(load_workouts("app/data/phase-2.json"))
-    workouts.extend(load_workouts("app/data/phase-3.json"))
-    return workouts
+    return [workout for path in PHASE_FILES for workout in load_workouts(path)]
 
 
 def convert_to_workout_classes(workouts: list[dict]) -> list[WorkoutCreate]:
