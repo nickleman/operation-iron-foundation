@@ -13,5 +13,10 @@
         "phase": 3,
         "title": "Operational Readiness",
         "description": "Develop strength-endurance, work capacity, conditioning, movement capability, and tolerance for sustained training."
+    },
+    {
+        "phase": 4,
+        "title": "Loaded Strength",
+        "description": "Introduce free-weight training alongside the bodyweight foundation: build strength through double progression with kettlebells and dumbbells while continuing to scale bodyweight work from measured results."
     }
 ]

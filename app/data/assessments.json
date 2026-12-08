@@ -103,5 +103,63 @@
                 "resultType": "timed"
             }
         ]
+    },
+    {
+        "id": "phase-4-checkpoint",
+        "name": "Phase 4 Checkpoint",
+        "exercises": [
+            {
+                "exercise": "push-up",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "air-squat",
+                "resultType": "repetitions",
+                "durationSeconds": 120
+            },
+            {
+                "exercise": "plank",
+                "resultType": "timed"
+            }
+        ]
+    },
+    {
+        "id": "phase-4-assessment-strength",
+        "name": "Phase 4 Assessment — Strength",
+        "exercises": [
+            {
+                "exercise": "push-up",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "inverted-row",
+                "resultType": "repetitions"
+            },
+            {
+                "exercise": "air-squat",
+                "resultType": "repetitions",
+                "durationSeconds": 120
+            },
+            {
+                "exercise": "plank",
+                "resultType": "timed"
+            }
+        ]
+    },
+    {
+        "id": "phase-4-assessment-capacity",
+        "name": "Phase 4 Assessment — Capacity",
+        "exercises": [
+            {
+                "exercise": "phase-4-work-capacity",
+                "resultType": "work-capacity",
+                "durationSeconds": 720,
+                "description": "Repeat the prescribed bodyweight circuit for twelve minutes: 5 push-ups, 10 air squats, 6 lateral lunges, 5 squat thrusts and 10 plank shoulder taps. Record completed rounds and any additional repetitions completed after the last full round."
+            },
+            {
+                "exercise": "wall-sit",
+                "resultType": "timed"
+            }
+        ]
     }
 ]

@@ -2,6 +2,9 @@
 
 import copy
 
+import pytest
+
+from app.models.assessment import Assessment
 from app.models.exercise import ExerciseCreate
 from app.scripts.load_exercises_to_db import modify_exercises
 from tests.helpers import load_seed_json
@@ -53,3 +56,53 @@ def test_new_exercises_validate_and_have_no_illustration() -> None:
         assert e.setup and e.execution
         assert e.regressions and e.progressions
         assert e.common_mistakes and e.coaching_tips
+
+
+# -- Phase 4 listing and assessments --------------------------------------------
+
+
+def _assessment(assessment_id: str) -> dict:
+    return next(a for a in load_seed_json("assessments") if a["id"] == assessment_id)
+
+
+def _tests(assessment_id: str) -> list[tuple]:
+    return [
+        (e["exercise"], e["resultType"], e.get("durationSeconds"))
+        for e in _assessment(assessment_id)["exercises"]
+    ]
+
+
+def test_phase_4_listed() -> None:
+    phases = load_seed_json("phases")
+    assert [p["phase"] for p in phases] == [1, 2, 3, 4]
+    assert phases[3]["title"] == "Loaded Strength"
+
+
+@pytest.mark.parametrize(
+    ("phase_3", "phase_4"),
+    [
+        ("phase-3-checkpoint", "phase-4-checkpoint"),
+        ("phase-3-assessment-strength", "phase-4-assessment-strength"),
+    ],
+)
+def test_phase_4_assessments_mirror_phase_3(phase_3: str, phase_4: str) -> None:
+    assert _tests(phase_4) == _tests(phase_3)
+
+
+def test_phase_4_capacity_assessment() -> None:
+    assert _tests("phase-4-assessment-capacity") == [
+        ("phase-4-work-capacity", "work-capacity", 720),
+        ("wall-sit", "timed", None),
+    ]
+
+
+@pytest.mark.parametrize(
+    "assessment_id",
+    [
+        "phase-4-checkpoint",
+        "phase-4-assessment-strength",
+        "phase-4-assessment-capacity",
+    ],
+)
+def test_phase_4_assessments_validate(assessment_id: str) -> None:
+    Assessment(**_assessment(assessment_id))
