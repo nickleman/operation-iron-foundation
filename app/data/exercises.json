@@ -1138,5 +1138,1038 @@
             "alt": "Demonstration of a properly performed hollow hold",
             "caption": "Hollow Hold - Build core stability and body control"
         }
+    },
+    {
+        "number": "20",
+        "slug": "lateral-lunge",
+        "name": "Lateral Lunge",
+        "subtitle": "Side-to-side lunge that trains the legs and hips in the frontal plane.",
+        "difficulty": "Recruit",
+        "equipment": "None (Kettlebell optional)",
+        "primary": "Quadriceps / Glutes / Adductors",
+        "secondary": "Hamstrings / Core",
+        "mission": "Build leg strength and hip mobility for lateral movement, which forward-only squatting and lunging do not train.",
+        "setup": [
+            {
+                "description": "Stand tall with your feet together and your hands clasped at your chest."
+            },
+            {
+                "description": "If loaded, hold one kettlebell vertically at your chest by the horns."
+            },
+            {
+                "description": "Brace your abdomen and keep your chest facing forward."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Take a wide step directly to one side, keeping both feet pointed forward."
+            },
+            {
+                "description": "Sit the hips back and bend the stepping knee while the trailing leg stays straight."
+            },
+            {
+                "description": "Lower until the stepping thigh approaches parallel or your hips reach their comfortable limit."
+            },
+            {
+                "description": "Push firmly through the stepping foot to return to standing, then repeat on the other side."
+            }
+        ],
+        "commonMistakes": [
+            "Letting the stepping knee cave inward.",
+            "Rounding the back to reach depth.",
+            "Lifting the heel of the stepping foot.",
+            "Turning the trailing foot outward instead of keeping it forward."
+        ],
+        "coachTips": [
+            "Depth comes from the hips, not from folding the spine.",
+            "Feel the stretch along the inner thigh of the straight leg.",
+            "Alternate sides or complete one side first, as prescribed."
+        ],
+        "regressions": [
+            "Supported Lateral Lunge",
+            "Shortened Range Lateral Lunge"
+        ],
+        "progressions": [
+            "Goblet Lateral Lunge",
+            "Lateral Lunge to Balance"
+        ]
+    },
+    {
+        "number": "21",
+        "slug": "bulgarian-split-squat",
+        "name": "Bulgarian Split Squat",
+        "subtitle": "Rear-foot-elevated split squat that loads one leg at a time through a deep range.",
+        "difficulty": "Recruit",
+        "equipment": "Stable Elevated Surface (Dumbbells or Kettlebell optional)",
+        "primary": "Quadriceps / Glutes",
+        "secondary": "Hamstrings / Adductors / Core",
+        "mission": "Develop single-leg strength and stability beyond the standard split squat, with the rear leg elevated so the front leg does most of the work.",
+        "setup": [
+            {
+                "description": "Stand about two feet in front of a knee-height bench, chair or step."
+            },
+            {
+                "description": "Place the top of your rear foot on the surface behind you."
+            },
+            {
+                "description": "Adjust the front foot so that, at the bottom, the front shin is close to vertical."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Lower straight down by bending the front knee until the rear knee approaches the floor."
+            },
+            {
+                "description": "Keep the torso upright, or let it lean slightly forward at the hips."
+            },
+            {
+                "description": "Drive through the whole front foot to stand back up."
+            },
+            {
+                "description": "Complete all repetitions on one leg before switching."
+            }
+        ],
+        "commonMistakes": [
+            "Standing too close to the bench, which drives the front knee far forward.",
+            "Pushing off the rear foot instead of the front.",
+            "Letting the front knee collapse inward.",
+            "Bouncing out of the bottom position."
+        ],
+        "coachTips": [
+            "Spend a set finding your foot position before worrying about repetitions.",
+            "Hold a wall or doorframe lightly while learning the balance.",
+            "Add load only once both sides are steady through the full range."
+        ],
+        "regressions": [
+            "Split Squat",
+            "Supported Bulgarian Split Squat"
+        ],
+        "progressions": [
+            "Dumbbell Bulgarian Split Squat",
+            "Goblet Bulgarian Split Squat"
+        ]
+    },
+    {
+        "number": "22",
+        "slug": "russian-twist",
+        "name": "Russian Twist",
+        "subtitle": "Seated rotation drill that trains the obliques and the trunk's control of rotation.",
+        "difficulty": "Recruit",
+        "equipment": "None (Kettlebell optional)",
+        "primary": "Obliques",
+        "secondary": "Rectus Abdominis / Hip Flexors",
+        "mission": "Build rotational trunk strength and control, complementing the anti-rotation work of planks and side planks.",
+        "setup": [
+            {
+                "description": "Sit on the floor with your knees bent and your heels on the ground."
+            },
+            {
+                "description": "Lean back until you feel your abdomen engage, keeping your spine long."
+            },
+            {
+                "description": "Clasp your hands, or hold one light kettlebell, in front of your chest."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Rotate your shoulders and hands to one side until your hands are beside your hip."
+            },
+            {
+                "description": "Return through the centre with control and rotate to the other side."
+            },
+            {
+                "description": "Count one repetition per side unless the prescription states otherwise."
+            },
+            {
+                "description": "Keep your chest lifted and breathe steadily throughout."
+            }
+        ],
+        "commonMistakes": [
+            "Moving only the arms while the chest stays still.",
+            "Rounding the lower back into a slump.",
+            "Swinging fast enough that momentum does the work.",
+            "Holding the breath."
+        ],
+        "coachTips": [
+            "Turn the ribcage, not just the hands.",
+            "Lift the feet only once the heels-down version is controlled.",
+            "A light weight held close is harder than it looks; start unloaded."
+        ],
+        "regressions": [
+            "Feet-Down Russian Twist",
+            "Reduced-Lean Russian Twist"
+        ],
+        "progressions": [
+            "Feet-Up Russian Twist",
+            "Kettlebell Russian Twist"
+        ]
+    },
+    {
+        "number": "23",
+        "slug": "side-heel-tap",
+        "name": "Side Heel Tap",
+        "subtitle": "Lying oblique crunch that reaches side to side to touch each heel.",
+        "difficulty": "Recruit",
+        "equipment": "None",
+        "primary": "Obliques",
+        "secondary": "Rectus Abdominis",
+        "mission": "Train the obliques through short, controlled side bends in a supported position.",
+        "setup": [
+            {
+                "description": "Lie on your back with your knees bent and feet flat, hip-width apart."
+            },
+            {
+                "description": "Place your arms by your sides with the palms facing your feet."
+            },
+            {
+                "description": "Lift your head and shoulder blades slightly off the floor."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Bend sideways at the waist to slide one hand toward the same-side heel."
+            },
+            {
+                "description": "Tap the heel, or reach as far as control allows, then return to centre."
+            },
+            {
+                "description": "Repeat to the other side, keeping the shoulders off the floor throughout."
+            },
+            {
+                "description": "Count one repetition per side unless the prescription states otherwise."
+            }
+        ],
+        "commonMistakes": [
+            "Dropping the head and shoulders to the floor between taps.",
+            "Pulling on the neck.",
+            "Rushing, so the movement turns into a wiggle.",
+            "Letting the knees sway side to side."
+        ],
+        "coachTips": [
+            "Keep your chin tucked as if holding an orange under it.",
+            "Move the ribcage toward the hip on each side.",
+            "Slow repetitions with a short pause at each heel work the obliques hardest."
+        ],
+        "regressions": [
+            "Head-Down Side Heel Tap",
+            "Shortened Reach Side Heel Tap"
+        ],
+        "progressions": [
+            "Paused Side Heel Tap",
+            "Feet-Closer Side Heel Tap"
+        ]
+    },
+    {
+        "number": "24",
+        "slug": "arnold-press",
+        "name": "Arnold Press",
+        "subtitle": "Rotating overhead press that works the shoulders through a long range.",
+        "difficulty": "Recruit",
+        "equipment": "Kettlebell or Dumbbells",
+        "primary": "Deltoids",
+        "secondary": "Triceps / Upper Back / Core",
+        "mission": "Build shoulder strength and overhead control, rotating the palms from facing you to facing forward during each press.",
+        "setup": [
+            {
+                "description": "Stand tall with your feet hip-width apart and your glutes and abdomen braced."
+            },
+            {
+                "description": "Hold the weight at shoulder height in front of you, palm facing you and elbow pointing down."
+            },
+            {
+                "description": "Use one kettlebell held by the handle, or a pair of dumbbells."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Press upward while rotating the palm outward, so it faces forward at the top."
+            },
+            {
+                "description": "Finish with the arm straight overhead and the biceps beside the ear."
+            },
+            {
+                "description": "Lower along the same path, rotating back so the palm faces you at the bottom."
+            },
+            {
+                "description": "With one implement, complete all repetitions on one arm before switching."
+            }
+        ],
+        "commonMistakes": [
+            "Arching the lower back to get the weight overhead.",
+            "Pressing forward instead of straight up.",
+            "Shrugging the shoulders toward the ears.",
+            "Dropping the weight quickly on the way down."
+        ],
+        "coachTips": [
+            "Squeeze your glutes; that keeps the ribs down and the back neutral.",
+            "One arm at a time is easier to control and lets you use the finer kettlebell steps.",
+            "Move up a weight only when every set reaches the top of the range."
+        ],
+        "regressions": [
+            "Half-Kneeling Arnold Press",
+            "Neutral-Grip Overhead Press"
+        ],
+        "progressions": [
+            "Heavier Kettlebell Arnold Press",
+            "Alternating Dumbbell Arnold Press"
+        ]
+    },
+    {
+        "number": "25",
+        "slug": "split-squat-curl",
+        "name": "Split Squat with Biceps Curl",
+        "subtitle": "Split squat paired with a dumbbell curl at the top of each repetition.",
+        "difficulty": "Recruit",
+        "equipment": "Pair of Dumbbells",
+        "primary": "Quadriceps / Glutes / Biceps",
+        "secondary": "Forearms / Core",
+        "mission": "Combine single-leg strength with arm work while training balance under a moving load.",
+        "setup": [
+            {
+                "description": "Take a split stance as for the split squat, rear heel lifted."
+            },
+            {
+                "description": "Hold a dumbbell in each hand at your sides, palms facing forward."
+            },
+            {
+                "description": "Stand tall with your abdomen braced."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Lower into the split squat until the rear knee approaches the floor."
+            },
+            {
+                "description": "Drive back up through the front foot."
+            },
+            {
+                "description": "At the top, curl both dumbbells to the shoulders without swinging, then lower them under control."
+            },
+            {
+                "description": "Complete all repetitions on one leg, then switch stance."
+            }
+        ],
+        "commonMistakes": [
+            "Curling while still in the bottom of the squat.",
+            "Swinging the torso to lift the dumbbells.",
+            "Letting the elbows drift forward during the curl.",
+            "Losing the stance width between repetitions."
+        ],
+        "coachTips": [
+            "Finish the squat completely before starting the curl.",
+            "Keep the elbows pinned beside the ribs.",
+            "If the curl limits you before the legs do, choose the lighter pair."
+        ],
+        "regressions": [
+            "Split Squat with Alternating Curl",
+            "Bodyweight Split Squat"
+        ],
+        "progressions": [
+            "Paused Split Squat with Curl",
+            "Bulgarian Split Squat with Curl"
+        ]
+    },
+    {
+        "number": "26",
+        "slug": "squat-press",
+        "name": "Squat to Overhead Press",
+        "subtitle": "Full squat that drives straight into an overhead press.",
+        "difficulty": "Recruit",
+        "equipment": "Pair of Dumbbells or Kettlebell",
+        "primary": "Quadriceps / Glutes / Deltoids",
+        "secondary": "Triceps / Core / Upper Back",
+        "mission": "Link lower-body drive and overhead pressing into one full-body movement that also builds work capacity.",
+        "setup": [
+            {
+                "description": "Stand with your feet shoulder-width apart."
+            },
+            {
+                "description": "Hold a dumbbell in each hand at your shoulders, or one kettlebell at your chest by the horns."
+            },
+            {
+                "description": "Keep the elbows slightly in front of the body and brace your abdomen."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Squat down with the chest up and the heels on the floor."
+            },
+            {
+                "description": "Stand up forcefully and use that drive to press the weight overhead."
+            },
+            {
+                "description": "Lock the arms out overhead with the biceps beside the ears."
+            },
+            {
+                "description": "Lower the weight to the shoulders before starting the next squat."
+            }
+        ],
+        "commonMistakes": [
+            "Pressing before the legs have finished straightening.",
+            "Arching the lower back at the top.",
+            "Letting the elbows drop and the chest fall in the squat.",
+            "Rushing until the squat depth shrinks."
+        ],
+        "coachTips": [
+            "Let the legs start the press; the arms finish it.",
+            "Breathe out as you press, and in as you lower into the squat.",
+            "Keep each repetition crisp; this exercise gets sloppy when you are tired."
+        ],
+        "regressions": [
+            "Bodyweight Squat with Arm Reach",
+            "Goblet Squat"
+        ],
+        "progressions": [
+            "Heavier Squat to Press",
+            "Single-Arm Squat to Press"
+        ]
+    },
+    {
+        "number": "27",
+        "slug": "turkish-get-up",
+        "name": "Turkish Get-Up",
+        "subtitle": "Slow, multi-step movement from lying to standing with one arm held overhead.",
+        "difficulty": "Recruit",
+        "equipment": "Kettlebell (or no load)",
+        "primary": "Shoulders / Core / Glutes",
+        "secondary": "Hips / Quadriceps / Upper Back",
+        "mission": "Develop shoulder stability, trunk strength and the coordination to move the whole body under control.",
+        "setup": [
+            {
+                "description": "Lie on your back with your right knee bent and your right foot flat."
+            },
+            {
+                "description": "Extend your right arm straight up toward the ceiling, holding the kettlebell or with a fist."
+            },
+            {
+                "description": "Place your left arm on the floor at about 45 degrees from your body, with the left leg straight."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Roll onto your left elbow, then press up onto your left hand, keeping the right arm vertical."
+            },
+            {
+                "description": "Lift the hips high, sweep the left leg under you, and set the left knee down into a half-kneel."
+            },
+            {
+                "description": "Bring the torso upright, then stand up from the half-kneel."
+            },
+            {
+                "description": "Reverse every step slowly to return to the floor. That is one repetition."
+            }
+        ],
+        "commonMistakes": [
+            "Taking your eyes off the overhead hand.",
+            "Letting the overhead arm drift or bend.",
+            "Rushing through the steps.",
+            "Loading too early, before the pattern is automatic."
+        ],
+        "coachTips": [
+            "Learn it unloaded, or with a shoe balanced on your fist, before adding a kettlebell.",
+            "Pause in each position; quality matters more than speed.",
+            "Always do the same number on each side."
+        ],
+        "regressions": [
+            "Get-Up to Elbow",
+            "Get-Up to Hand"
+        ],
+        "progressions": [
+            "Kettlebell Turkish Get-Up",
+            "Heavier Kettlebell Turkish Get-Up"
+        ]
+    },
+    {
+        "number": "28",
+        "slug": "triceps-extension",
+        "name": "Overhead Triceps Extension",
+        "subtitle": "Overhead elbow extension holding one kettlebell or dumbbell in both hands.",
+        "difficulty": "Recruit",
+        "equipment": "Kettlebell or Dumbbell",
+        "primary": "Triceps",
+        "secondary": "Shoulders / Core",
+        "mission": "Build triceps strength for pressing and push-up endurance.",
+        "setup": [
+            {
+                "description": "Stand tall, or sit upright, with your abdomen braced."
+            },
+            {
+                "description": "Hold one kettlebell by the horns, or one dumbbell by its head, with both hands."
+            },
+            {
+                "description": "Press it overhead with the arms straight."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Keeping the upper arms beside your head, bend the elbows to lower the weight behind your head."
+            },
+            {
+                "description": "Lower until you feel a stretch in the backs of the arms."
+            },
+            {
+                "description": "Straighten the elbows to return the weight overhead."
+            },
+            {
+                "description": "Keep the ribs down and avoid arching the back."
+            }
+        ],
+        "commonMistakes": [
+            "Letting the elbows flare wide.",
+            "Moving the upper arms instead of only the elbows.",
+            "Arching the lower back.",
+            "Lowering too quickly into the stretch."
+        ],
+        "coachTips": [
+            "Point the elbows forward, not out to the sides.",
+            "Seated is easier on the back if standing makes you arch.",
+            "Control the bottom position; that is where the triceps work hardest."
+        ],
+        "regressions": [
+            "Seated Overhead Triceps Extension",
+            "Lying Triceps Extension"
+        ],
+        "progressions": [
+            "Heavier Overhead Triceps Extension",
+            "Paused Overhead Triceps Extension"
+        ]
+    },
+    {
+        "number": "29",
+        "slug": "front-raise",
+        "name": "Front Raise",
+        "subtitle": "Straight-arm raise to shoulder height in front of the body.",
+        "difficulty": "Recruit",
+        "equipment": "Pair of Dumbbells or Kettlebell",
+        "primary": "Front Deltoids",
+        "secondary": "Upper Chest / Upper Back",
+        "mission": "Strengthen the front of the shoulders with a light, strict isolation movement.",
+        "setup": [
+            {
+                "description": "Stand tall with your feet hip-width apart."
+            },
+            {
+                "description": "Hold a dumbbell in each hand in front of your thighs, palms facing you."
+            },
+            {
+                "description": "Keep a slight bend in the elbows and brace your abdomen."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Raise the arms forward to shoulder height."
+            },
+            {
+                "description": "Pause briefly at the top."
+            },
+            {
+                "description": "Lower slowly to the thighs."
+            },
+            {
+                "description": "Alternate arms if the prescription says so."
+            }
+        ],
+        "commonMistakes": [
+            "Swinging the body to lift the weight.",
+            "Raising above shoulder height.",
+            "Shrugging the shoulders.",
+            "Dropping the weight on the way down."
+        ],
+        "coachTips": [
+            "This is a light exercise; strict form beats heavier weight.",
+            "Take two to three seconds on every lowering.",
+            "If the 10 lb dumbbells are too heavy, alternate arms or use the 5 lb kettlebell."
+        ],
+        "regressions": [
+            "Alternating Front Raise",
+            "Partial Range Front Raise"
+        ],
+        "progressions": [
+            "Paused Front Raise",
+            "Front Raise with Slow Lowering"
+        ]
+    },
+    {
+        "number": "30",
+        "slug": "lateral-raise",
+        "name": "Lateral Raise",
+        "subtitle": "Straight-arm raise out to the sides to shoulder height.",
+        "difficulty": "Recruit",
+        "equipment": "Pair of Dumbbells or Kettlebell",
+        "primary": "Side Deltoids",
+        "secondary": "Upper Back / Trapezius",
+        "mission": "Build the side of the shoulders, which pressing alone trains less.",
+        "setup": [
+            {
+                "description": "Stand tall with your feet hip-width apart."
+            },
+            {
+                "description": "Hold a dumbbell in each hand at your sides, palms facing in."
+            },
+            {
+                "description": "Lean very slightly forward with a soft bend in the elbows."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Raise the arms out to the sides until they reach shoulder height."
+            },
+            {
+                "description": "Lead with the elbows, keeping the hands no higher than the elbows."
+            },
+            {
+                "description": "Pause briefly, then lower slowly to your sides."
+            }
+        ],
+        "commonMistakes": [
+            "Swinging or bouncing the weight up.",
+            "Shrugging the shoulders toward the ears.",
+            "Raising above shoulder height.",
+            "Bending the elbows more and more as you tire."
+        ],
+        "coachTips": [
+            "Think of pushing the weights out to the walls, not up to the ceiling.",
+            "Expect to use the lightest weight you own; that is normal for this exercise.",
+            "If the 10 lb dumbbells are too heavy, do one arm at a time or a partial range."
+        ],
+        "regressions": [
+            "Single-Arm Lateral Raise",
+            "Partial Range Lateral Raise"
+        ],
+        "progressions": [
+            "Paused Lateral Raise",
+            "Lateral Raise with Slow Lowering"
+        ]
+    },
+    {
+        "number": "31",
+        "slug": "floor-fly",
+        "name": "Floor Fly",
+        "subtitle": "Dumbbell chest fly performed lying on the floor.",
+        "difficulty": "Recruit",
+        "equipment": "Pair of Dumbbells",
+        "primary": "Chest",
+        "secondary": "Front Deltoids",
+        "mission": "Strengthen the chest through a wide arc, with the floor limiting the range so the shoulders stay protected without a bench.",
+        "setup": [
+            {
+                "description": "Lie on your back with your knees bent and feet flat."
+            },
+            {
+                "description": "Hold a dumbbell in each hand above your chest, palms facing each other."
+            },
+            {
+                "description": "Keep a slight, fixed bend in the elbows."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Open the arms out wide in an arc until the backs of the upper arms lightly touch the floor."
+            },
+            {
+                "description": "Keep the elbow bend the same throughout."
+            },
+            {
+                "description": "Squeeze the chest to bring the dumbbells back together above you."
+            }
+        ],
+        "commonMistakes": [
+            "Turning the fly into a press by bending the elbows more.",
+            "Dropping the arms onto the floor.",
+            "Letting the dumbbells crash together at the top.",
+            "Arching the back off the floor."
+        ],
+        "coachTips": [
+            "Imagine hugging a large tree.",
+            "Touch the floor softly; do not rest on it.",
+            "The 10 lb pair is enough here for most of the phase."
+        ],
+        "regressions": [
+            "Shortened Range Floor Fly",
+            "Floor Press"
+        ],
+        "progressions": [
+            "Paused Floor Fly",
+            "Floor Fly with Slow Lowering"
+        ]
+    },
+    {
+        "number": "32",
+        "slug": "pullover",
+        "name": "Pullover",
+        "subtitle": "Lying straight-arm movement that takes a weight from over the chest to behind the head.",
+        "difficulty": "Recruit",
+        "equipment": "Kettlebell or Dumbbell",
+        "primary": "Lats / Chest",
+        "secondary": "Triceps / Core",
+        "mission": "Train the lats and chest together and build overhead shoulder mobility under control.",
+        "setup": [
+            {
+                "description": "Lie on your back with your knees bent and feet flat."
+            },
+            {
+                "description": "Hold one kettlebell by the horns, or one dumbbell by its head, with both hands above your chest."
+            },
+            {
+                "description": "Keep the elbows slightly bent and the lower back gently pressed to the floor."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Lower the weight in an arc behind your head, keeping the elbows' bend fixed."
+            },
+            {
+                "description": "Stop when the weight nears the floor or your ribs start to flare."
+            },
+            {
+                "description": "Pull it back along the same arc to above your chest."
+            }
+        ],
+        "commonMistakes": [
+            "Letting the lower back arch off the floor.",
+            "Bending the elbows to turn it into a triceps extension.",
+            "Lowering faster than you can control.",
+            "Going further than your shoulders comfortably allow."
+        ],
+        "coachTips": [
+            "Keep the ribs down; range comes from the shoulders.",
+            "Breathe in as you lower, and out as you pull.",
+            "A lighter weight through a full range is better than a heavy partial one."
+        ],
+        "regressions": [
+            "Shortened Range Pullover",
+            "Bent-Arm Pullover"
+        ],
+        "progressions": [
+            "Paused Pullover",
+            "Heavier Pullover"
+        ]
+    },
+    {
+        "number": "33",
+        "slug": "plank-shoulder-tap",
+        "name": "Plank Shoulder Tap",
+        "subtitle": "High plank that alternately lifts one hand to tap the opposite shoulder.",
+        "difficulty": "Recruit",
+        "equipment": "None",
+        "primary": "Core / Obliques",
+        "secondary": "Shoulders / Chest / Glutes",
+        "mission": "Train the trunk to resist rotation while the base of support changes.",
+        "setup": [
+            {
+                "description": "Set up in a high plank, with hands under shoulders and body in a straight line."
+            },
+            {
+                "description": "Widen the feet a little for stability."
+            },
+            {
+                "description": "Brace the abdomen and squeeze the glutes."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Lift one hand and tap the opposite shoulder."
+            },
+            {
+                "description": "Return the hand to the floor and repeat on the other side."
+            },
+            {
+                "description": "Keep the hips level and still throughout."
+            },
+            {
+                "description": "Count one repetition per side unless the prescription states otherwise."
+            }
+        ],
+        "commonMistakes": [
+            "Rocking the hips side to side.",
+            "Letting the hips sag or pike.",
+            "Rushing the taps.",
+            "Placing the feet too close together before you are ready."
+        ],
+        "coachTips": [
+            "Imagine a glass of water balanced on your lower back.",
+            "Slower is harder and better.",
+            "Plank foot taps are an alternative: step one foot out to the side and back, alternating."
+        ],
+        "regressions": [
+            "Kneeling Plank Shoulder Tap",
+            "Wide-Stance Plank Shoulder Tap"
+        ],
+        "progressions": [
+            "Narrow-Stance Plank Shoulder Tap",
+            "Plank Foot Tap"
+        ]
+    },
+    {
+        "number": "34",
+        "slug": "plank-to-side-plank",
+        "name": "Plank to Side Plank",
+        "subtitle": "Rotating from a forearm plank into a side plank on each side.",
+        "difficulty": "Recruit",
+        "equipment": "None",
+        "primary": "Core / Obliques",
+        "secondary": "Shoulders / Glutes",
+        "mission": "Build trunk strength and control while moving between front and side positions.",
+        "setup": [
+            {
+                "description": "Set up in a forearm plank with your elbows under your shoulders."
+            },
+            {
+                "description": "Keep your body in a straight line from head to heels."
+            },
+            {
+                "description": "Brace the abdomen before moving."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Rotate onto one forearm and the sides of your feet, opening into a side plank."
+            },
+            {
+                "description": "Pause with your hips high and your top arm reaching up or on your hip."
+            },
+            {
+                "description": "Rotate back to the forearm plank under control."
+            },
+            {
+                "description": "Repeat to the other side. One repetition per side."
+            }
+        ],
+        "commonMistakes": [
+            "Letting the hips drop during the rotation.",
+            "Rotating the shoulders without the hips.",
+            "Collapsing into the supporting shoulder.",
+            "Rushing the transitions."
+        ],
+        "coachTips": [
+            "Turn the whole body as one unit, like a log.",
+            "Stagger the feet in the side plank if stacking them is too unstable.",
+            "Pause for one to two seconds in each position."
+        ],
+        "regressions": [
+            "Kneeling Plank to Side Plank",
+            "Side Plank"
+        ],
+        "progressions": [
+            "Paused Plank to Side Plank",
+            "High Plank to Side Plank"
+        ]
+    },
+    {
+        "number": "35",
+        "slug": "side-plank-hip-tap",
+        "name": "Side Plank Hip Tap",
+        "subtitle": "Side plank that lowers the hip to tap the floor and lifts it back up.",
+        "difficulty": "Recruit",
+        "equipment": "None",
+        "primary": "Obliques",
+        "secondary": "Glutes / Shoulders / Quadratus Lumborum",
+        "mission": "Build dynamic strength along the side of the trunk through repeated lifts from the side plank.",
+        "setup": [
+            {
+                "description": "Set up in a side plank on one forearm, with the elbow under the shoulder."
+            },
+            {
+                "description": "Stack or stagger your feet."
+            },
+            {
+                "description": "Lift the hips so your body forms a straight line."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Lower the bottom hip until it lightly taps the floor."
+            },
+            {
+                "description": "Drive the hip back up to the straight side-plank line, or slightly above."
+            },
+            {
+                "description": "Complete all repetitions, then switch sides."
+            }
+        ],
+        "commonMistakes": [
+            "Dropping into the floor instead of tapping it.",
+            "Rotating the chest toward the floor.",
+            "Sinking into the supporting shoulder.",
+            "Bending at the waist instead of lifting the whole side."
+        ],
+        "coachTips": [
+            "Push the floor away through the forearm the whole time.",
+            "Lift from the side of the waist, not just the hip.",
+            "Bend the knees to shorten the lever if form slips."
+        ],
+        "regressions": [
+            "Bent-Knee Side Plank Hip Tap",
+            "Side Plank"
+        ],
+        "progressions": [
+            "Paused Side Plank Hip Tap",
+            "Feet-Stacked Side Plank Hip Tap"
+        ]
+    },
+    {
+        "number": "36",
+        "slug": "side-plank-reach-under",
+        "name": "Side Plank Reach-Under",
+        "subtitle": "Side plank that threads the top arm under the body and reaches back up.",
+        "difficulty": "Recruit",
+        "equipment": "None",
+        "primary": "Obliques / Core",
+        "secondary": "Shoulders / Upper Back",
+        "mission": "Train trunk rotation and control while holding the side plank.",
+        "setup": [
+            {
+                "description": "Set up in a side plank on one forearm, with the elbow under the shoulder."
+            },
+            {
+                "description": "Stagger your feet for stability."
+            },
+            {
+                "description": "Reach the top arm straight up toward the ceiling."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Rotate the chest toward the floor and thread the top arm under your body."
+            },
+            {
+                "description": "Keep the hips lifted while you rotate."
+            },
+            {
+                "description": "Rotate back open and reach the arm to the ceiling again."
+            },
+            {
+                "description": "Complete all repetitions, then switch sides."
+            }
+        ],
+        "commonMistakes": [
+            "Letting the hips sink during the reach.",
+            "Moving only the arm without rotating the chest.",
+            "Rushing until the side plank collapses.",
+            "Holding the breath."
+        ],
+        "coachTips": [
+            "Follow the moving hand with your eyes.",
+            "Breathe out as you reach under, and in as you open.",
+            "A staggered stance is fine; stack the feet only once it is easy."
+        ],
+        "regressions": [
+            "Bent-Knee Side Plank Reach-Under",
+            "Side Plank with Arm Reach"
+        ],
+        "progressions": [
+            "Feet-Stacked Side Plank Reach-Under",
+            "Paused Side Plank Reach-Under"
+        ]
+    },
+    {
+        "number": "37",
+        "slug": "single-leg-deadlift",
+        "name": "Single-Leg Deadlift",
+        "subtitle": "One-leg hip hinge with the free leg extending behind.",
+        "difficulty": "Recruit",
+        "equipment": "None (Kettlebell optional)",
+        "primary": "Hamstrings / Glutes",
+        "secondary": "Core / Lower Back / Ankle Stabilisers",
+        "mission": "Build hinge strength one leg at a time, along with balance and hip control.",
+        "setup": [
+            {
+                "description": "Stand tall on one leg with a soft bend in the knee."
+            },
+            {
+                "description": "If loaded, hold one kettlebell in the hand opposite the standing leg."
+            },
+            {
+                "description": "Brace your abdomen and keep your shoulders square."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Hinge forward at the hip while the free leg extends straight behind you."
+            },
+            {
+                "description": "Lower until your torso and free leg are close to parallel with the floor, or until your hamstring limits you."
+            },
+            {
+                "description": "Keep the hips level; do not let them rotate open."
+            },
+            {
+                "description": "Drive the hip forward to return to standing."
+            }
+        ],
+        "commonMistakes": [
+            "Rounding the back to reach lower.",
+            "Letting the hips rotate open toward the ceiling.",
+            "Bending the standing knee into a squat.",
+            "Rushing and losing balance."
+        ],
+        "coachTips": [
+            "Think of your body as a seesaw: the chest goes down as the heel goes back.",
+            "Touch a wall or chair with your fingertips while you learn the balance.",
+            "Add the kettlebell only once the bodyweight version is steady on both legs."
+        ],
+        "regressions": [
+            "Kickstand Single-Leg Deadlift",
+            "Supported Single-Leg Deadlift"
+        ],
+        "progressions": [
+            "Kettlebell Single-Leg Deadlift",
+            "Paused Single-Leg Deadlift"
+        ]
+    },
+    {
+        "number": "38",
+        "slug": "yates-row",
+        "name": "Yates Row",
+        "subtitle": "Underhand bent-over row with a more upright torso than a standard row.",
+        "difficulty": "Recruit",
+        "equipment": "Pair of Dumbbells or Kettlebells",
+        "primary": "Upper Back / Lats",
+        "secondary": "Biceps / Rear Deltoids / Core",
+        "mission": "Strengthen the pulling muscles to balance the pushing work, standing in for pull-ups without a bar.",
+        "setup": [
+            {
+                "description": "Stand with your feet hip-width apart, holding a dumbbell in each hand with your palms facing forward."
+            },
+            {
+                "description": "Hinge forward until your torso is about 30 degrees from upright, with your knees soft."
+            },
+            {
+                "description": "Let the arms hang straight below the shoulders, with your back flat."
+            }
+        ],
+        "execution": [
+            {
+                "description": "Pull the weights toward your lower ribs, driving the elbows back close to your body."
+            },
+            {
+                "description": "Squeeze the shoulder blades together at the top."
+            },
+            {
+                "description": "Lower under control until the arms are straight."
+            },
+            {
+                "description": "Keep the torso angle fixed throughout the set."
+            }
+        ],
+        "commonMistakes": [
+            "Standing up as you pull.",
+            "Rounding the back.",
+            "Shrugging the weights instead of rowing them.",
+            "Jerking the weights up with momentum."
+        ],
+        "coachTips": [
+            "Lead with the elbows; the hands just hold on.",
+            "Brace hard; the hinge position is part of the exercise.",
+            "If grip limits you before your back does, pause briefly between sets."
+        ],
+        "regressions": [
+            "Chest-Supported Row",
+            "Single-Arm Supported Row"
+        ],
+        "progressions": [
+            "Paused Yates Row",
+            "Heavier Yates Row"
+        ]
     }
 ]

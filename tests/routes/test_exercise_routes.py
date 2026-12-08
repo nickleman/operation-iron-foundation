@@ -3,6 +3,7 @@
 import copy
 import re
 
+import pytest
 from fastapi.testclient import TestClient
 
 from app.models.exercise import ExerciseCreate
@@ -86,3 +87,9 @@ def test_exercise_illustration_attributes_are_quoted(client: TestClient) -> None
     assert img is not None
     assert 'src="' in img.group(0)
     assert 'alt="' in img.group(0)
+
+
+@pytest.mark.parametrize("slug", [e["slug"] for e in EXERCISES])
+def test_every_exercise_page_renders(client: TestClient, slug: str) -> None:
+    response = client.get(f"/exercise/{slug}/")
+    assert response.status_code == 200
