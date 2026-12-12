@@ -98,6 +98,13 @@ def test_training_index(client: TestClient) -> None:
     assert "Training Program | Operation Iron Foundation" in response.text
 
 
+def test_training_index_lists_phase_4(client: TestClient) -> None:
+    html = client.get("/training/").text
+    assert 'href="/training/phase/4"' in html
+    assert "Begin Phase 4" in html
+    assert "Loaded Strength" in html
+
+
 def test_progress_shows_bests(client: TestClient) -> None:
     response = client.get("/training/progress/")
     # Values come from the (mock) training_services.load_training_bests.
