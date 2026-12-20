@@ -4,6 +4,7 @@ import os
 
 from app.database import close_db, connect_db, get_database
 from app.models.training import PhaseCreate
+from app.scripts.upsert import upsert_documents
 
 
 # Load json data
@@ -23,17 +24,11 @@ async def save_workouts_to_db():
     phases = load_all_phase_data()
     await connect_db()  # Ensure the database connection is established
     db = get_database()
-    # Upsert by phase number so re-running updates phases instead of duplicating them
-    created = 0
-    for phase in phases:
-        result = await db.phases.replace_one(
-            {"phase": phase.phase}, phase.model_dump(), upsert=True
-        )
-        created += result.upserted_id is not None
-    await close_db()  # Close the database connection
-    print(
-        f"Upserted {len(phases)} phases ({created} new, {len(phases) - created} updated)."
+    created, updated = await upsert_documents(
+        db.phases, "phase", [x.model_dump() for x in phases]
     )
+    await close_db()  # Close the database connection
+    print(f"Upserted {len(phases)} phases ({created} new, {updated} updated).")
 
 
 if __name__ == "__main__":

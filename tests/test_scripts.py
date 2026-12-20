@@ -52,7 +52,7 @@ def stub_connection(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     return calls
 
 
-async def test_save_assessments_inserts_all_seed_assessments(
+async def test_save_assessments_upserts_all_seed_assessments(
     fake_db: FakeAsyncDatabase,
     stub_connection: list[str],
     capsys: pytest.CaptureFixture[str],
@@ -63,7 +63,9 @@ async def test_save_assessments_inserts_all_seed_assessments(
     assert len(docs) == len(seed)
     assert {d["slug"] for d in docs} == {a["id"] for a in seed}
     assert stub_connection == ["connect", "close"]
-    assert f"Inserted {len(seed)} assessments" in capsys.readouterr().out
+    assert f"Upserted {len(seed)} assessments ({len(seed)} new, 0 updated)" in (
+        capsys.readouterr().out
+    )
 
 
 async def test_save_phases_upserts_all_seed_phases(
@@ -81,33 +83,100 @@ async def test_save_phases_upserts_all_seed_phases(
     )
 
 
-async def test_save_phases_twice_does_not_duplicate(
+# (loader, collection, key, a key value present in the seed data)
+UPSERT_LOADERS = [
+    pytest.param(
+        add_phases_to_db.save_workouts_to_db, "phases", "phase", 1, id="phases"
+    ),
+    pytest.param(
+        load_workouts_to_db.save_workouts_to_db,
+        "workouts",
+        "slug",
+        load_seed_json("phase-1")[0]["slug"],
+        id="workouts",
+    ),
+    pytest.param(
+        add_assessments_to_db.save_assessments_to_db,
+        "assessments",
+        "slug",
+        load_seed_json("assessments")[0]["id"],
+        id="assessments",
+    ),
+]
+
+Loader = Callable[[], Awaitable[None]]
+
+
+@pytest.mark.parametrize(("loader", "collection", "key", "value"), UPSERT_LOADERS)
+async def test_loader_twice_does_not_duplicate(
     fake_db: FakeAsyncDatabase,
     stub_connection: list[str],
     capsys: pytest.CaptureFixture[str],
+    loader: Loader,
+    collection: str,
+    key: str,
+    value: Any,
 ) -> None:
-    await add_phases_to_db.save_workouts_to_db()
-    await add_phases_to_db.save_workouts_to_db()
-    seed = load_seed_json("phases")
-    assert fake_db.sync.phases.count_documents({}) == len(seed)
-    assert f"(0 new, {len(seed)} updated)" in capsys.readouterr().out
+    await loader()
+    count = fake_db.sync[collection].count_documents({})
+    capsys.readouterr()
+    await loader()
+    assert fake_db.sync[collection].count_documents({}) == count
+    assert f"(0 new, {count} updated)" in capsys.readouterr().out
 
 
-async def test_save_phases_replaces_existing_phase_in_place(
-    fake_db: FakeAsyncDatabase, stub_connection: list[str]
+@pytest.mark.parametrize(("loader", "collection", "key", "value"), UPSERT_LOADERS)
+async def test_loader_replaces_existing_document_in_place(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    loader: Loader,
+    collection: str,
+    key: str,
+    value: Any,
 ) -> None:
-    old_id = fake_db.sync.phases.insert_one(
-        {"phase": 1, "title": "Old", "description": "Old", "stale": True}
-    ).inserted_id
-    await add_phases_to_db.save_workouts_to_db()
-    doc = fake_db.sync.phases.find_one({"phase": 1})
+    old_id = (
+        fake_db.sync[collection].insert_one({key: value, "stale": True}).inserted_id
+    )
+    await loader()
+    doc = fake_db.sync[collection].find_one({key: value})
     assert doc is not None
     assert doc["_id"] == old_id
-    assert doc["title"] == load_seed_json("phases")[0]["title"]
     assert "stale" not in doc
+    assert len(doc) > 2  # the seed document's fields replaced the stale ones
 
 
-async def test_save_workouts_inserts_all_phases(
+@pytest.mark.parametrize(("loader", "collection", "key", "value"), UPSERT_LOADERS)
+async def test_loader_creates_unique_index_on_key(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    loader: Loader,
+    collection: str,
+    key: str,
+    value: Any,
+) -> None:
+    await loader()
+    indexes = fake_db.sync[collection].index_information().values()
+    assert any(ix["key"] == [(key, 1)] and ix.get("unique") for ix in indexes)
+
+
+@pytest.mark.parametrize(("loader", "collection", "key", "value"), UPSERT_LOADERS)
+async def test_loader_warns_when_old_duplicates_block_the_index(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    capsys: pytest.CaptureFixture[str],
+    loader: Loader,
+    collection: str,
+    key: str,
+    value: Any,
+) -> None:
+    fake_db.sync[collection].insert_many([{key: value}, {key: value}])
+    await loader()
+    out = capsys.readouterr().out
+    assert f"Warning: {collection} has duplicate {key!r} values" in out
+    assert stub_connection == ["connect", "close"]
+
+
+async def test_save_workouts_upserts_all_phases(
     fake_db: FakeAsyncDatabase,
     stub_connection: list[str],
     capsys: pytest.CaptureFixture[str],
@@ -120,7 +189,9 @@ async def test_save_workouts_inserts_all_phases(
             load_seed_json(f"phase-{n}")
         )
     assert stub_connection == ["connect", "close"]
-    assert f"Inserted {expected} workouts" in capsys.readouterr().out
+    assert f"Upserted {expected} workouts ({expected} new, 0 updated)" in (
+        capsys.readouterr().out
+    )
 
 
 async def test_save_exercises_replaces_existing_and_flattens_steps(
@@ -224,4 +295,6 @@ def test_all_loader_modules_are_covered() -> None:
     on_disk.discard("__init__")
     # One-off data migrations are tested in tests/test_migrate_row_modification.py.
     on_disk.discard("migrate_row_modification")
+    # Shared helper, exercised through every loader's upsert tests above.
+    on_disk.discard("upsert")
     assert on_disk == {m.__name__.rsplit(".", 1)[1] for m in modules}

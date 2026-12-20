@@ -7,6 +7,7 @@ per-collection override registered with
 :meth:`FakeAsyncDatabase.register_aggregate_override`.
 """
 
+import warnings
 from collections.abc import Callable, Iterable, Iterator, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
@@ -78,6 +79,15 @@ class FakeAsyncCollection:
 
     async def update_one(self, *args: Any, **kwargs: Any) -> Any:
         return self.sync.update_one(*args, **kwargs)
+
+    async def create_index(self, *args: Any, **kwargs: Any) -> str:
+        # mongomock raises DuplicateKeyError via the deprecated 3-arg
+        # generator.throw(); keep that library warning out of our results.
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore", "the \\(type, exc, tb\\) signature", DeprecationWarning
+            )
+            return self.sync.create_index(*args, **kwargs)
 
     async def replace_one(self, *args: Any, **kwargs: Any) -> Any:
         return self.sync.replace_one(*args, **kwargs)

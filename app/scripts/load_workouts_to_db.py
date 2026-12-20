@@ -4,6 +4,7 @@ import os
 
 from app.database import close_db, connect_db, get_database
 from app.models.training import WorkoutCreate
+from app.scripts.upsert import upsert_documents
 
 
 # Load exercise data
@@ -32,10 +33,11 @@ async def save_workouts_to_db():
     workouts = convert_to_workout_classes(workouts)
     await connect_db()  # Ensure the database connection is established
     db = get_database()
-    # Insert exercises into the database
-    await db.workouts.insert_many([x.model_dump() for x in workouts])
+    created, updated = await upsert_documents(
+        db.workouts, "slug", [x.model_dump() for x in workouts]
+    )
     await close_db()  # Close the database connection
-    print(f"Inserted {len(workouts)} workouts into the database.")
+    print(f"Upserted {len(workouts)} workouts ({created} new, {updated} updated).")
 
 
 if __name__ == "__main__":
