@@ -106,3 +106,10 @@ def test_phase_4_capacity_assessment() -> None:
 )
 def test_phase_4_assessments_validate(assessment_id: str) -> None:
     Assessment(**_assessment(assessment_id))
+
+
+def test_every_phase_has_its_own_summary_and_description() -> None:
+    phases = load_seed_json("phases")
+    assert all(p.get("summary") for p in phases)
+    assert len({p["summary"] for p in phases}) == len(phases)
+    assert len({p["description"] for p in phases}) == len(phases)

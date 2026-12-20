@@ -180,6 +180,16 @@ def test_phase_models() -> None:
         PhaseCreate.model_validate({**payload, "phase": 0})
 
 
+def test_phase_summary_is_optional_and_short() -> None:
+    payload = {"phase": 1, "title": "Foundation", "description": "Start"}
+    assert PhaseCreate.model_validate(payload).summary is None
+    assert (
+        PhaseCreate.model_validate({**payload, "summary": "Begin."}).summary == "Begin."
+    )
+    with pytest.raises(ValidationError):
+        PhaseCreate.model_validate({**payload, "summary": "x" * 151})
+
+
 def test_all_seed_phases_validate() -> None:
     raw = load_seed_json("phases")
     assert raw

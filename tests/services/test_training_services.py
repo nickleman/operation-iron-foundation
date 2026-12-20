@@ -189,6 +189,14 @@ async def test_get_all_phases(seeded_db: FakeAsyncDatabase) -> None:
     assert all(isinstance(p, Phase) for p in phases)
 
 
+async def test_get_all_phases_sorted_by_number(fake_db: FakeAsyncDatabase) -> None:
+    fake_db.sync["phases"].insert_many(
+        [{"phase": n, "title": f"P{n}", "description": "d"} for n in (3, 1, 2)]
+    )
+    phases = await training_services.get_all_phases(fake_db)
+    assert [p.phase for p in phases] == [1, 2, 3]
+
+
 async def test_get_phase_found_and_missing(seeded_db: FakeAsyncDatabase) -> None:
     phase = await training_services.get_phase(seeded_db, 2)
     assert phase is not None

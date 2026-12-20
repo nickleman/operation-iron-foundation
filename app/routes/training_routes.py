@@ -17,6 +17,7 @@ training_router = APIRouter(
 @training_router.get("/", response_class=HTMLResponse)
 async def read_training_index(request: Request):
     """Training program index page"""
+    phases = await training_services.get_all_phases(get_database())
     return templates.TemplateResponse(
         request,
         "training/index.jinja",
@@ -24,6 +25,7 @@ async def read_training_index(request: Request):
             "title": "Training Program",
             "description": "Military-style bodyweight training program for Operation Iron Foundation.",
             "section": "Training Program",
+            "phases": phases,
         },
     )
 

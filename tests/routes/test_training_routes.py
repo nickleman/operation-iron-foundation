@@ -45,6 +45,9 @@ from datetime import datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
+import pytest
+from markupsafe import escape
+
 from app.dependencies import get_display_tz
 from app.main import app as fastapi_app
 from app.models.training import WorkoutCreate
@@ -98,11 +101,40 @@ def test_training_index(client: TestClient) -> None:
     assert "Training Program | Operation Iron Foundation" in response.text
 
 
-def test_training_index_lists_phase_4(client: TestClient) -> None:
+@pytest.mark.parametrize("phase", load_seed_json("phases"), ids=lambda p: p["phase"])
+def test_training_index_lists_each_seed_phase(
+    client: TestClient, phase: dict[str, Any]
+) -> None:
     html = client.get("/training/").text
-    assert 'href="/training/phase/4"' in html
-    assert "Begin Phase 4" in html
-    assert "Loaded Strength" in html
+    n = phase["phase"]
+    assert f'href="/training/phase/{n}"' in html
+    assert f"Begin Phase {n}" in html
+    for field in ("title", "summary", "description"):
+        assert escape(phase[field]) in html
+
+
+def test_training_index_reads_phases_from_database(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    seeded_db.sync["phases"].insert_one(
+        {"phase": 5, "title": "Test <Phase>", "description": "Long text only."}
+    )
+    html = client.get("/training/").text
+    assert 'href="/training/phase/5"' in html
+    assert "Test &lt;Phase&gt;" in html
+    # Without a summary the card falls back to the description.
+    assert html.count("Long text only.") == 2
+    assert html.index("Begin Phase 4") < html.index("Begin Phase 5")
+
+
+def test_training_index_without_phases(
+    client: TestClient, seeded_db: FakeAsyncDatabase
+) -> None:
+    seeded_db.sync["phases"].delete_many({})
+    response = client.get("/training/")
+    assert response.status_code == 200
+    assert "Begin Phase" not in response.text
+    assert "No training phases are loaded yet." in response.text
 
 
 def test_progress_shows_bests(client: TestClient) -> None:

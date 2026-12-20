@@ -284,6 +284,12 @@ class PhaseBase(BaseModel):
     description: str = Field(
         ..., min_length=1, max_length=500, description="Phase description"
     )
+    summary: str | None = Field(
+        None,
+        min_length=1,
+        max_length=150,
+        description="One-line blurb for the training index (falls back to description)",
+    )
 
 
 class PhaseCreate(PhaseBase):

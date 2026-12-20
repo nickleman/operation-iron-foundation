@@ -125,12 +125,12 @@ async def get_prev_and_next_workouts(
 
 async def get_all_phases(db) -> list[Phase]:
     """
-    Get all phases from the database.
+    Get all phases from the database, ordered by phase number.
     Args:
         db: The database session.
     """
     phases: list[Phase] = []
-    async for phase in db["phases"].find():
+    async for phase in db["phases"].find(sort=[("phase", 1)]):
         phases.append(Phase(**phase))
     return phases
 
