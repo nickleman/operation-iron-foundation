@@ -66,7 +66,7 @@ async def test_save_assessments_inserts_all_seed_assessments(
     assert f"Inserted {len(seed)} assessments" in capsys.readouterr().out
 
 
-async def test_save_phases_inserts_all_seed_phases(
+async def test_save_phases_upserts_all_seed_phases(
     fake_db: FakeAsyncDatabase,
     stub_connection: list[str],
     capsys: pytest.CaptureFixture[str],
@@ -76,7 +76,35 @@ async def test_save_phases_inserts_all_seed_phases(
     docs = list(fake_db.sync.phases.find())
     assert sorted(d["phase"] for d in docs) == sorted(p["phase"] for p in seed)
     assert stub_connection == ["connect", "close"]
-    assert f"Inserted {len(seed)} phases" in capsys.readouterr().out
+    assert f"Upserted {len(seed)} phases ({len(seed)} new, 0 updated)" in (
+        capsys.readouterr().out
+    )
+
+
+async def test_save_phases_twice_does_not_duplicate(
+    fake_db: FakeAsyncDatabase,
+    stub_connection: list[str],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    await add_phases_to_db.save_workouts_to_db()
+    await add_phases_to_db.save_workouts_to_db()
+    seed = load_seed_json("phases")
+    assert fake_db.sync.phases.count_documents({}) == len(seed)
+    assert f"(0 new, {len(seed)} updated)" in capsys.readouterr().out
+
+
+async def test_save_phases_replaces_existing_phase_in_place(
+    fake_db: FakeAsyncDatabase, stub_connection: list[str]
+) -> None:
+    old_id = fake_db.sync.phases.insert_one(
+        {"phase": 1, "title": "Old", "description": "Old", "stale": True}
+    ).inserted_id
+    await add_phases_to_db.save_workouts_to_db()
+    doc = fake_db.sync.phases.find_one({"phase": 1})
+    assert doc is not None
+    assert doc["_id"] == old_id
+    assert doc["title"] == load_seed_json("phases")[0]["title"]
+    assert "stale" not in doc
 
 
 async def test_save_workouts_inserts_all_phases(

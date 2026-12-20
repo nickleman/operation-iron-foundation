@@ -79,6 +79,9 @@ class FakeAsyncCollection:
     async def update_one(self, *args: Any, **kwargs: Any) -> Any:
         return self.sync.update_one(*args, **kwargs)
 
+    async def replace_one(self, *args: Any, **kwargs: Any) -> Any:
+        return self.sync.replace_one(*args, **kwargs)
+
     async def delete_one(self, *args: Any, **kwargs: Any) -> Any:
         return self.sync.delete_one(*args, **kwargs)
 
