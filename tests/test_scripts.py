@@ -295,6 +295,8 @@ def test_all_loader_modules_are_covered() -> None:
     on_disk.discard("__init__")
     # One-off data migrations are tested in tests/test_migrate_row_modification.py.
     on_disk.discard("migrate_row_modification")
+    # The dev -> production record copy is tested in tests/test_copy_records.py.
+    on_disk.discard("copy_records")
     # Shared helper, exercised through every loader's upsert tests above.
     on_disk.discard("upsert")
     assert on_disk == {m.__name__.rsplit(".", 1)[1] for m in modules}
