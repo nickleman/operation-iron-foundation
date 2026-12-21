@@ -484,6 +484,9 @@ html {
   :where(.divide-khaki-300 > :not(:last-child)) {
     border-color: var(--color-khaki-300);
   }
+  .self-start {
+    align-self: flex-start;
+  }
   .overflow-hidden {
     overflow: hidden;
   }

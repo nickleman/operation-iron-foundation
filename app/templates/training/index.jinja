@@ -31,20 +31,20 @@
             {% if phases %}
                 <div class="grid gap-px bg-khaki-300 md:grid-cols-2 lg:grid-cols-4">
                     {% for phase in phases %}
-                        <div class="bg-white px-5 py-4 md:px-6 md:py-6">
+                        <div class="flex flex-col bg-white px-5 py-4 md:px-6 md:py-6">
                             <p class="field-label text-khaki-300">Phase {{ phase.phase }}</p>
 
                             <h3 class="mt-1 text-2xl font-bold uppercase text-iron-900">
                                 {{ phase.title }}
                             </h3>
 
-                            <p class="mt-2 text-muted">
+                            <p class="mt-2 flex-1 text-muted">
                                 {{ phase.summary or phase.description }}
                             </p>
 
                             <a
                                 href="/training/phase/{{ phase.phase }}"
-                                class="mt-4 inline-block bg-iron-900 px-4 py-2 font-ui text-sm font-bold uppercase tracking-wider text-white transition hover:bg-iron-700"
+                                class="mt-4 self-start bg-iron-900 px-4 py-2 font-ui text-sm font-bold uppercase tracking-wider text-white transition hover:bg-iron-700"
                             >
                                 Begin Phase {{ phase.phase }}
                             </a>
