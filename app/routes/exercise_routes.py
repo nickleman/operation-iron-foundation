@@ -62,5 +62,3 @@ async def read_exercise_detail(request: Request, slug: str):
             "next": next,
         },
     )
-
-

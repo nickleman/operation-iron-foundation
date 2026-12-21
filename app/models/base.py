@@ -18,4 +18,3 @@ class PyObjectId(str):
         if isinstance(v, str) and ObjectId.is_valid(v):
             return v
         raise ValueError(f"Invalid ObjectId: {v!r}")
-

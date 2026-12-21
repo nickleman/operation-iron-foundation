@@ -1,7 +1,5 @@
 from app.models.assessment import (
     Assessment,
-    AssessmentExercise,
-    AssessmentResultType,
 )
 
 
@@ -26,6 +24,7 @@ async def get_assessment_by_slug(db, slug: str) -> Assessment | None:
     """
     assessment = await db["assessments"].find_one({"slug": slug})
     return Assessment(**assessment) if assessment else None
+
 
 # async def get_all_assessment_results(db) -> list[AssessmentResult]:
 #     """

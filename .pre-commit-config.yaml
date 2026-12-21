@@ -1,0 +1,66 @@
+# Setup: uv run pre-commit install --allow-missing-config
+#
+# ruff, ty and pytest run through uv, so their versions come from uv.lock and
+# match CI. Tailwind's version comes from pnpm-lock.yaml.
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-json
+        files: ^app/ # the old Astro app has empty JSON placeholders
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=4000] # exercise illustrations run to about 2.7 MB
+
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: uv.lock is up to date
+        entry: uv lock --check
+        language: system
+        files: ^(pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --frozen ruff check --fix --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --frozen ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ty
+        name: ty
+        entry: uv run --frozen ty check
+        language: system
+        types_or: [python, pyi]
+        pass_filenames: false
+
+      # Any file can add a Tailwind class, so this always runs. It fails when
+      # the rebuilt main.css differs from the staged one.
+      - id: tailwind
+        name: compiled CSS is up to date
+        entry: pnpm run css:build
+        language: system
+        always_run: true
+        pass_filenames: false
+
+      - id: pytest
+        name: pytest
+        entry: uv run --frozen pytest -q --cov
+        language: system
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false

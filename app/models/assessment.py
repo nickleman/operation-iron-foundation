@@ -79,4 +79,3 @@ class Assessment(BaseModel):
             ),
             None,
         )
-

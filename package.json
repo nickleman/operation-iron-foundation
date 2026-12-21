@@ -10,7 +10,7 @@
         "check": "astro check",
         "test": "vitest run",
         "css:watch": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./app/static/css/main.css --watch",
-        "css:build": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./app/static/css/main.css --minify"
+        "css:build": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./app/static/css/main.css"
     },
     "dependencies": {
         "@astrojs/check": "latest",
