@@ -1,5 +1,7 @@
 """Tests for ``app.main``: the home page and the lifespan."""
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -26,6 +28,20 @@ def test_lifespan_connects_and_closes(seeded_db: object) -> None:
 
 def test_static_files_mounted(client: TestClient) -> None:
     assert client.get("/static/does-not-exist.css").status_code == 404
+
+
+def test_page_icons_are_linked_and_served(client: TestClient) -> None:
+    html = client.get("/").text
+    links = re.findall(r'<link rel="(icon|apple-touch-icon)" href="([^"]+)"', html)
+    assert [rel for rel, _ in links] == ["icon", "icon", "apple-touch-icon"]
+
+    types = []
+    for _, href in links:
+        response = client.get(href)
+        assert response.status_code == 200, href
+        types.append(response.headers["content-type"])
+    assert types[0] in {"image/x-icon", "image/vnd.microsoft.icon"}
+    assert types[1:] == ["image/svg+xml", "image/png"]
 
 
 def test_unknown_path_is_framework_404(client: TestClient) -> None:
